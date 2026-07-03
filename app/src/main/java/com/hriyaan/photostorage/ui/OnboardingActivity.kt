@@ -34,13 +34,23 @@ class OnboardingActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.connectButton.setOnClickListener { onConnect() }
         binding.loginDefaultsButton.setOnClickListener { loginWithDefaults() }
+        binding.loginTest0307Button.setOnClickListener { loginWithTest0307() }
     }
 
     private fun loginWithDefaults() {
-        binding.keyIdInput.setText("0046d07a497f39b0000000001")
-        binding.appKeyInput.setText("K004tM1PrvOAYZPiMWLFZsd51gSxZVo")
-        binding.bucketInput.setText("keviniti-backup-test")
+        fillCredentials(DEFAULT_BUCKET_NAME)
         onConnect()
+    }
+
+    private fun loginWithTest0307() {
+        fillCredentials(TEST0307_BUCKET_NAME)
+        onConnect()
+    }
+
+    private fun fillCredentials(bucketName: String) {
+        binding.keyIdInput.setText(DEFAULT_KEY_ID)
+        binding.appKeyInput.setText(DEFAULT_APP_KEY)
+        binding.bucketInput.setText(bucketName)
     }
 
     private fun onConnect() {
@@ -102,5 +112,12 @@ class OnboardingActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_FORCE_RECREDENTIAL = "force_recredential"
+
+        private const val DEFAULT_KEY_ID = "0046d07a497f39b0000000001"
+        private const val DEFAULT_APP_KEY = "K004tM1PrvOAYZPiMWLFZsd51gSxZVo"
+        private const val DEFAULT_BUCKET_NAME = "keviniti-backup-test"
+
+        // Bucket ID: 06adb097da8429879ff3091b
+        private const val TEST0307_BUCKET_NAME = "test0307"
     }
 }

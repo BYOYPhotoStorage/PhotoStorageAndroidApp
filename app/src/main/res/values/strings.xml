@@ -6,6 +6,7 @@
     <string name="hint_bucket">B2 Bucket Name</string>
     <string name="action_connect">Connect</string>
     <string name="action_login_defaults">Login with Default Credentials</string>
+    <string name="action_login_test0307">Login with test0307 Bucket</string>
 
     <string name="error_blank_fields">All fields are required.</string>
     <string name="error_invalid_key_id">Invalid Application Key ID.</string>
