@@ -71,6 +71,14 @@
         android:layout_marginTop="12dp"
         android:text="@string/action_login_defaults" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/loginTest0307Button"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/action_login_test0307" />
+
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyle"
