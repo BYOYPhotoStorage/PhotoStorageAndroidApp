@@ -2,6 +2,7 @@ appId: com.hriyaan.photostorage
 tags:
   - smoke
   - login
+  - logout
 ---
 # Start from a clean install so the onboarding screen appears.
 - clearState
@@ -35,3 +36,31 @@ tags:
 - assertVisible: "Local"
 - assertVisible: "Cloud"
 - assertVisible: "Merged"
+
+# Open the overflow menu and navigate to Settings.
+- tapOn: "More options"
+- extendedWaitUntil:
+    visible: "Back up index now"
+    timeout: 5000
+- tapOn:
+    text: "Settings"
+    below: "Restore index from cloud"
+- extendedWaitUntil:
+    visible: "Auto-upload"
+    timeout: 5000
+
+# Scroll down to the Account section and sign out.
+- scrollUntilVisible:
+    element: "Sign out"
+    direction: DOWN
+- tapOn: "Sign out"
+
+# Confirm the sign-out dialog.
+- tapOn: "Sign out"
+
+# Verify we are back at the onboarding screen.
+- extendedWaitUntil:
+    visible:
+      id: "com.hriyaan.photostorage:id/loginTest0307Button"
+    timeout: 10000
+- assertVisible: "Login with test0307 Bucket"

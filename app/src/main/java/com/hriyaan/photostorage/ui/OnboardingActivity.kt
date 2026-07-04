@@ -81,6 +81,7 @@ class OnboardingActivity : AppCompatActivity() {
             }
             result.onSuccess {
                 prefsStore.saveCredentials(creds)
+                (application as PhotoBackupApp).initializeCloudServices()
                 startActivity(Intent(this@OnboardingActivity, GalleryActivity::class.java))
                 finish()
             }.onFailure { e ->
