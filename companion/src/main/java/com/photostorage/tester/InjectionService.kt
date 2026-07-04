@@ -162,8 +162,8 @@ class InjectionService : Service() {
 
         private const val TAG = "PhotoStorageTester"
 
-        const val DEFAULT_KEY_ID = "0046d07a497f39b0000000001"
-        const val DEFAULT_APP_KEY = "K004tM1PrvOAYZPiMWLFZsd51gSxZVo"
+        const val DEFAULT_KEY_ID = "0046d07a497f39b0000000002"
+        const val DEFAULT_APP_KEY = "K004BFJ3Cm8WO/Jbij9ow8dF39Y6I5M"
         const val DEFAULT_REGION = "us-west-004"
         const val DEFAULT_REF_BUCKET = "refImages0307"
     }
