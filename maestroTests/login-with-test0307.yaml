@@ -1,0 +1,37 @@
+appId: com.hriyaan.photostorage
+tags:
+  - smoke
+  - login
+---
+# Start from a clean install so the onboarding screen appears.
+- clearState
+- launchApp
+
+# Wait for the onboarding screen to render.
+- extendedWaitUntil:
+    visible:
+      id: "com.hriyaan.photostorage:id/loginTest0307Button"
+    timeout: 10000
+
+# Use the test-bucket shortcut to fill credentials and connect.
+- tapOn:
+    id: "com.hriyaan.photostorage:id/loginTest0307Button"
+
+# Wait for the B2 credentials check and the transition to the gallery.
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 20000
+
+# Grant media permission if the system dialog appears. On devices where the
+# permission was already granted, this block is skipped.
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+
+# Confirm we left onboarding and reached the main gallery.
+- assertVisible: "Photo Backup"
+- assertVisible: "Local"
+- assertVisible: "Cloud"
+- assertVisible: "Merged"
