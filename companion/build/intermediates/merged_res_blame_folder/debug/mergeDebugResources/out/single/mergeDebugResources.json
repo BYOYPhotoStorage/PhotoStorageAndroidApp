@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-debug-33:/drawable_ic_launcher_background.xml.flat",
+        "source": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-main-35:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-debug-33:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-main-35:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-debug-33:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-main-35:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-debug-33:/layout_item_pool_asset.xml.flat",
+        "source": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-main-35:/layout/item_pool_asset.xml"
+    },
+    {
+        "merged": "com.photostorage.tester.companion-debug-33:/mipmap_ic_launcher.xml.flat",
+        "source": "com.photostorage.tester.companion-main-35:/mipmap/ic_launcher.xml"
+    },
+    {
+        "merged": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-debug-33:/layout_activity_main.xml.flat",
+        "source": "/Users/kevin/.gradle/daemon/9.3.1/com.photostorage.tester.companion-main-35:/layout/activity_main.xml"
+    }
+]
