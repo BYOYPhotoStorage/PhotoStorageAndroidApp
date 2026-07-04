@@ -52,6 +52,10 @@ android {
         viewBinding = true
     }
 
+    testOptions {
+        execution = "ANDROIDX_TEST_ORCHESTRATOR"
+    }
+
     packaging {
         resources {
             excludes += setOf(
@@ -93,4 +97,7 @@ dependencies {
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.uiautomator)
+    androidTestUtil(libs.androidx.test.orchestrator)
 }

@@ -66,34 +66,7 @@ class PhotoBackupApp : Application() {
 
         galleryRepository = GalleryRepository(this, uploadDatabase.dao, prefsStore)
 
-        val creds = prefsStore.getCredentials()
-        if (creds != null) {
-            val client = S3ClientFactory.create(creds, S3Config.forBucket(creds.bucketName))
-            s3Uploader = S3Uploader(client, creds.bucketName)
-            deletionEngine = DeletionEngine(
-                this, uploadDatabase.dao, s3Uploader, galleryRepository,
-                MediaStoreDeleteLauncher { false }
-            )
-            thumbnailCacheFactory = ThumbnailCacheFactory(
-                context = this,
-                s3Uploader = s3Uploader,
-                prefsStore = prefsStore,
-                egressRecorder = { bytes ->
-                    prefsStore.setEgressBytesMonth(prefsStore.getEgressBytesMonth() + bytes)
-                }
-            )
-            indexRecoveryService = IndexRecoveryService(
-                this, s3Uploader, uploadDatabase.dao, uploadDatabase, prefsStore
-            )
-            shareLinkDao = uploadDatabase.shareLinkDao
-            shareLinkService = ShareLinkService(s3Uploader, shareLinkDao)
-            shareGalleryService = ShareGalleryService(
-                s3Uploader,
-                uploadDatabase.shareGalleryDao,
-                uploadDatabase.dao,
-                ShareGalleryHtmlGenerator(this)
-            )
-        }
+        initializeCloudServices()
 
         IndexSyncScheduler.schedule(this)
         SoftDeleteCleanupScheduler.schedule(this)
@@ -105,5 +78,36 @@ class PhotoBackupApp : Application() {
             prefsStore.setVideosEnabled(false)
             prefsStore.setFirstBackupFlowCompleted(true)
         }
+    }
+
+    fun initializeCloudServices() {
+        val creds = prefsStore.getCredentials() ?: return
+        if (::s3Uploader.isInitialized) return
+
+        val client = S3ClientFactory.create(creds, S3Config.forBucket(creds.bucketName))
+        s3Uploader = S3Uploader(client, creds.bucketName)
+        deletionEngine = DeletionEngine(
+            this, uploadDatabase.dao, s3Uploader, galleryRepository,
+            MediaStoreDeleteLauncher { false }
+        )
+        thumbnailCacheFactory = ThumbnailCacheFactory(
+            context = this,
+            s3Uploader = s3Uploader,
+            prefsStore = prefsStore,
+            egressRecorder = { bytes ->
+                prefsStore.setEgressBytesMonth(prefsStore.getEgressBytesMonth() + bytes)
+            }
+        )
+        indexRecoveryService = IndexRecoveryService(
+            this, s3Uploader, uploadDatabase.dao, uploadDatabase, prefsStore
+        )
+        shareLinkDao = uploadDatabase.shareLinkDao
+        shareLinkService = ShareLinkService(s3Uploader, shareLinkDao)
+        shareGalleryService = ShareGalleryService(
+            s3Uploader,
+            uploadDatabase.shareGalleryDao,
+            uploadDatabase.dao,
+            ShareGalleryHtmlGenerator(this)
+        )
     }
 }
