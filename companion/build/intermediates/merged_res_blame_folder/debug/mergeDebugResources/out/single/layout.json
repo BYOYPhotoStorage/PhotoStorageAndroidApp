@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.photostorage.tester.companion-mergeDebugResources-32:/layout/activity_main.xml",
+        "source": "com.photostorage.tester.companion-main-35:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.photostorage.tester.companion-mergeDebugResources-32:/layout/item_pool_asset.xml",
+        "source": "com.photostorage.tester.companion-main-35:/layout/item_pool_asset.xml"
+    }
+]

@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "PhotoStorage"
 include(":app")
+include(":companion")

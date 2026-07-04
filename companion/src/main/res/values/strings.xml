@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Photo Storage Tester</string>
+    <string name="hint_tag">Tag</string>
+    <string name="hint_count">Count</string>
+    <string name="hint_prefix">Prefix (optional)</string>
+    <string name="hint_seed">Seed (optional)</string>
+    <string name="action_inject">Inject</string>
+    <string name="action_delete_by_tag">Delete by tag</string>
+    <string name="action_wipe_all">Wipe all test media</string>
+    <string name="action_clear_cache">Clear reference cache</string>
+    <string name="action_refresh_pool">Refresh pool</string>
+    <string name="status_ready">Ready</string>
+    <string name="channel_name">Injection service</string>
+    <string name="channel_description">Shows progress of media injection</string>
+    <string name="notification_preparing">Preparing injection…</string>
+</resources>
