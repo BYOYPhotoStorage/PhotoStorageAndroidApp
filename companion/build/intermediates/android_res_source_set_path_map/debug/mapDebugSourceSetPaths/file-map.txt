@@ -1,7 +1,0 @@
-com.photostorage.tester.companion-pngs-0 /Users/kevin/project/photoStorage/photoStorageApp/companion/build/generated/res/pngs/debug
-com.photostorage.tester.companion-updated_navigation_xml-1 /Users/kevin/project/photoStorage/photoStorageApp/companion/build/generated/updated_navigation_xml/debug
-com.photostorage.tester.companion-packageDebugResources-2 /Users/kevin/project/photoStorage/photoStorageApp/companion/build/intermediates/incremental/debug/packageDebugResources/merged.dir
-com.photostorage.tester.companion-packageDebugResources-3 /Users/kevin/project/photoStorage/photoStorageApp/companion/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
-com.photostorage.tester.companion-debug-4 /Users/kevin/project/photoStorage/photoStorageApp/companion/build/intermediates/merged_res/debug/mergeDebugResources
-com.photostorage.tester.companion-debug-5 /Users/kevin/project/photoStorage/photoStorageApp/companion/src/debug/res
-com.photostorage.tester.companion-main-6 /Users/kevin/project/photoStorage/photoStorageApp/companion/src/main/res

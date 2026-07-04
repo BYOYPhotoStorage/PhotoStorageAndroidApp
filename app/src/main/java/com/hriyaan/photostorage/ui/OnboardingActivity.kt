@@ -114,8 +114,8 @@ class OnboardingActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_FORCE_RECREDENTIAL = "force_recredential"
 
-        private const val DEFAULT_KEY_ID = "0046d07a497f39b0000000001"
-        private const val DEFAULT_APP_KEY = "K004tM1PrvOAYZPiMWLFZsd51gSxZVo"
+        private const val DEFAULT_KEY_ID = "0046d07a497f39b0000000002"
+        private const val DEFAULT_APP_KEY = "K004BFJ3Cm8WO/Jbij9ow8dF39Y6I5M"
         private const val DEFAULT_BUCKET_NAME = "keviniti-backup-test"
 
         // Bucket ID: 06adb097da8429879ff3091b
