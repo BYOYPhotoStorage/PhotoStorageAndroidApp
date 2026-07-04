@@ -3,7 +3,11 @@ ADB := adb
 PACKAGE := com.hriyaan.photostorage
 MAIN_ACTIVITY := $(PACKAGE)/.MainActivity
 
-.PHONY: help build test lint install run bundle clean stop logs kill maestro-test
+COMPANION_PACKAGE := com.photostorage.tester
+COMPANION_ACTIVITY := $(COMPANION_PACKAGE)/.MainActivity
+COMPANION_MODULE := companion
+
+.PHONY: help build test lint install run bundle clean stop logs kill maestro-test build-companion install-companion run-companion clean-companion kill-companion logs-companion
 
 help: ## Show available commands
 	@echo "PhotoStorage - available make commands"
@@ -19,6 +23,14 @@ help: ## Show available commands
 	@echo "  make logs    - Tail logcat filtered to this app"
 	@echo "  make kill    - Force-stop the app on the connected device"
 	@echo "  make maestro-test - Run Maestro smoke test (test0307 login)"
+	@echo ""
+	@echo "Companion app - available make commands"
+	@echo ""
+	@echo "  make build-companion   - Compile the companion debug app"
+	@echo "  make install-companion - Build and install companion debug APK"
+	@echo "  make run-companion     - Install and launch the companion app"
+	@echo "  make kill-companion    - Force-stop the companion app"
+	@echo "  make logs-companion    - Tail logcat filtered to the companion app"
 
 MAESTRO := $(HOME)/.maestro/bin/maestro
 MAESTRO_JAVA_HOME := $(HOME)/.jdks/jdk-17.0.19+10/Contents/Home
@@ -70,3 +82,18 @@ maestro-test: ## Run Maestro smoke test (login with test0307 bucket)
 	$(ADB) shell pm grant $(PACKAGE) android.permission.READ_MEDIA_VIDEO || true
 	$(ADB) shell pm grant $(PACKAGE) android.permission.POST_NOTIFICATIONS || true
 	JAVA_HOME="$(MAESTRO_JAVA_HOME)" PATH="$(HOME)/.maestro/bin:$(PATH)" $(MAESTRO) test $(MAESTRO_FLOW)
+
+build-companion: ## Compile the companion debug app
+	$(GRADLE) :$(COMPANION_MODULE):build --console=plain --quiet
+
+install-companion: ## Build and install companion debug APK on connected device
+	$(GRADLE) :$(COMPANION_MODULE):installDebug --console=plain --quiet
+
+run-companion: install-companion ## Install and launch the companion app on connected device
+	$(ADB) shell am start -n $(COMPANION_ACTIVITY)
+
+kill-companion: ## Force-stop the companion app on the connected device
+	$(ADB) shell am force-stop $(COMPANION_PACKAGE)
+
+logs-companion: ## Tail logcat filtered to the companion app (run while app is open)
+	$(ADB) logcat --pid=$$($(ADB) shell pidof $(COMPANION_PACKAGE))
