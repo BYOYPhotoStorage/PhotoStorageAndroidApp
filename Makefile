@@ -65,4 +65,8 @@ maestro-test: ## Run Maestro smoke test (login with test0307 bucket)
 		echo "  curl -fsSL \"https://get.maestro.mobile.dev\" | bash"; \
 		exit 1; \
 	fi
+	$(ADB) shell pm clear $(PACKAGE)
+	$(ADB) shell pm grant $(PACKAGE) android.permission.READ_MEDIA_IMAGES || true
+	$(ADB) shell pm grant $(PACKAGE) android.permission.READ_MEDIA_VIDEO || true
+	$(ADB) shell pm grant $(PACKAGE) android.permission.POST_NOTIFICATIONS || true
 	JAVA_HOME="$(MAESTRO_JAVA_HOME)" PATH="$(HOME)/.maestro/bin:$(PATH)" $(MAESTRO) test $(MAESTRO_FLOW)

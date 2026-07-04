@@ -4,8 +4,7 @@ tags:
   - login
   - logout
 ---
-# Start from a clean install so the onboarding screen appears.
-- clearState
+# Launch the app. Permissions are pre-granted by `make maestro-test`.
 - launchApp
 
 # Wait for the onboarding screen to render.
@@ -23,14 +22,6 @@ tags:
     visible: "Photo Backup"
     timeout: 20000
 
-# Grant media permission if the system dialog appears. On devices where the
-# permission was already granted, this block is skipped.
-- runFlow:
-    when:
-      visible: "Allow"
-    commands:
-      - tapOn: "Allow"
-
 # Confirm we left onboarding and reached the main gallery.
 - assertVisible: "Photo Backup"
 - assertVisible: "Local"
@@ -42,9 +33,7 @@ tags:
 - extendedWaitUntil:
     visible: "Back up index now"
     timeout: 5000
-- tapOn:
-    text: "Settings"
-    below: "Restore index from cloud"
+- tapOn: "Settings"
 - extendedWaitUntil:
     visible: "Auto-upload"
     timeout: 5000
@@ -56,7 +45,10 @@ tags:
 - tapOn: "Sign out"
 
 # Confirm the sign-out dialog.
-- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "SIGN OUT"
+    timeout: 5000
+- tapOn: "SIGN OUT"
 
 # Verify we are back at the onboarding screen.
 - extendedWaitUntil:
