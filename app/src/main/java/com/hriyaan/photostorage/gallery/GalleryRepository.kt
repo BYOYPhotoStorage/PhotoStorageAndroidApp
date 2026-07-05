@@ -147,7 +147,9 @@ class GalleryRepository(
                     id = "cloud:${record.id}",
                     dateTaken = record.dateTaken,
                     filename = record.filename,
-                    thumbnailSource = ThumbnailSourceResolver.cloudSource(record),
+                    thumbnailSource = ThumbnailSource.B2Path(
+                        ThumbnailSourceResolver.resolveCloudThumbnailPath(record)
+                    ),
                     uploadRecord = record
                 )
                 cloudOnlyCount++

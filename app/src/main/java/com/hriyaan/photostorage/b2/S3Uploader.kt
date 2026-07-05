@@ -1,5 +1,6 @@
 package com.hriyaan.photostorage.b2
 
+import android.util.Log
 import aws.sdk.kotlin.services.s3.S3Client
 import aws.sdk.kotlin.services.s3.model.DeleteObjectRequest
 import aws.sdk.kotlin.services.s3.model.GetObjectRequest
@@ -75,6 +76,7 @@ class S3Uploader(
     }
 
     suspend fun downloadObject(path: String, dest: File): Result<Unit> = withContext(Dispatchers.IO) {
+        Log.d("S3Uploader", "downloadObject | bucket=$bucket key=$path")
         runCatching {
             client.getObject(GetObjectRequest {
                 this.bucket = this@S3Uploader.bucket
@@ -85,6 +87,8 @@ class S3Uploader(
             }
             Unit
         }.onFailure {
+            val errorCode = (it as? aws.sdk.kotlin.services.s3.model.S3Exception)?.sdkErrorMetadata?.errorCode
+            Log.e("S3Uploader", "downloadObject failed | bucket=$bucket key=$path code=$errorCode", it)
             runCatching { dest.delete() }
         }
     }
