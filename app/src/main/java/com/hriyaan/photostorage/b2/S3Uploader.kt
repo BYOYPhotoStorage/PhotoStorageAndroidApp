@@ -14,10 +14,14 @@ import aws.sdk.kotlin.services.s3.model.ObjectVersion
 import aws.sdk.kotlin.services.s3.model.PutObjectRequest
 import aws.sdk.kotlin.services.s3.presigners.presignGetObject
 import aws.smithy.kotlin.runtime.content.ByteStream
+import aws.smithy.kotlin.runtime.content.toInputStream
 import aws.smithy.kotlin.runtime.content.writeToFile
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import kotlin.time.Duration.Companion.seconds
 
@@ -122,21 +126,79 @@ class S3Uploader(
         }
     }
 
-    suspend fun downloadObject(path: String, dest: File): Result<Unit> = withContext(Dispatchers.IO) {
-        Log.d("S3Uploader", "downloadObject | bucket=$bucket key=$path")
+    suspend fun headObjectSize(path: String): Result<Long?> = withContext(Dispatchers.IO) {
         runCatching {
+            try {
+                val response = client.headObject(HeadObjectRequest {
+                    this.bucket = this@S3Uploader.bucket
+                    this.key = path
+                })
+                response.contentLength
+            } catch (_: NotFound) {
+                null
+            } catch (_: NoSuchKey) {
+                null
+            }
+        }
+    }
+
+    suspend fun downloadObject(path: String, dest: File): Result<Unit> =
+        downloadObject(path, dest, onProgress = null)
+
+    suspend fun downloadObject(
+        path: String,
+        dest: File,
+        onProgress: ((bytesRead: Long, totalBytes: Long) -> Unit)?
+    ): Result<Unit> = withContext(Dispatchers.IO) {
+        Log.d("S3Uploader", "downloadObject | bucket=$bucket key=$path")
+        try {
             client.getObject(GetObjectRequest {
                 this.bucket = this@S3Uploader.bucket
                 this.key = path
             }) { response ->
                 val body = response.body ?: throw IOException("Empty response body for $path")
-                body.writeToFile(dest)
+                val totalBytes = response.contentLength ?: -1L
+                val parent = dest.parentFile
+                parent?.mkdirs()
+                val temp = File(parent, "${dest.name}.tmp")
+                try {
+                    writeStreamToFile(body, temp, totalBytes, onProgress)
+                    if (!temp.renameTo(dest)) {
+                        throw IOException("Failed to rename temp file to ${dest.absolutePath}")
+                    }
+                } catch (e: Throwable) {
+                    runCatching { temp.delete() }
+                    throw e
+                }
             }
-            Unit
-        }.onFailure {
-            val errorCode = (it as? aws.sdk.kotlin.services.s3.model.S3Exception)?.sdkErrorMetadata?.errorCode
-            Log.e("S3Uploader", "downloadObject failed | bucket=$bucket key=$path code=$errorCode", it)
+            Result.success(Unit)
+        } catch (e: Throwable) {
+            val errorCode = (e as? aws.sdk.kotlin.services.s3.model.S3Exception)?.sdkErrorMetadata?.errorCode
+            Log.e("S3Uploader", "downloadObject failed | bucket=$bucket key=$path code=$errorCode", e)
             runCatching { dest.delete() }
+            Result.failure(e)
+        }
+    }
+
+    private suspend fun writeStreamToFile(
+        stream: ByteStream,
+        dest: File,
+        totalBytes: Long,
+        onProgress: ((bytesRead: Long, totalBytes: Long) -> Unit)?
+    ) {
+        stream.toInputStream().use { input ->
+            FileOutputStream(dest).use { out ->
+                val buffer = ByteArray(DOWNLOAD_BUFFER_SIZE)
+                var bytesRead = 0L
+                var read: Int
+                while (input.read(buffer).also { read = it } != -1) {
+                    currentCoroutineContext().ensureActive()
+                    out.write(buffer, 0, read)
+                    bytesRead += read
+                    onProgress?.invoke(bytesRead, totalBytes)
+                }
+                out.flush()
+            }
         }
     }
 
@@ -161,5 +223,6 @@ class S3Uploader(
     companion object {
         private const val MIN_PRESIGN_TTL_SECONDS = 60L
         private const val MAX_PRESIGN_TTL_SECONDS = 7L * 86_400L
+        private const val DOWNLOAD_BUFFER_SIZE = 64 * 1024
     }
 }

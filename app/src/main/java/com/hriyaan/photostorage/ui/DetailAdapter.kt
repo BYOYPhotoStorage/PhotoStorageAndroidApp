@@ -12,13 +12,22 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.ImageLoader
 import coil.request.ImageRequest
 import com.hriyaan.photostorage.R
+import com.hriyaan.photostorage.cache.CloudAssetCacheManager
 import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.databinding.ItemDetailPageBinding
 import com.hriyaan.photostorage.gallery.GalleryItem
 import com.hriyaan.photostorage.gallery.ThumbnailSource
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 class DetailAdapter(
-    private val imageLoader: ImageLoader
+    private val imageLoader: ImageLoader,
+    private val scope: CoroutineScope,
+    private val cacheManager: CloudAssetCacheManager,
+    private val canDownload: () -> Boolean
 ) : ListAdapter<GalleryItem, DetailAdapter.VH>(DIFF) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -44,6 +53,7 @@ class DetailAdapter(
 
         private var mediaController: MediaController? = null
         private var currentItem: GalleryItem? = null
+        private var downloadJob: Job? = null
 
         init {
             binding.videoView.setOnCompletionListener {
@@ -66,14 +76,7 @@ class DetailAdapter(
             val data: Any = when (item) {
                 is GalleryItem.LocalOnly -> item.mediaStoreUri
                 is GalleryItem.Synced -> item.mediaStoreUri
-                is GalleryItem.CloudOnly -> {
-                    val path = item.uploadRecord.photoB2Path
-                    if (path != null) {
-                        ThumbnailSource.B2Path(path)
-                    } else {
-                        item.thumbnailSource
-                    }
-                }
+                is GalleryItem.CloudOnly -> item.thumbnailSource
             }
 
             val request = ImageRequest.Builder(context)
@@ -87,19 +90,17 @@ class DetailAdapter(
             binding.photoView.isVisible = true
             binding.videoView.isVisible = false
             binding.videoPlayButton.isVisible = isVideo
+            binding.downloadIndeterminate.isVisible = false
+            binding.downloadProgressBar.isVisible = false
+            binding.downloadProgressBar.progress = 0
 
-            if (isVideo) {
-                val uri = videoUri(item)
-                if (uri != null) {
-                    binding.videoPlayButton.setOnClickListener { startVideo(uri) }
+            binding.videoPlayButton.setOnClickListener(
+                if (isVideo) {
+                    { currentItem?.let { onPlayClicked(it) } }
                 } else {
-                    binding.videoPlayButton.setOnClickListener {
-                        Toast.makeText(context, R.string.video_cloud_playback, Toast.LENGTH_SHORT).show()
-                    }
+                    null
                 }
-            } else {
-                binding.videoPlayButton.setOnClickListener(null)
-            }
+            )
         }
 
         private fun startVideo(uri: Uri) {
@@ -126,20 +127,79 @@ class DetailAdapter(
             mediaController = null
             binding.videoView.isVisible = false
             binding.photoView.isVisible = true
+            binding.downloadIndeterminate.isVisible = false
+            binding.downloadProgressBar.isVisible = false
+            binding.downloadProgressBar.progress = 0
             val isVideo = currentItem?.let { isVideo(it) } ?: false
             binding.videoPlayButton.isVisible = isVideo
         }
 
         fun release() {
+            downloadJob?.cancel()
+            downloadJob = null
             binding.videoView.stopPlayback()
             binding.videoView.setMediaController(null)
             mediaController = null
         }
 
-        private fun videoUri(item: GalleryItem): Uri? = when (item) {
-            is GalleryItem.LocalOnly -> item.mediaStoreUri
-            is GalleryItem.Synced -> item.mediaStoreUri
-            is GalleryItem.CloudOnly -> null
+        private fun onPlayClicked(item: GalleryItem) {
+            when (item) {
+                is GalleryItem.LocalOnly -> startVideo(item.mediaStoreUri)
+                is GalleryItem.Synced -> startVideo(item.mediaStoreUri)
+                is GalleryItem.CloudOnly -> playCloudVideo(item)
+            }
+        }
+
+        private fun playCloudVideo(item: GalleryItem.CloudOnly) {
+            val context = binding.root.context
+            val s3Key = item.uploadRecord.photoB2Path
+            if (s3Key == null) {
+                Toast.makeText(context, R.string.video_cloud_playback, Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            downloadJob?.cancel()
+            downloadJob = scope.launch {
+                val cached = cacheManager.getCachedFile(s3Key)
+                if (cached != null) {
+                    startVideo(Uri.fromFile(cached))
+                    return@launch
+                }
+
+                if (!canDownload()) {
+                    Toast.makeText(context, R.string.video_download_wifi_only, Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
+
+                binding.videoPlayButton.isVisible = false
+                binding.downloadIndeterminate.isVisible = true
+                binding.downloadProgressBar.isVisible = false
+
+                val result = cacheManager.downloadVideo(
+                    s3Key = s3Key,
+                    filename = item.filename,
+                    onProgress = { bytesRead, totalBytes ->
+                        if (!isActive) return@downloadVideo
+                        scope.launch(Dispatchers.Main) {
+                            if (totalBytes > 0) {
+                                binding.downloadIndeterminate.isVisible = false
+                                binding.downloadProgressBar.isVisible = true
+                                binding.downloadProgressBar.progress = (bytesRead * 100 / totalBytes).toInt()
+                            }
+                        }
+                    }
+                )
+
+                if (!isActive) return@launch
+
+                result.fold(
+                    onSuccess = { file -> startVideo(Uri.fromFile(file)) },
+                    onFailure = {
+                        Toast.makeText(context, R.string.video_cloud_playback, Toast.LENGTH_SHORT).show()
+                        resetVideoState()
+                    }
+                )
+            }
         }
 
         private fun isVideo(item: GalleryItem): Boolean = when (item) {

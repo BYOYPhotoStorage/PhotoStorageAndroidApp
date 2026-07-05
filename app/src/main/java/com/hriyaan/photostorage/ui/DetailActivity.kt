@@ -2,6 +2,8 @@ package com.hriyaan.photostorage.ui
 
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -17,6 +19,8 @@ import com.hriyaan.photostorage.R
 import com.hriyaan.photostorage.b2.S3ClientFactory
 import com.hriyaan.photostorage.b2.S3Config
 import com.hriyaan.photostorage.b2.S3Uploader
+import com.hriyaan.photostorage.cache.CloudAssetCacheConfig
+import com.hriyaan.photostorage.cache.CloudAssetCacheManager
 import com.hriyaan.photostorage.databinding.ActivityDetailBinding
 import com.hriyaan.photostorage.gallery.GalleryViewMode
 import com.hriyaan.photostorage.thumbnail.B2ThumbnailFetcher
@@ -59,9 +63,26 @@ class DetailActivity : AppCompatActivity() {
         )
         s3Uploader = uploader
 
+        val cacheManager = CloudAssetCacheManager(
+            context = this,
+            s3Uploader = uploader,
+            dao = app.uploadDatabase.cloudAssetCacheDao,
+            config = CloudAssetCacheConfig(
+                maxSizeBytes = prefsStore.getCloudAssetCacheSizeMb() * 1024L * 1024L
+            ),
+            egressRecorder = { bytes ->
+                prefsStore.setEgressBytesMonth(prefsStore.getEgressBytesMonth() + bytes)
+            }
+        )
+
         val imageLoader = buildImageLoader(uploader)
 
-        adapter = DetailAdapter(imageLoader)
+        adapter = DetailAdapter(
+            imageLoader,
+            lifecycleScope,
+            cacheManager,
+            ::canDownload
+        )
         binding.viewPager.adapter = adapter
         binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
@@ -98,6 +119,14 @@ class DetailActivity : AppCompatActivity() {
         } else {
             binding.counterText.isVisible = false
         }
+    }
+
+    private fun canDownload(): Boolean {
+        if (!prefsStore.isWifiOnly()) return true
+        val cm = getSystemService(ConnectivityManager::class.java) ?: return false
+        val active = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(active) ?: return false
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
     }
 
     private fun buildImageLoader(uploader: S3Uploader): ImageLoader {

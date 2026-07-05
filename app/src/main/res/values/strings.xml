@@ -228,8 +228,9 @@
     <string name="photo_detail_desc">Photo</string>
     <string name="back">Back</string>
     <string name="detail_counter">%1$d / %2$d</string>
-    <string name="video_cloud_playback">Cloud video playback not yet supported</string>
+    <string name="video_cloud_playback">Could not play cloud video</string>
     <string name="video_playback_error">Unable to play video</string>
+    <string name="video_download_wifi_only">Connect to Wi-Fi to download this video</string>
 
     <plurals name="folder_items_count">
         <item quantity="one">%1$d item</item>
