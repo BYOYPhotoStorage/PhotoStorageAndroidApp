@@ -16,3 +16,6 @@ local.properties
 app/google-services.json
 **/build/
 .kotlin/
+e2e-runner/.env
+e2e-artifacts/
+e2e-reports/

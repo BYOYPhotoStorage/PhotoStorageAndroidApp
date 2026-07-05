@@ -1,0 +1,49 @@
+appId: com.hriyaan.photostorage
+tags:
+  - e2e
+---
+# Log in with the test0307 shortcut, enable auto-upload, and return to the gallery.
+# Auto-upload defaults to off after `pm clear`; UploadForegroundService stops
+# itself when auto-upload is disabled, so the test must turn it on before media
+# will be scanned and uploaded.
+
+- launchApp
+
+- extendedWaitUntil:
+    visible:
+      id: "com.hriyaan.photostorage:id/loginTest0307Button"
+    timeout: 10000
+
+- tapOn:
+    id: "com.hriyaan.photostorage:id/loginTest0307Button"
+
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 20000
+
+- assertVisible: "Local"
+- assertVisible: "Cloud"
+- assertVisible: "Merged"
+
+# Enable auto-upload so UploadForegroundService starts and scans media.
+- tapOn: "More options"
+
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 5000
+
+- tapOn: "Settings"
+
+- extendedWaitUntil:
+    visible: "Auto-upload"
+    timeout: 5000
+
+- tapOn:
+    id: "com.hriyaan.photostorage:id/switch_auto_upload"
+
+# Return to the gallery so the rest of the scenario can poll for uploads.
+- back
+
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000

@@ -31,7 +31,7 @@
 
         <service
             android:name=".InjectionService"
-            android:exported="false"
+            android:exported="true"
             android:foregroundServiceType="dataSync" />
     </application>
 
