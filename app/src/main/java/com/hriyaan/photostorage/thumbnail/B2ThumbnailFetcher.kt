@@ -17,16 +17,34 @@ import java.io.File
 import java.security.MessageDigest
 
 class B2ThumbnailFetcher(
-    private val path: String,
+    private val source: ThumbnailSource.B2Path,
     private val context: Context,
     private val s3Uploader: S3Uploader,
     private val egressRecorder: ((Long) -> Unit)? = null
 ) : Fetcher {
 
     override suspend fun fetch(): FetchResult {
+        val primary = tryFetch(source.path)
+        if (primary.isSuccess) {
+            return primary.getOrThrow()
+        }
+
+        val fallbackPath = source.fallbackPath
+        if (!fallbackPath.isNullOrBlank()) {
+            Log.d(TAG, "fetch fallback | primary=${source.path} fallback=$fallbackPath")
+            val fallback = tryFetch(fallbackPath)
+            if (fallback.isSuccess) {
+                return fallback.getOrThrow()
+            }
+        }
+
+        throw primary.exceptionOrNull()
+            ?: IllegalStateException("Could not fetch ${source.path}")
+    }
+
+    private suspend fun tryFetch(path: String): Result<FetchResult> = runCatching {
         Log.d(TAG, "fetch start | path=$path")
         if (path.isBlank()) {
-            Log.e(TAG, "fetch abort | blank path")
             throw IllegalArgumentException("Cannot fetch blank B2 thumbnail path")
         }
         val cacheDir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
@@ -44,7 +62,7 @@ class B2ThumbnailFetcher(
                     throw java.io.IOException("Could not finalize thumbnail cache entry for $path")
                 }
             } catch (t: Throwable) {
-                Log.e(TAG, "fetch error | path=$path", t)
+                Log.w(TAG, "fetch error | path=$path", t)
                 tmp.delete()
                 throw t
             }
@@ -54,7 +72,7 @@ class B2ThumbnailFetcher(
 
         cacheFile.setLastModified(System.currentTimeMillis())
 
-        return SourceResult(
+        SourceResult(
             source = ImageSource(cacheFile.source().buffer(), context),
             mimeType = "image/webp",
             dataSource = DataSource.DISK
@@ -75,7 +93,7 @@ class B2ThumbnailFetcher(
             data: ThumbnailSource.B2Path,
             options: Options,
             imageLoader: ImageLoader
-        ): Fetcher = B2ThumbnailFetcher(data.path, context, s3Uploader, egressRecorder)
+        ): Fetcher = B2ThumbnailFetcher(data, context, s3Uploader, egressRecorder)
     }
 
     companion object {
