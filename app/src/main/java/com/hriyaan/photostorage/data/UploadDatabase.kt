@@ -3,6 +3,7 @@ package com.hriyaan.photostorage.data
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import com.hriyaan.photostorage.cache.CloudAssetCacheDao
 
 class UploadDatabase(context: Context) {
 
@@ -13,6 +14,8 @@ class UploadDatabase(context: Context) {
     val shareLinkDao: ShareLinkDao by lazy { ShareLinkDao(helper) }
 
     val shareGalleryDao: ShareGalleryDao by lazy { ShareGalleryDao(helper) }
+
+    val cloudAssetCacheDao: CloudAssetCacheDao by lazy { CloudAssetCacheDao(helper) }
 
     val writableDatabase: SQLiteDatabase
         get() = helper.writableDatabase
@@ -86,19 +89,45 @@ class UploadDatabase(context: Context) {
                 """.trimIndent()
             )
             db.execSQL("CREATE INDEX idx_share_galleries_expires_at ON $TABLE_SHARE_GALLERIES($COL_SHARE_GALLERY_EXPIRES_AT)")
+
+            createCloudAssetCacheTable(db)
+        }
+
+        private fun createCloudAssetCacheTable(db: SQLiteDatabase) {
+            db.execSQL(
+                """
+                CREATE TABLE $TABLE_CLOUD_ASSET_CACHE (
+                    $COL_CACHE_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                    $COL_CACHE_S3_KEY TEXT NOT NULL UNIQUE,
+                    $COL_CACHE_ASSET_TYPE TEXT NOT NULL,
+                    $COL_CACHE_LOCAL_PATH TEXT NOT NULL,
+                    $COL_CACHE_SIZE_BYTES INTEGER NOT NULL,
+                    $COL_CACHE_CREATED_AT INTEGER NOT NULL,
+                    $COL_CACHE_LAST_ACCESSED_AT INTEGER NOT NULL
+                )
+                """.trimIndent()
+            )
+            db.execSQL("CREATE INDEX idx_cloud_asset_cache_s3_key ON $TABLE_CLOUD_ASSET_CACHE($COL_CACHE_S3_KEY)")
+            db.execSQL("CREATE INDEX idx_cloud_asset_cache_created_at ON $TABLE_CLOUD_ASSET_CACHE($COL_CACHE_CREATED_AT)")
+            db.execSQL("CREATE INDEX idx_cloud_asset_cache_last_accessed_at ON $TABLE_CLOUD_ASSET_CACHE($COL_CACHE_LAST_ACCESSED_AT)")
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+            if (oldVersion == 6 && newVersion == 7) {
+                createCloudAssetCacheTable(db)
+                return
+            }
             db.execSQL("DROP TABLE IF EXISTS $TABLE_SHARE_LINKS")
             db.execSQL("DROP TABLE IF EXISTS $TABLE_SHARE_GALLERIES")
             db.execSQL("DROP TABLE IF EXISTS $TABLE_UPLOADS")
+            db.execSQL("DROP TABLE IF EXISTS $TABLE_CLOUD_ASSET_CACHE")
             onCreate(db)
         }
     }
 
     internal companion object {
         const val DB_NAME = "uploads.db"
-        const val DB_VERSION = 6
+        const val DB_VERSION = 7
 
         const val TABLE_UPLOADS = "uploads"
         const val COL_ID = "id"
@@ -137,5 +166,14 @@ class UploadDatabase(context: Context) {
         const val COL_SHARE_GALLERY_ITEM_COUNT = "item_count"
         const val COL_SHARE_GALLERY_CREATED_AT = "created_at"
         const val COL_SHARE_GALLERY_EXPIRES_AT = "expires_at"
+
+        const val TABLE_CLOUD_ASSET_CACHE = "cloud_asset_cache"
+        const val COL_CACHE_ID = "id"
+        const val COL_CACHE_S3_KEY = "s3_key"
+        const val COL_CACHE_ASSET_TYPE = "asset_type"
+        const val COL_CACHE_LOCAL_PATH = "local_path"
+        const val COL_CACHE_SIZE_BYTES = "size_bytes"
+        const val COL_CACHE_CREATED_AT = "created_at"
+        const val COL_CACHE_LAST_ACCESSED_AT = "last_accessed_at"
     }
 }

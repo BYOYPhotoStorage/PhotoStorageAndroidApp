@@ -204,6 +204,15 @@ class PrefsStore(context: Context) {
         prefs.edit().putString(KEY_UPLOAD_MODE, normalized).apply()
     }
 
+    fun getCloudAssetCacheSizeMb(): Int {
+        return prefs.getInt(KEY_CLOUD_ASSET_CACHE_SIZE_MB, DEFAULT_CLOUD_ASSET_CACHE_SIZE_MB)
+    }
+
+    fun setCloudAssetCacheSizeMb(mb: Int) {
+        val clamped = mb.coerceIn(MIN_CLOUD_ASSET_CACHE_SIZE_MB, MAX_CLOUD_ASSET_CACHE_SIZE_MB)
+        prefs.edit().putInt(KEY_CLOUD_ASSET_CACHE_SIZE_MB, clamped).apply()
+    }
+
     fun getLocalDeleteStrategy(): String {
         val raw = prefs.getString(KEY_LOCAL_DELETE_STRATEGY, null)
         return if (raw != null && raw in VALID_LOCAL_DELETE_STRATEGIES) raw else LOCAL_DELETE_NEVER
@@ -375,6 +384,11 @@ class PrefsStore(context: Context) {
         private const val KEY_VIDEO_TARGET_RESOLUTION = "video_target_resolution"
         private const val KEY_UPLOAD_MODE = "upload_mode"
         private const val KEY_LOCAL_DELETE_STRATEGY = "local_delete_strategy"
+        private const val KEY_CLOUD_ASSET_CACHE_SIZE_MB = "cloud_asset_cache_size_mb"
+
+        private const val DEFAULT_CLOUD_ASSET_CACHE_SIZE_MB = 1024
+        private const val MIN_CLOUD_ASSET_CACHE_SIZE_MB = 100
+        private const val MAX_CLOUD_ASSET_CACHE_SIZE_MB = 10 * 1024
         private const val KEY_LOCAL_DELETE_DAYS = "local_delete_days"
         private const val KEY_LOCAL_DELETE_COUNT = "local_delete_count"
         private const val KEY_LOCAL_DELETE_SUPPRESS_UNTIL = "local_delete_suppress_until"
