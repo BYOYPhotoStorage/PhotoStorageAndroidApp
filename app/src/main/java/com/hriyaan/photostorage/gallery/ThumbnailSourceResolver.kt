@@ -14,14 +14,9 @@ object ThumbnailSourceResolver {
         if (localAvailable) {
             return ThumbnailSource.LocalUri(localUri!!)
         }
-        return cloudSource(record)
-    }
-
-    fun cloudSource(record: UploadRecord): ThumbnailSource.B2Path {
-        val thumbPath = resolveCloudThumbnailPath(record)
-        val fallbackPath = record.photoB2Path?.takeIf { it.isNotBlank() && it != thumbPath }
-        Log.d(TAG, "cloudSource | id=${record.id} thumb=$thumbPath fallback=$fallbackPath")
-        return ThumbnailSource.B2Path(thumbPath, fallbackPath)
+        val cloudPath = resolveCloudThumbnailPath(record)
+        Log.d(TAG, "resolve | id=${record.id} -> cloudPath=$cloudPath")
+        return ThumbnailSource.B2Path(cloudPath)
     }
 
     fun resolveCloudThumbnailPath(record: UploadRecord): String {
