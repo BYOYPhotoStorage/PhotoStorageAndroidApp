@@ -95,16 +95,11 @@ class GalleryRepository(
             } else {
                 null
             }
-            val thumb = if (matchingMedia != null) {
-                ThumbnailSource.LocalUri(matchingMedia.uri)
-            } else {
-                ThumbnailSource.B2Path(record.thumbnailB2Path.orEmpty())
-            }
             GalleryItem.CloudOnly(
                 id = "cloud:${record.id}",
                 dateTaken = record.dateTaken,
                 filename = record.filename,
-                thumbnailSource = thumb,
+                thumbnailSource = ThumbnailSourceResolver.resolve(context, matchingMedia?.uri, record),
                 uploadRecord = record
             )
         }
@@ -133,40 +128,31 @@ class GalleryRepository(
             val match: MediaStorePhoto? = mediaByUriStr[record.localUri]
                 ?: mediaByNatKey[record.filename to record.size]
 
-            when {
-                match != null && record.localPresent -> {
-                    claimedMediaUris += match.uri.toString()
-                    items += GalleryItem.Synced(
-                        id = "synced:${record.id}",
-                        dateTaken = record.dateTaken,
-                        filename = record.filename,
-                        thumbnailSource = ThumbnailSource.LocalUri(match.uri),
-                        mediaStoreUri = match.uri,
-                        uploadRecord = record
-                    )
-                    syncedCount++
-                }
-                match != null -> {
-                    claimedMediaUris += match.uri.toString()
-                    items += GalleryItem.CloudOnly(
-                        id = "cloud:${record.id}",
-                        dateTaken = record.dateTaken,
-                        filename = record.filename,
-                        thumbnailSource = ThumbnailSource.LocalUri(match.uri),
-                        uploadRecord = record
-                    )
-                    cloudOnlyCount++
-                }
-                else -> {
-                    items += GalleryItem.CloudOnly(
-                        id = "cloud:${record.id}",
-                        dateTaken = record.dateTaken,
-                        filename = record.filename,
-                        thumbnailSource = ThumbnailSource.B2Path(record.thumbnailB2Path.orEmpty()),
-                        uploadRecord = record
-                    )
-                    cloudOnlyCount++
-                }
+            val localAvailable = match != null && record.localPresent
+                    && ThumbnailSourceResolver.isLocalUriAvailable(context, match.uri)
+
+            if (localAvailable) {
+                claimedMediaUris += match.uri.toString()
+                items += GalleryItem.Synced(
+                    id = "synced:${record.id}",
+                    dateTaken = record.dateTaken,
+                    filename = record.filename,
+                    thumbnailSource = ThumbnailSource.LocalUri(match.uri),
+                    mediaStoreUri = match.uri,
+                    uploadRecord = record
+                )
+                syncedCount++
+            } else {
+                items += GalleryItem.CloudOnly(
+                    id = "cloud:${record.id}",
+                    dateTaken = record.dateTaken,
+                    filename = record.filename,
+                    thumbnailSource = ThumbnailSource.B2Path(
+                        ThumbnailSourceResolver.resolveCloudThumbnailPath(record)
+                    ),
+                    uploadRecord = record
+                )
+                cloudOnlyCount++
             }
         }
 
