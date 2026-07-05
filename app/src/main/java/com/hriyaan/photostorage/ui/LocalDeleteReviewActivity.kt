@@ -25,10 +25,10 @@ import com.hriyaan.photostorage.PhotoBackupApp
 import com.hriyaan.photostorage.R
 import com.hriyaan.photostorage.data.UploadRecord
 import com.hriyaan.photostorage.gallery.ThumbnailSource
+import com.hriyaan.photostorage.gallery.ThumbnailSourceResolver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 import java.text.CharacterIterator
 import java.text.StringCharacterIterator
 
@@ -179,11 +179,11 @@ class LocalDeleteReviewActivity : AppCompatActivity() {
                 }
 
                 val context = itemView.context
-                val localFile = File(Uri.parse(record.localUri).path ?: "")
-                val data: Any = if (localFile.exists()) {
-                    Uri.parse(record.localUri)
-                } else {
-                    ThumbnailSource.B2Path(record.thumbnailB2Path.orEmpty())
+                val localUri = runCatching { Uri.parse(record.localUri) }.getOrNull()
+                val source = ThumbnailSourceResolver.resolve(context, localUri, record)
+                val data: Any = when (source) {
+                    is ThumbnailSource.LocalUri -> source.uri
+                    is ThumbnailSource.B2Path -> source
                 }
 
                 val request = ImageRequest.Builder(context)
