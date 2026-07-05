@@ -83,3 +83,25 @@ Typical cost ranges from $0.30 (simple fix, passes first try) to $3--7 (complex 
 ### Disabling
 
 To temporarily disable the workflow without deleting it, add a branch protection rule or comment out the trigger conditions in `.github/workflows/claude-android-fix.yml`.
+
+## End-to-end testing
+
+The E2E runner sequences adb, the companion app, Maestro, and the cloud harness into reproducible scenarios.
+
+### Prerequisites
+
+1. Put Backblaze B2 credentials in `e2e-runner/.env` (this file is gitignored):
+   ```bash
+   B2_KEY_ID=...
+   B2_APPLICATION_KEY=...
+   ```
+2. Upload reference photos/videos to the `refImages0307` bucket. If you upload them to the bucket root, run the baseline with `B2_REF_PREFIX=""`; if you use a prefix such as `smoke/`, set `B2_REF_PREFIX=smoke/`.
+3. Connect an Android device or start an emulator.
+
+### Run the baseline scenario
+
+```bash
+B2_REF_PREFIX="" make e2e-baseline
+```
+
+This injects 3 photos, logs in via Maestro, waits for uploads, and verifies the objects in `test0307`.
