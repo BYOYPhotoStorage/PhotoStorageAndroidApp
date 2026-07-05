@@ -1,0 +1,20 @@
+appId: com.hriyaan.photostorage
+tags:
+  - e2e
+---
+# Trigger a manual index sync from the Gallery overflow menu.
+# Assumes the app is already logged in and at the gallery screen.
+
+- launchApp
+
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000
+
+- tapOn: "More options"
+
+- extendedWaitUntil:
+    visible: "Back up index now"
+    timeout: 5000
+
+- tapOn: "Back up index now"

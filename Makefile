@@ -7,7 +7,19 @@ COMPANION_PACKAGE := com.photostorage.tester
 COMPANION_ACTIVITY := $(COMPANION_PACKAGE)/.MainActivity
 COMPANION_MODULE := companion
 
-.PHONY: help build test lint install run bundle clean stop logs kill maestro-test build-companion install-companion run-companion clean-companion kill-companion logs-companion
+UV := uv
+E2E_TAG ?= manual
+E2E_REPORT ?= ./e2e-reports/$(E2E_TAG).json
+E2E_BUCKET ?= test0307
+E2E_DIR := e2e-runner
+E2E_RUNNER := ./e2e-runner/run-scenario.sh
+
+ifneq (,$(wildcard ./e2e-runner/.env))
+    include ./e2e-runner/.env
+    export
+endif
+
+.PHONY: help build test lint install run bundle clean stop logs kill maestro-test build-companion install-companion run-companion clean-companion kill-companion logs-companion e2e-baseline e2e-verify e2e-clean e2e-clean-tag e2e-clean-all
 
 help: ## Show available commands
 	@echo "PhotoStorage - available make commands"
@@ -23,6 +35,14 @@ help: ## Show available commands
 	@echo "  make logs    - Tail logcat filtered to this app"
 	@echo "  make kill    - Force-stop the app on the connected device"
 	@echo "  make maestro-test - Run Maestro smoke test (test0307 login)"
+	@echo ""
+	@echo "E2E runner - available make commands"
+	@echo ""
+	@echo "  make e2e-baseline       - Run the baseline inject + upload E2E scenario"
+	@echo "  make e2e-verify         - Verify uploaded media for E2E_TAG"
+	@echo "  make e2e-clean          - Delete all ps_test_ objects and device test media"
+	@echo "  make e2e-clean-tag      - Delete test media objects for E2E_TAG"
+	@echo "  make e2e-clean-all      - Delete every ps_test_ object from the upload bucket"
 	@echo ""
 	@echo "Companion app - available make commands"
 	@echo ""
@@ -83,6 +103,9 @@ maestro-test: ## Run Maestro smoke test (login with test0307 bucket)
 	$(ADB) shell pm grant $(PACKAGE) android.permission.POST_NOTIFICATIONS || true
 	JAVA_HOME="$(MAESTRO_JAVA_HOME)" PATH="$(HOME)/.maestro/bin:$(PATH)" $(MAESTRO) test $(MAESTRO_FLOW)
 
+e2e-baseline: ## Run the baseline inject + upload E2E scenario
+	$(E2E_RUNNER) $(PWD)/e2e-runner/scenarios/photo-upload-baseline.sh
+
 build-companion: ## Compile the companion debug app
 	$(GRADLE) :$(COMPANION_MODULE):build --console=plain --quiet
 
@@ -97,3 +120,34 @@ kill-companion: ## Force-stop the companion app on the connected device
 
 logs-companion: ## Tail logcat filtered to the companion app (run while app is open)
 	$(ADB) logcat --pid=$$($(ADB) shell pidof $(COMPANION_PACKAGE))
+
+e2e-verify: ## Verify uploaded media for E2E_TAG (default: manual)
+	$(UV) run --with-requirements $(E2E_DIR)/requirements.txt \
+		$(E2E_DIR)/verify_bucket.py \
+		--tag $(E2E_TAG) \
+		--report $(E2E_REPORT) \
+		--bucket $(E2E_BUCKET)
+
+e2e-clean-tag: ## Delete test media objects for E2E_TAG (default: manual)
+	$(UV) run --with-requirements $(E2E_DIR)/requirements.txt \
+		$(E2E_DIR)/cleanup_bucket.py \
+		--tag $(E2E_TAG) \
+		--yes \
+		--bucket $(E2E_BUCKET)
+
+e2e-clean-all: ## Delete every ps_test_ object from the upload bucket
+	$(UV) run --with-requirements $(E2E_DIR)/requirements.txt \
+		$(E2E_DIR)/cleanup_bucket.py \
+		--all-test-media \
+		--yes \
+		--bucket $(E2E_BUCKET)
+
+e2e-clean: ## Delete all ps_test_ objects from the test bucket and device
+	$(UV) run --with-requirements $(E2E_DIR)/requirements.txt \
+		$(E2E_DIR)/cleanup_bucket.py \
+		--all-test-media \
+		--yes \
+		--bucket $(E2E_BUCKET)
+	$(ADB) shell am start-service \
+		-a com.photostorage.tester.WIPE_ALL_TEST_MEDIA \
+		-n com.photostorage.tester/.InjectionService || true
