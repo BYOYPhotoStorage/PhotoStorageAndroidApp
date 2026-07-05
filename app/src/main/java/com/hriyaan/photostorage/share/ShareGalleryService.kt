@@ -1,5 +1,6 @@
 package com.hriyaan.photostorage.share
 
+import android.util.Log
 import aws.smithy.kotlin.runtime.content.ByteStream
 import com.hriyaan.photostorage.b2.S3Uploader
 import com.hriyaan.photostorage.data.ShareGalleryDao
@@ -92,7 +93,10 @@ class ShareGalleryService(
     suspend fun deleteExpiredGalleries(now: Long = System.currentTimeMillis()): Int {
         val expired = shareGalleryDao.getOlderThan(now)
         for (record in expired) {
-            s3Uploader.deleteObject(record.htmlB2Path)
+            s3Uploader.deleteObjectPermanently(record.htmlB2Path)
+                .onFailure {
+                    Log.e("ShareGalleryService", "Failed to delete ${record.htmlB2Path}", it)
+                }
         }
         return shareGalleryDao.deleteOlderThan(now)
     }

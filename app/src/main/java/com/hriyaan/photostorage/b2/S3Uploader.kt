@@ -2,12 +2,15 @@ package com.hriyaan.photostorage.b2
 
 import android.util.Log
 import aws.sdk.kotlin.services.s3.S3Client
+import aws.sdk.kotlin.services.s3.model.DeleteMarkerEntry
 import aws.sdk.kotlin.services.s3.model.DeleteObjectRequest
 import aws.sdk.kotlin.services.s3.model.GetObjectRequest
 import aws.sdk.kotlin.services.s3.model.HeadObjectRequest
 import aws.sdk.kotlin.services.s3.model.ListBucketsRequest
+import aws.sdk.kotlin.services.s3.model.ListObjectVersionsRequest
 import aws.sdk.kotlin.services.s3.model.NoSuchKey
 import aws.sdk.kotlin.services.s3.model.NotFound
+import aws.sdk.kotlin.services.s3.model.ObjectVersion
 import aws.sdk.kotlin.services.s3.model.PutObjectRequest
 import aws.sdk.kotlin.services.s3.presigners.presignGetObject
 import aws.smithy.kotlin.runtime.content.ByteStream
@@ -56,6 +59,50 @@ class S3Uploader(
             } catch (_: NotFound) {
             }
             Unit
+        }
+    }
+
+    suspend fun deleteObjectPermanently(path: String): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val versionIds = mutableListOf<String>()
+            var keyMarker: String? = null
+            var versionIdMarker: String? = null
+
+            do {
+                val response = client.listObjectVersions(ListObjectVersionsRequest {
+                    bucket = this@S3Uploader.bucket
+                    prefix = path
+                    this.keyMarker = keyMarker
+                    this.versionIdMarker = versionIdMarker
+                })
+
+                response.versions
+                    ?.filter { it.key == path }
+                    ?.mapNotNullTo(versionIds) { it.versionId }
+
+                response.deleteMarkers
+                    ?.filter { it.key == path }
+                    ?.mapNotNullTo(versionIds) { it.versionId }
+
+                keyMarker = response.nextKeyMarker
+                versionIdMarker = response.nextVersionIdMarker
+            } while (response.isTruncated == true)
+
+            if (versionIds.isEmpty()) {
+                deleteObject(path).getOrThrow()
+            } else {
+                versionIds.forEach { versionId ->
+                    try {
+                        client.deleteObject(DeleteObjectRequest {
+                            bucket = this@S3Uploader.bucket
+                            key = path
+                            this.versionId = versionId
+                        })
+                    } catch (_: NoSuchKey) {
+                    } catch (_: NotFound) {
+                    }
+                }
+            }
         }
     }
 

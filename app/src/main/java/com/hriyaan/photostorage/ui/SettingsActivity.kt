@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.text.format.DateUtils
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.CompoundButton
@@ -560,7 +561,10 @@ class SettingsActivity : AppCompatActivity() {
         if (uploader != null) {
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) {
-                    uploader.deleteObject(LOGS_B2_PATH)
+                    uploader.deleteObjectPermanently(LOGS_B2_PATH)
+                        .onFailure {
+                            Log.e("SettingsActivity", "Failed to delete logs", it)
+                        }
                 }
                 updateDiagnosticsStatus()
                 Toast.makeText(this@SettingsActivity, R.string.settings_diagnostics_cleared, Toast.LENGTH_SHORT).show()
