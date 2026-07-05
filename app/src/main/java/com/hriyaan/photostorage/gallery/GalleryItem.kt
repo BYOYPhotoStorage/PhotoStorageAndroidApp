@@ -42,5 +42,5 @@ sealed class GalleryItem {
 
 sealed class ThumbnailSource {
     data class LocalUri(val uri: Uri) : ThumbnailSource()
-    data class B2Path(val path: String) : ThumbnailSource()
+    data class B2Path(val path: String, val fallbackPath: String? = null) : ThumbnailSource()
 }
