@@ -1,6 +1,7 @@
 package com.hriyaan.photostorage.thumbnail
 
 import android.content.Context
+import android.util.Log
 import coil.ImageLoader
 import coil.decode.DataSource
 import coil.decode.ImageSource
@@ -23,22 +24,32 @@ class B2ThumbnailFetcher(
 ) : Fetcher {
 
     override suspend fun fetch(): FetchResult {
+        Log.d(TAG, "fetch start | path=$path")
+        if (path.isBlank()) {
+            Log.e(TAG, "fetch abort | blank path")
+            throw IllegalArgumentException("Cannot fetch blank B2 thumbnail path")
+        }
         val cacheDir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
         val cacheFile = File(cacheDir, cacheKey(path))
 
         if (!cacheFile.exists()) {
             val tmp = File(cacheDir, "${cacheKey(path)}.tmp")
             try {
+                Log.d(TAG, "fetch download | path=$path tmp=${tmp.absolutePath}")
                 s3Uploader.downloadObject(path, tmp).getOrThrow()
+                Log.d(TAG, "fetch downloaded | path=$path size=${tmp.length()}")
                 egressRecorder?.invoke(tmp.length())
                 if (!tmp.renameTo(cacheFile)) {
                     tmp.delete()
                     throw java.io.IOException("Could not finalize thumbnail cache entry for $path")
                 }
             } catch (t: Throwable) {
+                Log.e(TAG, "fetch error | path=$path", t)
                 tmp.delete()
                 throw t
             }
+        } else {
+            Log.d(TAG, "fetch cache hit | path=$path cache=${cacheFile.absolutePath}")
         }
 
         cacheFile.setLastModified(System.currentTimeMillis())
@@ -65,5 +76,9 @@ class B2ThumbnailFetcher(
             options: Options,
             imageLoader: ImageLoader
         ): Fetcher = B2ThumbnailFetcher(data.path, context, s3Uploader, egressRecorder)
+    }
+
+    companion object {
+        private const val TAG = "B2ThumbnailFetcher"
     }
 }
