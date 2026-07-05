@@ -205,15 +205,17 @@ class DeletionEngine(
     }
 
     private suspend fun deleteCloudObjects(record: UploadRecord): Result<Unit> = coroutineScope {
-        val photoPath = record.photoB2Path
-        val thumbPath = record.thumbnailB2Path
-        if (photoPath.isNullOrEmpty() && thumbPath.isNullOrEmpty()) {
+        val paths = listOfNotNull(
+            record.photoB2Path?.takeIf { it.isNotEmpty() },
+            record.thumbnailB2Path?.takeIf { it.isNotEmpty() },
+            record.originalPathB2?.takeIf { it.isNotEmpty() }
+        )
+
+        if (paths.isEmpty()) {
             return@coroutineScope Result.success(Unit)
         }
-        val jobs = listOfNotNull(
-            photoPath?.takeIf { it.isNotEmpty() }?.let { p -> async { s3Uploader.deleteObject(p) } },
-            thumbPath?.takeIf { it.isNotEmpty() }?.let { p -> async { s3Uploader.deleteObject(p) } }
-        )
+
+        val jobs = paths.map { p -> async { s3Uploader.deleteObjectPermanently(p) } }
         val results = jobs.awaitAll()
         val failure = results.firstOrNull { it.isFailure }
         if (failure != null) {
