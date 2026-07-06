@@ -19,7 +19,7 @@ ifneq (,$(wildcard ./e2e-runner/.env))
     export
 endif
 
-.PHONY: help build test lint install run bundle clean stop logs kill maestro-test build-companion install-companion run-companion clean-companion kill-companion logs-companion e2e-baseline e2e-verify e2e-clean e2e-clean-tag e2e-clean-all
+.PHONY: help build test lint install run bundle clean reset stop logs kill maestro-test build-companion install-companion run-companion clean-companion kill-companion logs-companion e2e-baseline e2e-idempotent e2e-verify e2e-clean e2e-clean-tag e2e-clean-all
 
 help: ## Show available commands
 	@echo "PhotoStorage - available make commands"
@@ -31,6 +31,7 @@ help: ## Show available commands
 	@echo "  make run     - Install and launch the app on connected device"
 	@echo "  make bundle  - Build release app bundle (AAB)"
 	@echo "  make clean   - Delete build outputs"
+	@echo "  make reset   - Force-stop, clear app data, and uninstall the main app"
 	@echo "  make stop    - Stop the Gradle daemon"
 	@echo "  make logs    - Tail logcat filtered to this app"
 	@echo "  make kill    - Force-stop the app on the connected device"
@@ -38,11 +39,12 @@ help: ## Show available commands
 	@echo ""
 	@echo "E2E runner - available make commands"
 	@echo ""
+	@echo "  make e2e-baseline       - B2_REF_PREFIX=\"\" make e2e-baseline"
 	@echo "  make e2e-baseline       - Run the baseline inject + upload E2E scenario"
 	@echo "  make e2e-verify         - Verify uploaded media for E2E_TAG"
 	@echo "  make e2e-clean          - Delete all ps_test_ objects and device test media"
 	@echo "  make e2e-clean-tag      - Delete test media objects for E2E_TAG"
-	@echo "  make e2e-clean-all      - Delete every ps_test_ object from the upload bucket"
+	@echo "  make e2e-clean-all      - Delete every object from the upload bucket"
 	@echo ""
 	@echo "Companion app - available make commands"
 	@echo ""
@@ -77,6 +79,13 @@ bundle: ## Build release app bundle (AAB)
 clean: ## Delete build outputs
 	$(GRADLE) clean --console=plain --quiet
 
+reset: ## Force-stop, clear app data, and uninstall the main app
+	@echo "Resetting $(PACKAGE)..."
+	$(ADB) shell am force-stop $(PACKAGE) || true
+	$(ADB) shell pm clear $(PACKAGE) || true
+	$(ADB) uninstall $(PACKAGE) || true
+	@echo "Reset complete."
+
 stop: ## Stop the Gradle daemon
 	$(GRADLE) --stop
 
@@ -105,6 +114,9 @@ maestro-test: ## Run Maestro smoke test (login with test0307 bucket)
 
 e2e-baseline: ## Run the baseline inject + upload E2E scenario
 	$(E2E_RUNNER) $(PWD)/e2e-runner/scenarios/photo-upload-baseline.sh
+
+e2e-idempotent: ## Run the idempotent photo lifecycle E2E scenario
+	$(E2E_RUNNER) $(PWD)/e2e-runner/scenarios/idempotent-lifecycle.sh
 
 build-companion: ## Compile the companion debug app
 	$(GRADLE) :$(COMPANION_MODULE):build --console=plain --quiet
@@ -135,10 +147,10 @@ e2e-clean-tag: ## Delete test media objects for E2E_TAG (default: manual)
 		--yes \
 		--bucket $(E2E_BUCKET)
 
-e2e-clean-all: ## Delete every ps_test_ object from the upload bucket
+e2e-clean-all: ## Delete every object from the upload bucket
 	$(UV) run --with-requirements $(E2E_DIR)/requirements.txt \
 		$(E2E_DIR)/cleanup_bucket.py \
-		--all-test-media \
+		--empty-bucket \
 		--yes \
 		--bucket $(E2E_BUCKET)
 
