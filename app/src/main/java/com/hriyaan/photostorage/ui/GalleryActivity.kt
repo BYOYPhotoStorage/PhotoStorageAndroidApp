@@ -92,6 +92,7 @@ class GalleryActivity : AppCompatActivity() {
     ) { granted ->
         if (granted) {
             startObservingMode(currentMode)
+            maybeRequestNotificationPermission()
         } else {
             Toast.makeText(this, R.string.permission_denied, Toast.LENGTH_LONG).show()
             finish()
@@ -252,10 +253,9 @@ class GalleryActivity : AppCompatActivity() {
 
         renderIndexSyncStatus()
 
-        maybeRequestNotificationPermission()
-
         if (PhotoPermission.isGranted(this)) {
             startObservingMode(currentMode)
+            maybeRequestNotificationPermission()
         } else {
             permissionLauncher.launch(PhotoPermission.PERMISSION)
         }
