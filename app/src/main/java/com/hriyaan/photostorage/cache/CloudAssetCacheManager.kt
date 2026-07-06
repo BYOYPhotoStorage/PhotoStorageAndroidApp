@@ -37,6 +37,19 @@ class CloudAssetCacheManager(
         s3Key: String,
         filename: String,
         onProgress: ((bytesRead: Long, totalBytes: Long) -> Unit)? = null
+    ): Result<File> = downloadAsset(s3Key, filename, AssetType.VIDEO, onProgress)
+
+    suspend fun downloadPhoto(
+        s3Key: String,
+        filename: String,
+        onProgress: ((bytesRead: Long, totalBytes: Long) -> Unit)? = null
+    ): Result<File> = downloadAsset(s3Key, filename, AssetType.PHOTO, onProgress)
+
+    private suspend fun downloadAsset(
+        s3Key: String,
+        filename: String,
+        assetType: AssetType,
+        onProgress: ((bytesRead: Long, totalBytes: Long) -> Unit)? = null
     ): Result<File> = withContext(Dispatchers.IO) {
         val lock = keyLocks.computeIfAbsent(s3Key) { Mutex() }
         lock.lock()
@@ -74,7 +87,7 @@ class CloudAssetCacheManager(
                     val now = System.currentTimeMillis()
                     val entry = CloudAssetCacheEntry(
                         s3Key = s3Key,
-                        assetType = AssetType.VIDEO,
+                        assetType = assetType,
                         localPath = destFile.absolutePath,
                         sizeBytes = destFile.length(),
                         createdAt = now,

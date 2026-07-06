@@ -231,6 +231,8 @@
     <string name="video_cloud_playback">Could not play cloud video</string>
     <string name="video_playback_error">Unable to play video</string>
     <string name="video_download_wifi_only">Connect to Wi-Fi to download this video</string>
+    <string name="photo_cloud_download">Could not load photo</string>
+    <string name="photo_download_wifi_only">Connect to Wi-Fi to download this photo</string>
 
     <plurals name="folder_items_count">
         <item quantity="one">%1$d item</item>
