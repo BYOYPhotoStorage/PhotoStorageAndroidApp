@@ -25,7 +25,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import kotlin.time.Duration.Companion.seconds
 
-class S3Uploader(
+open class S3Uploader(
     private val client: S3Client,
     private val bucket: String
 ) {
@@ -126,7 +126,7 @@ class S3Uploader(
         }
     }
 
-    suspend fun headObjectSize(path: String): Result<Long?> = withContext(Dispatchers.IO) {
+    open suspend fun headObjectSize(path: String): Result<Long?> = withContext(Dispatchers.IO) {
         runCatching {
             try {
                 val response = client.headObject(HeadObjectRequest {
@@ -142,10 +142,10 @@ class S3Uploader(
         }
     }
 
-    suspend fun downloadObject(path: String, dest: File): Result<Unit> =
+    open suspend fun downloadObject(path: String, dest: File): Result<Unit> =
         downloadObject(path, dest, onProgress = null)
 
-    suspend fun downloadObject(
+    open suspend fun downloadObject(
         path: String,
         dest: File,
         onProgress: ((bytesRead: Long, totalBytes: Long) -> Unit)?

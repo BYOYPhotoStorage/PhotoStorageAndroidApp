@@ -63,6 +63,10 @@ class DetailActivity : AppCompatActivity() {
         )
         s3Uploader = uploader
 
+        val egressRecorder: (Long) -> Unit = { bytes ->
+            prefsStore.setEgressBytesMonth(prefsStore.getEgressBytesMonth() + bytes)
+        }
+
         val cacheManager = CloudAssetCacheManager(
             context = this,
             s3Uploader = uploader,
@@ -70,12 +74,10 @@ class DetailActivity : AppCompatActivity() {
             config = CloudAssetCacheConfig(
                 maxSizeBytes = prefsStore.getCloudAssetCacheSizeMb() * 1024L * 1024L
             ),
-            egressRecorder = { bytes ->
-                prefsStore.setEgressBytesMonth(prefsStore.getEgressBytesMonth() + bytes)
-            }
+            egressRecorder = egressRecorder
         )
 
-        val imageLoader = buildImageLoader(uploader)
+        val imageLoader = buildImageLoader(uploader, egressRecorder)
 
         adapter = DetailAdapter(
             imageLoader,
@@ -129,7 +131,10 @@ class DetailActivity : AppCompatActivity() {
         return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
     }
 
-    private fun buildImageLoader(uploader: S3Uploader): ImageLoader {
+    private fun buildImageLoader(
+        uploader: S3Uploader,
+        egressRecorder: (Long) -> Unit
+    ): ImageLoader {
         val ctx = this
         val cacheDir = File(cacheDir, "detail_images").also { it.mkdirs() }
         return ImageLoader.Builder(ctx)
@@ -146,7 +151,7 @@ class DetailActivity : AppCompatActivity() {
             }
             .components {
                 add(VideoFrameFetcher.Factory(ctx))
-                add(B2ThumbnailFetcher.Factory(ctx, uploader, null))
+                add(B2ThumbnailFetcher.Factory(ctx, uploader, egressRecorder))
             }
             .build()
     }

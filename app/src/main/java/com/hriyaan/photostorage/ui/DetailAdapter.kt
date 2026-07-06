@@ -101,6 +101,10 @@ class DetailAdapter(
                     null
                 }
             )
+
+            if (item is GalleryItem.CloudOnly && !isVideo) {
+                downloadCloudPhoto(item)
+            }
         }
 
         private fun startVideo(uri: Uri) {
@@ -200,6 +204,78 @@ class DetailAdapter(
                     }
                 )
             }
+        }
+
+        private fun downloadCloudPhoto(item: GalleryItem.CloudOnly) {
+            val context = binding.root.context
+            val s3Key = item.uploadRecord.photoB2Path
+            if (s3Key == null) {
+                Toast.makeText(context, R.string.photo_cloud_download, Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            downloadJob?.cancel()
+            downloadJob = scope.launch {
+                val cached = cacheManager.getCachedFile(s3Key)
+                if (cached != null) {
+                    loadPhoto(Uri.fromFile(cached))
+                    return@launch
+                }
+
+                if (!canDownload()) {
+                    Toast.makeText(context, R.string.photo_download_wifi_only, Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
+
+                binding.videoPlayButton.isVisible = false
+                binding.downloadIndeterminate.isVisible = true
+                binding.downloadProgressBar.isVisible = false
+
+                val result = cacheManager.downloadPhoto(
+                    s3Key = s3Key,
+                    filename = item.filename,
+                    onProgress = { bytesRead, totalBytes ->
+                        if (!isActive) return@downloadPhoto
+                        scope.launch(Dispatchers.Main) {
+                            if (totalBytes > 0) {
+                                binding.downloadIndeterminate.isVisible = false
+                                binding.downloadProgressBar.isVisible = true
+                                binding.downloadProgressBar.progress = (bytesRead * 100 / totalBytes).toInt()
+                            }
+                        }
+                    }
+                )
+
+                if (!isActive) return@launch
+
+                result.fold(
+                    onSuccess = { file -> loadPhoto(Uri.fromFile(file)) },
+                    onFailure = {
+                        Toast.makeText(context, R.string.photo_cloud_download, Toast.LENGTH_SHORT).show()
+                        resetPhotoDownloadState()
+                    }
+                )
+            }
+        }
+
+        private fun loadPhoto(uri: Uri) {
+            val context = binding.root.context
+            val request = ImageRequest.Builder(context)
+                .data(uri)
+                .placeholder(R.drawable.thumbnail_placeholder)
+                .error(R.drawable.thumbnail_error)
+                .target(binding.photoView)
+                .build()
+            imageLoader.enqueue(request)
+            binding.downloadIndeterminate.isVisible = false
+            binding.downloadProgressBar.isVisible = false
+            binding.downloadProgressBar.progress = 0
+        }
+
+        private fun resetPhotoDownloadState() {
+            binding.downloadIndeterminate.isVisible = false
+            binding.downloadProgressBar.isVisible = false
+            binding.downloadProgressBar.progress = 0
         }
 
         private fun isVideo(item: GalleryItem): Boolean = when (item) {

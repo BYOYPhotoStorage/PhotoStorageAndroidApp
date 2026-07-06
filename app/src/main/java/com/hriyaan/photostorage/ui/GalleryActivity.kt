@@ -177,7 +177,14 @@ class GalleryActivity : AppCompatActivity() {
         )
         s3Uploader = uploader
 
-        val cacheFactory = ThumbnailCacheFactory(applicationContext, uploader, prefsStore)
+        val cacheFactory = ThumbnailCacheFactory(
+            applicationContext,
+            uploader,
+            prefsStore,
+            egressRecorder = { bytes ->
+                prefsStore.setEgressBytesMonth(prefsStore.getEgressBytesMonth() + bytes)
+            }
+        )
 
         deletionEngine = DeletionEngine(
             applicationContext,

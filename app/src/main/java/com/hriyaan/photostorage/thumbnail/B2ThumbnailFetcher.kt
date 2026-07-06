@@ -32,7 +32,8 @@ class B2ThumbnailFetcher(
         val cacheDir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
         val cacheFile = File(cacheDir, cacheKey(path))
 
-        if (!cacheFile.exists()) {
+        if (!cacheFile.exists() || cacheFile.length() == 0L) {
+            if (cacheFile.exists()) cacheFile.delete()
             val tmp = File(cacheDir, "${cacheKey(path)}.tmp")
             try {
                 Log.d(TAG, "fetch download | path=$path tmp=${tmp.absolutePath}")
