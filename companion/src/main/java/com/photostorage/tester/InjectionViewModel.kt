@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,29 +26,53 @@ class InjectionViewModel(application: Application) : AndroidViewModel(applicatio
     val statusLog: StateFlow<String> = _statusLog
 
     private val injector = MediaInjector(application)
+    private val cache = RefAssetCache(File(application.filesDir, "refAssetCache"))
 
     fun refreshPool(config: InjectionConfig) {
         viewModelScope.launch(Dispatchers.IO) {
             _isWorking.value = true
-            appendStatus("Listing pool…")
-            val credentials = B2Credentials(config.b2KeyId, config.b2AppKey, config.refBucket)
-            val s3Config = S3Config.forBucket(config.refBucket, config.b2Region)
-            val client = S3ClientFactory.create(credentials, s3Config)
-            val bucketClient = RefBucketClient(client, config.refBucket)
-            try {
-                val result = bucketClient.listAssets(config.prefix)
-                val assets = result.getOrThrow()
-                _poolAssets.value = assets.filter {
+            val cached = cache.load(config.refBucket, config.prefix)
+            if (cached != null) {
+                _poolAssets.value = cached.filter {
                     it.kind == RefAsset.Kind.PHOTO || it.kind == RefAsset.Kind.VIDEO
                 }
                 _selectedKeys.value = emptySet()
-                appendStatus("Pool listed: ${assets.size} assets")
-            } catch (e: Throwable) {
-                appendStatus("Pool list failed: ${e.message}")
-            } finally {
-                bucketClient.close()
+                appendStatus("Pool loaded from cache: ${cached.size} assets")
                 _isWorking.value = false
+                return@launch
             }
+            fetchAndCachePool(config)
+        }
+    }
+
+    fun refreshFromCloud(config: InjectionConfig) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _isWorking.value = true
+            cache.clear(config.refBucket, config.prefix)
+            appendStatus("Cache cleared, fetching from cloud…")
+            fetchAndCachePool(config)
+        }
+    }
+
+    private suspend fun fetchAndCachePool(config: InjectionConfig) {
+        val credentials = B2Credentials(config.b2KeyId, config.b2AppKey, config.refBucket)
+        val s3Config = S3Config.forBucket(config.refBucket, config.b2Region)
+        val client = S3ClientFactory.create(credentials, s3Config)
+        val bucketClient = RefBucketClient(client, config.refBucket)
+        try {
+            val result = bucketClient.listAssets(config.prefix)
+            val assets = result.getOrThrow()
+            cache.save(config.refBucket, config.prefix, assets)
+            _poolAssets.value = assets.filter {
+                it.kind == RefAsset.Kind.PHOTO || it.kind == RefAsset.Kind.VIDEO
+            }
+            _selectedKeys.value = emptySet()
+            appendStatus("Pool listed from cloud: ${assets.size} assets")
+        } catch (e: Throwable) {
+            appendStatus("Pool list failed: ${e.message}")
+        } finally {
+            bucketClient.close()
+            _isWorking.value = false
         }
     }
 

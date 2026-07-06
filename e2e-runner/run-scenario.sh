@@ -29,8 +29,12 @@ cleanup() {
 
     collect_artifacts || true
     zip_artifacts || true
-    cleanup_bucket "${RUN_ID}" || true
-    delete_media_by_tag "${RUN_ID}" || true
+    if declare -f scenario_cleanup >/dev/null; then
+        scenario_cleanup || true
+    else
+        cleanup_bucket "${RUN_ID}" || true
+        delete_media_by_tag "${RUN_ID}" || true
+    fi
     adb_cmd shell cmd connectivity airplane-mode disable >/dev/null 2>&1 || true
     restore_screen_timeout || true
 

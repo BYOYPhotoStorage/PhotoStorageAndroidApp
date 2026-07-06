@@ -22,6 +22,7 @@ androidxTestRunner = "1.6.2"
 androidxTestOrchestrator = "1.5.0"
 firebaseBom = "33.13.0"
 exifinterface = "1.3.7"
+json = "20231013"
 
 [libraries]
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
@@ -47,6 +48,7 @@ androidx-test-orchestrator = { module = "androidx.test:orchestrator", version.re
 uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics-ktx" }
+json = { module = "org.json:json", version.ref = "json" }
 androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version.ref = "exifinterface" }
 
 [plugins]

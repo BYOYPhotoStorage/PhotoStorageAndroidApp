@@ -1,0 +1,47 @@
+appId: com.hriyaan.photostorage
+tags:
+  - e2e
+  - lifecycle
+---
+# Delete the newest items from the cloud.
+# Assumes the app is at the gallery. The flow switches to Cloud view, selects
+# the first three grid items (the most recently injected "new" media), and
+# confirms the cloud-only delete.
+
+- launchApp
+
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000
+
+- tapOn: "Cloud"
+
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000
+
+# Select the three newest items.
+- longPressOn:
+    id: "com.hriyaan.photostorage:id/photoImage"
+    index: 0
+
+- tapOn:
+    id: "com.hriyaan.photostorage:id/photoImage"
+    index: 1
+
+- tapOn:
+    id: "com.hriyaan.photostorage:id/photoImage"
+    index: 2
+
+- tapOn: "Delete"
+
+- extendedWaitUntil:
+    visible: "Delete from cloud?"
+    timeout: 5000
+
+- tapOn: "Delete"
+
+# Wait for the gallery to settle back to the non-selection state.
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000

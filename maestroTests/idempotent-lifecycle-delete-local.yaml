@@ -1,0 +1,47 @@
+appId: com.hriyaan.photostorage
+tags:
+  - e2e
+  - lifecycle
+---
+# Delete the newest items from the device only.
+# Assumes the app is at the gallery in Merged view. The flow switches to Local
+# view, selects the first three grid items (the most recently injected "new"
+# media), and confirms the local-only delete.
+
+- launchApp
+
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000
+
+- tapOn: "Local"
+
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000
+
+# Select the three newest items.
+- longPressOn:
+    id: "com.hriyaan.photostorage:id/photoImage"
+    index: 0
+
+- tapOn:
+    id: "com.hriyaan.photostorage:id/photoImage"
+    index: 1
+
+- tapOn:
+    id: "com.hriyaan.photostorage:id/photoImage"
+    index: 2
+
+- tapOn: "Delete"
+
+- extendedWaitUntil:
+    visible: "Delete from this device?"
+    timeout: 5000
+
+- tapOn: "Delete"
+
+# Wait for the gallery to settle back to the non-selection state.
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000

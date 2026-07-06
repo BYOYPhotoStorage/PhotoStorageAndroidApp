@@ -30,6 +30,15 @@ CHUNK_SIZE = 1024 * 1024  # 1 MiB
 _logger = logging.getLogger("verify_bucket")
 
 
+def _parse_bool(value: str) -> bool:
+    lowered = value.lower()
+    if lowered in ("true", "1", "yes"):
+        return True
+    if lowered in ("false", "0", "no"):
+        return False
+    raise argparse.ArgumentTypeError(f"expected boolean, got {value!r}")
+
+
 @dataclass(frozen=True)
 class ReportItem:
     sequence: int
@@ -449,7 +458,6 @@ def main(argv: Optional[list[str]] = None) -> int:
     )
     parser.add_argument(
         "--report",
-        required=True,
         type=Path,
         help="Path to the companion app's injection report JSON",
     )
@@ -477,14 +485,24 @@ def main(argv: Optional[list[str]] = None) -> int:
         action="store_true",
         help="Also verify generated thumbnails (default: ignore thumbnails)",
     )
+    parser.add_argument(
+        "--expect-found",
+        type=_parse_bool,
+        default=True,
+        help="When false, expect zero objects matching the tag (default: true)",
+    )
     parser.add_argument("--verbose", action="store_true", help="Enable debug logging")
     args = parser.parse_args(argv)
 
     level = logging.DEBUG if args.verbose else logging.INFO
     logging.basicConfig(level=level, format="%(levelname)s: %(message)s")
 
-    if not args.report.is_file():
-        _logger.error("report file not found: %s", args.report)
+    report_path = args.report
+    if report_path is None:
+        report_path = Path(DEFAULT_REPORT_DIR) / f"{args.tag}.json"
+
+    if args.expect_found and not report_path.is_file():
+        _logger.error("report file not found: %s", report_path)
         return 2
 
     try:
@@ -500,10 +518,26 @@ def main(argv: Optional[list[str]] = None) -> int:
         key_id=key_id,
         app_key=app_key,
     )
+
+    if not args.expect_found:
+        marker = f"ps_test_{args.tag}"
+        found = []
+        for prefix in PREFIXES:
+            for obj in client.list_prefix(prefix):
+                if marker in obj.key:
+                    found.append(obj.key)
+        if found:
+            _logger.error("expected no objects for tag %s, found %d", args.tag, len(found))
+            for key in found[:5]:
+                _logger.error("  - %s", key)
+            return 1
+        _logger.info("no objects found for tag %s", args.tag)
+        return 0
+
     verifier = BucketVerifier(
         client=client,
         tag=args.tag,
-        report_path=args.report,
+        report_path=report_path,
         require_exact=args.require_exact,
         verify_thumbnails=args.verify_thumbnails,
     )
