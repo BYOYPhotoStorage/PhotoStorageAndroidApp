@@ -1,0 +1,28 @@
+appId: com.hriyaan.photostorage
+tags:
+  - e2e
+  - lifecycle
+---
+# Trigger a manual index sync from the Gallery overflow menu.
+# Assumes the app is already logged in. If a fresh launch lands on the recovery
+# catch-up prompt (because no index has been synced yet), skip it first.
+# The caller is responsible for waiting for IndexSyncWorker completion.
+
+- launchApp
+
+# Recovery catch-up may appear after a process restart before the first sync.
+- tapOn:
+    text: "Skip for now"
+    optional: true
+
+- extendedWaitUntil:
+    visible: "Photo Backup"
+    timeout: 10000
+
+- tapOn: "More options"
+
+- extendedWaitUntil:
+    visible: "Back up index now"
+    timeout: 5000
+
+- tapOn: "Back up index now"

@@ -76,6 +76,23 @@ class MainActivity : AppCompatActivity() {
         setupRecyclerView()
         setupButtons()
         collectFlows()
+        loadCachedPool()
+    }
+
+    private fun loadCachedPool() {
+        val config = InjectionConfig(
+            tag = "",
+            count = 0,
+            type = InjectionConfig.Type.BOTH,
+            unique = true,
+            refBucket = InjectionService.DEFAULT_REF_BUCKET,
+            prefix = binding.prefixInput.text?.toString()?.trim()?.takeIf { it.isNotEmpty() },
+            seed = null,
+            b2KeyId = InjectionService.DEFAULT_KEY_ID,
+            b2AppKey = InjectionService.DEFAULT_APP_KEY,
+            b2Region = InjectionService.DEFAULT_REGION
+        )
+        viewModel.refreshPool(config)
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -228,7 +245,7 @@ class MainActivity : AppCompatActivity() {
             b2AppKey = InjectionService.DEFAULT_APP_KEY,
             b2Region = InjectionService.DEFAULT_REGION
         )
-        viewModel.refreshPool(config)
+        viewModel.refreshFromCloud(config)
     }
 
     private fun setFormEnabled(enabled: Boolean) {

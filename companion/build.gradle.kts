@@ -35,4 +35,7 @@ dependencies {
     implementation(libs.smithy.okhttp)
 
     implementation(libs.androidx.exifinterface)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.json)
 }

@@ -245,6 +245,24 @@ inject_media() {
     wait_for_report "${tag}" 120
 }
 
+rebuild_report() {
+    local tag="$1"
+    local device_path="${COMPANION_REPORT_DEVICE_PATH}/${tag}.json"
+
+    log "Rebuilding companion report for tag ${tag}"
+    ensure_companion_foreground
+
+    # Remove the stale report so wait_for_report detects the new one.
+    adb_cmd shell rm -f "${device_path}" >/dev/null 2>&1 || true
+
+    adb_cmd shell am start-service \
+        -a com.photostorage.tester.REPORT_INJECTED \
+        --es tag "${tag}" \
+        -n "${COMPANION_PACKAGE}/.InjectionService" || true
+
+    wait_for_report "${tag}" 120
+}
+
 ensure_companion_foreground() {
     log "Bringing companion app to foreground"
     adb_cmd shell am start -n "${COMPANION_PACKAGE}/.MainActivity" >/dev/null 2>&1 || true
@@ -297,6 +315,7 @@ run_maestro() {
 
 verify_bucket() {
     local tag="$1"
+    shift
     local report_path="${REPORT_DIR}/${tag}.json"
 
     log "Verifying bucket state for tag ${tag}"
@@ -305,18 +324,85 @@ verify_bucket() {
         --tag "${tag}" \
         --report "${report_path}" \
         --bucket "${B2_UPLOAD_BUCKET}" \
-        --output "${REPORT_DIR}"
+        --output "${REPORT_DIR}" \
+        "$@"
 }
 
 cleanup_bucket() {
     local tag="$1"
 
-    log "Cleaning up bucket objects for tag ${tag}"
+    if [[ "${tag}" == "--all-test-media" ]]; then
+        log "Cleaning up all test-media bucket objects"
+        uv run --with-requirements "./e2e-runner/requirements.txt" \
+            ./e2e-runner/cleanup_bucket.py \
+            --all-test-media \
+            --yes \
+            --bucket "${B2_UPLOAD_BUCKET}" || true
+    else
+        log "Cleaning up bucket objects for tag ${tag}"
+        uv run --with-requirements "./e2e-runner/requirements.txt" \
+            ./e2e-runner/cleanup_bucket.py \
+            --tag "${tag}" \
+            --yes \
+            --bucket "${B2_UPLOAD_BUCKET}" || true
+    fi
+}
+
+empty_upload_bucket() {
+    log "Emptying upload bucket ${B2_UPLOAD_BUCKET}"
     uv run --with-requirements "./e2e-runner/requirements.txt" \
         ./e2e-runner/cleanup_bucket.py \
-        --tag "${tag}" \
+        --empty-bucket \
         --yes \
         --bucket "${B2_UPLOAD_BUCKET}" || true
+}
+
+delete_remote_index() {
+    log "Deleting remote index from bucket ${B2_UPLOAD_BUCKET}"
+    uv run --with-requirements "./e2e-runner/requirements.txt" \
+        ./e2e-runner/cleanup_bucket.py \
+        --delete-key "index/photo-storage-index.sqlite" \
+        --yes \
+        --bucket "${B2_UPLOAD_BUCKET}" || true
+}
+
+pull_remote_index() {
+    local run_id="$1"
+    local dest="${ARTIFACT_DIR}/remote-index-${run_id}.sqlite"
+
+    log "Pulling remote index to ${dest}"
+    mkdir -p "${ARTIFACT_DIR}"
+    uv run --with-requirements "./e2e-runner/requirements.txt" \
+        ./e2e-runner/verify_index.py \
+        --bucket "${B2_UPLOAD_BUCKET}" \
+        --download-only \
+        --output "${dest}" >/dev/null 2>&1 || {
+        log "WARNING: failed to pull remote index"
+        return 1
+    }
+}
+
+verify_db() {
+    local db_path="$1"
+    shift
+
+    log "Verifying DB state: ${db_path}"
+    uv run --with-requirements "./e2e-runner/requirements.txt" \
+        ./e2e-runner/verify_db.py \
+        --db "${db_path}" \
+        "$@"
+}
+
+verify_index() {
+    local local_db="$1"
+    shift
+
+    log "Verifying remote index against local DB: ${local_db}"
+    uv run --with-requirements "./e2e-runner/requirements.txt" \
+        ./e2e-runner/verify_index.py \
+        --bucket "${B2_UPLOAD_BUCKET}" \
+        --local-db "${local_db}" \
+        "$@"
 }
 
 collect_logcat() {

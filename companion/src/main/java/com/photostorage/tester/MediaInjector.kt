@@ -45,6 +45,8 @@ data class InjectionResult(
 
 class MediaInjector(private val context: Context) {
 
+    private val cache = RefAssetCache(File(context.filesDir, "refAssetCache"))
+
     suspend fun inject(config: InjectionConfig): InjectionResult = withContext(Dispatchers.IO) {
         val credentials = B2Credentials(config.b2KeyId, config.b2AppKey, config.refBucket)
         val s3Config = S3Config.forBucket(config.refBucket, config.b2Region)
@@ -52,16 +54,21 @@ class MediaInjector(private val context: Context) {
         val bucketClient = RefBucketClient(client, config.refBucket)
 
         try {
-            val listResult = bucketClient.listAssets(config.prefix)
-            if (listResult.isFailure) {
-                return@withContext InjectionResult(
-                    success = false,
-                    report = null,
-                    error = "Failed to list bucket: ${listResult.exceptionOrNull()?.message}"
-                )
-            }
+            val allAssets = cache.load(config.refBucket, config.prefix)
+                ?: run {
+                    val listResult = bucketClient.listAssets(config.prefix)
+                    if (listResult.isFailure) {
+                        return@withContext InjectionResult(
+                            success = false,
+                            report = null,
+                            error = "Failed to list bucket: ${listResult.exceptionOrNull()?.message}"
+                        )
+                    }
+                    listResult.getOrThrow().also {
+                        cache.save(config.refBucket, config.prefix, it)
+                    }
+                }
 
-            val allAssets = listResult.getOrThrow()
             val filtered = when (config.type) {
                 InjectionConfig.Type.PHOTO -> allAssets.filter { it.kind == RefAsset.Kind.PHOTO }
                 InjectionConfig.Type.VIDEO -> allAssets.filter { it.kind == RefAsset.Kind.VIDEO }

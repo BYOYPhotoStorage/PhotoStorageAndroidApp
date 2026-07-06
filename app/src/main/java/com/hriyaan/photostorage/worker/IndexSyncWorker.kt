@@ -24,6 +24,9 @@ class IndexSyncWorker(
         val prefs = app.prefsStore
         val creds = prefs.getCredentials() ?: return@withContext Result.success()
 
+        // Checkpoint WAL so the on-disk DB file contains every committed write.
+        app.uploadDatabase.writableDatabase.rawQuery("PRAGMA wal_checkpoint(TRUNCATE)", null).use { it.moveToFirst() }
+
         val src = applicationContext.getDatabasePath("uploads.db")
         if (!src.exists()) return@withContext Result.success()
 
