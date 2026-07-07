@@ -83,27 +83,47 @@ class GalleryRepository(
     private fun loadCloud(): List<GalleryItem> {
         val logger = FileLogger.getInstance(context)
         val records = uploadDao.getCloudView()
-        val mediaByNatKey: Map<Pair<String, Long>, MediaStorePhoto> =
-            if (records.any { it.localPresent }) {
-                queryAllMediaStorePhotos().associateBy { it.filename to it.size }
-            } else {
-                emptyMap()
-            }
-        val items = records.map { record ->
-            val matchingMedia = if (record.localPresent) {
-                mediaByNatKey[record.filename to record.size]
-            } else {
-                null
-            }
-            GalleryItem.CloudOnly(
-                id = "cloud:${record.id}",
-                dateTaken = record.dateTaken,
-                filename = record.filename,
-                thumbnailSource = ThumbnailSourceResolver.resolve(context, matchingMedia?.uri, record),
-                uploadRecord = record
-            )
+        val mediaAll = if (records.any { it.localPresent }) {
+            queryAllMediaStorePhotos()
+        } else {
+            emptyList()
         }
-        logger.d(TAG, "loadCloud | records=${records.size} items=${items.size}")
+        val mediaByUriStr = mediaAll.associateBy { it.uri.toString() }
+        val mediaByNatKey = mediaAll.associateBy { it.filename to it.size }
+
+        var syncedCount = 0
+        var cloudOnlyCount = 0
+        val items = records.map { record ->
+            val match: MediaStorePhoto? = mediaByUriStr[record.localUri]
+                ?: mediaByNatKey[record.filename to record.size]
+
+            val localAvailable = match != null && record.localPresent
+                    && ThumbnailSourceResolver.isLocalUriAvailable(context, match.uri)
+
+            if (localAvailable) {
+                syncedCount++
+                GalleryItem.Synced(
+                    id = "synced:${record.id}",
+                    dateTaken = record.dateTaken,
+                    filename = record.filename,
+                    thumbnailSource = ThumbnailSource.LocalUri(match.uri),
+                    mediaStoreUri = match.uri,
+                    uploadRecord = record
+                )
+            } else {
+                cloudOnlyCount++
+                GalleryItem.CloudOnly(
+                    id = "cloud:${record.id}",
+                    dateTaken = record.dateTaken,
+                    filename = record.filename,
+                    thumbnailSource = ThumbnailSource.B2Path(
+                        ThumbnailSourceResolver.resolveCloudThumbnailPath(record)
+                    ),
+                    uploadRecord = record
+                )
+            }
+        }
+        logger.d(TAG, "loadCloud | records=${records.size} synced=$syncedCount cloudOnly=$cloudOnlyCount")
         return items
     }
 

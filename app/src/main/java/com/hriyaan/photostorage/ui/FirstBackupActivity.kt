@@ -20,18 +20,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.work.Constraints
-import androidx.work.ExistingWorkPolicy
-import androidx.work.NetworkType
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
-import androidx.work.workDataOf
+import com.hriyaan.photostorage.MainActivity
 import com.hriyaan.photostorage.PhotoBackupApp
 import com.hriyaan.photostorage.R
+import com.hriyaan.photostorage.data.FileLogger
 import com.hriyaan.photostorage.data.MediaStoreQuery
 import com.hriyaan.photostorage.data.PhotoFolder
 import com.hriyaan.photostorage.service.UploadForegroundService
-import com.hriyaan.photostorage.worker.InitialBackfillWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -61,6 +56,7 @@ class FirstBackupActivity : AppCompatActivity() {
     private val videoPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
+        FileLogger.getInstance(this).i(TAG, "videoPermissionLauncher result | granted=$granted videosChoice=$videosChoice isFinishing=$isFinishing")
         if (!granted) {
             videosChoice = false
             Toast.makeText(this, R.string.first_backup_videos_permission_denied, Toast.LENGTH_SHORT).show()
@@ -70,6 +66,8 @@ class FirstBackupActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        FileLogger.getInstance(this).start()
+        FileLogger.getInstance(this).i(TAG, "onCreate | savedInstanceState=${savedInstanceState != null}")
         setContentView(R.layout.activity_first_backup)
 
         titleView = findViewById(R.id.title)
@@ -83,8 +81,24 @@ class FirstBackupActivity : AppCompatActivity() {
                 MediaStoreQuery(this@FirstBackupActivity).queryPhotoFolders()
             }
             selectedFolderIds = allFolders.map { it.bucketId }.toMutableSet()
+            FileLogger.getInstance(this@FirstBackupActivity).i(TAG, "folders loaded | count=${allFolders.size}")
             renderStep(step)
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        FileLogger.getInstance(this).i(TAG, "onStart | step=$step")
+    }
+
+    override fun onStop() {
+        FileLogger.getInstance(this).i(TAG, "onStop | step=$step isFinishing=$isFinishing")
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        FileLogger.getInstance(this).i(TAG, "onDestroy | step=$step isFinishing=$isFinishing")
+        super.onDestroy()
     }
 
     override fun onBackPressed() {
@@ -110,6 +124,7 @@ class FirstBackupActivity : AppCompatActivity() {
     }
 
     private fun renderStep(s: Step) {
+        FileLogger.getInstance(this).i(TAG, "renderStep | step=$s")
         contentSlot.removeAllViews()
         when (s) {
             Step.ENABLE -> renderEnable()
@@ -121,6 +136,7 @@ class FirstBackupActivity : AppCompatActivity() {
     }
 
     private fun advanceTo(next: Step) {
+        FileLogger.getInstance(this).i(TAG, "advanceTo | next=$next")
         step = next
         renderStep(next)
     }
@@ -274,6 +290,7 @@ class FirstBackupActivity : AppCompatActivity() {
         btnPrimary.text = getString(R.string.first_backup_videos_finish)
         btnPrimary.setOnClickListener {
             videosChoice = switch.isChecked
+            FileLogger.getInstance(this).i(TAG, "renderVideos finish clicked | videosChoice=$videosChoice")
             if (videosChoice) {
                 videoPermissionLauncher.launch(Manifest.permission.READ_MEDIA_VIDEO)
             } else {
@@ -283,6 +300,8 @@ class FirstBackupActivity : AppCompatActivity() {
     }
 
     private fun commitAndFinish() {
+        val logger = FileLogger.getInstance(this)
+        logger.i(TAG, "commitAndFinish start | autoUploadChoice=$autoUploadChoice scopeChoice=$scopeChoice videosChoice=$videosChoice")
         val app = application as PhotoBackupApp
         val prefs = app.prefsStore
 
@@ -300,45 +319,26 @@ class FirstBackupActivity : AppCompatActivity() {
         prefs.setVideosEnabled(videosChoice)
         prefs.setSelectedBucketIds(selectedFolderIds)
         prefs.setFirstBackupFlowCompleted(true)
-
-        if (enabled && since == 0L) {
-            WorkManager.getInstance(this).enqueueUniqueWork(
-                "initial_backfill",
-                ExistingWorkPolicy.KEEP,
-                OneTimeWorkRequestBuilder<InitialBackfillWorker>()
-                    .setInputData(workDataOf(InitialBackfillWorker.KEY_SINCE to 0L))
-                    .setConstraints(
-                        Constraints.Builder()
-                            .setRequiredNetworkType(
-                                if (prefs.isWifiOnly()) NetworkType.UNMETERED else NetworkType.CONNECTED
-                            )
-                            .build()
-                    )
-                    .build()
-            )
+        if (enabled) {
+            // Force a fresh scan so the foreground service picks up the newly configured scope.
+            prefs.setLastScanTimestamp(0L)
         }
-
-        if (enabled && since > 0L) {
-            WorkManager.getInstance(this).enqueueUniqueWork(
-                "initial_backfill",
-                ExistingWorkPolicy.KEEP,
-                OneTimeWorkRequestBuilder<InitialBackfillWorker>()
-                    .setInputData(workDataOf(InitialBackfillWorker.KEY_SINCE to since))
-                    .setConstraints(
-                        Constraints.Builder()
-                            .setRequiredNetworkType(
-                                if (prefs.isWifiOnly()) NetworkType.UNMETERED else NetworkType.CONNECTED
-                            )
-                            .build()
-                    )
-                    .build()
-            )
-        }
+        logger.i(TAG, "commitAndFinish prefs written | enabled=$enabled since=$since videos=$videosChoice buckets=${selectedFolderIds.size}")
 
         if (enabled) {
-            UploadForegroundService.start(this)
+            try {
+                UploadForegroundService.start(applicationContext)
+                logger.i(TAG, "commitAndFinish UploadForegroundService.start requested")
+            } catch (e: Exception) {
+                logger.e(TAG, "commitAndFinish failed to start UploadForegroundService", e)
+            }
         }
 
+        logger.i(TAG, "commitAndFinish navigating to MainActivity")
+        startActivity(
+            Intent(this, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
         finish()
     }
 
@@ -373,5 +373,9 @@ class FirstBackupActivity : AppCompatActivity() {
             val nameView: TextView = itemView.findViewById(R.id.folder_name)
             val countView: TextView = itemView.findViewById(R.id.folder_count)
         }
+    }
+
+    companion object {
+        private const val TAG = "FirstBackupActivity"
     }
 }

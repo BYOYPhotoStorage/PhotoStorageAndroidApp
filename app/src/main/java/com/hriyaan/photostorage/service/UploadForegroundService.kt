@@ -75,6 +75,7 @@ class UploadForegroundService : Service() {
     override fun onCreate() {
         super.onCreate()
         val logger = FileLogger.getInstance(this)
+        logger.i(TAG, "onCreate | thread=${Thread.currentThread().name}")
 
         val tempPrefs = (application as PhotoBackupApp).prefsStore
         if (!tempPrefs.isAutoUploadEnabled()) {
@@ -98,25 +99,38 @@ class UploadForegroundService : Service() {
 
         val creds = prefsStore.getCredentials()
         if (creds != null) {
-            val config = S3Config.forBucket(creds.bucketName)
-            val client = S3ClientFactory.create(creds, config)
-            val s3Uploader = S3Uploader(client, creds.bucketName)
-            uploadWorker = UploadWorker(
-                this,
-                uploadDao,
-                s3Uploader,
-                ThumbnailGen(this),
-                notificationManager
-            )
-            logger.i(TAG, "uploadWorker initialized | bucket=${creds.bucketName}")
+            try {
+                val config = S3Config.forBucket(creds.bucketName)
+                val client = S3ClientFactory.create(creds, config)
+                val s3Uploader = S3Uploader(client, creds.bucketName)
+                uploadWorker = UploadWorker(
+                    this,
+                    uploadDao,
+                    s3Uploader,
+                    ThumbnailGen(this),
+                    notificationManager
+                )
+                logger.i(TAG, "uploadWorker initialized | bucket=${creds.bucketName}")
+            } catch (e: Exception) {
+                logger.e(TAG, "onCreate failed to initialize uploadWorker", e)
+                stopSelf()
+                return
+            }
         } else {
             logger.w(TAG, "onCreate: no credentials, uploadWorker not initialized")
         }
 
         notificationManager.ensureChannels()
 
-        val notification = notificationManager.buildForegroundNotification(pendingCount)
-        startForeground(UploadNotificationManager.ID_FOREGROUND, notification)
+        try {
+            val notification = notificationManager.buildForegroundNotification(pendingCount)
+            startForeground(UploadNotificationManager.ID_FOREGROUND, notification)
+            logger.i(TAG, "startForeground called")
+        } catch (e: Exception) {
+            logger.e(TAG, "onCreate startForeground failed", e)
+            stopSelf()
+            return
+        }
 
         contentResolver.registerContentObserver(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,

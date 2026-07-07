@@ -7,6 +7,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import aws.sdk.kotlin.services.s3.model.NoSuchBucket
 import aws.sdk.kotlin.services.s3.model.S3Exception
+import com.hriyaan.photostorage.MainActivity
 import com.hriyaan.photostorage.PhotoBackupApp
 import com.hriyaan.photostorage.R
 import com.hriyaan.photostorage.b2.S3ClientFactory
@@ -82,7 +83,7 @@ class OnboardingActivity : AppCompatActivity() {
             result.onSuccess {
                 prefsStore.saveCredentials(creds)
                 (application as PhotoBackupApp).initializeCloudServices()
-                startActivity(Intent(this@OnboardingActivity, GalleryActivity::class.java))
+                startActivity(Intent(this@OnboardingActivity, MainActivity::class.java))
                 finish()
             }.onFailure { e ->
                 showError(messageFor(e))

@@ -9,13 +9,13 @@ import android.widget.Button
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.hriyaan.photostorage.MainActivity
 import com.hriyaan.photostorage.PhotoBackupApp
 import com.hriyaan.photostorage.R
 import com.hriyaan.photostorage.b2.S3ClientFactory
 import com.hriyaan.photostorage.b2.S3Config
 import com.hriyaan.photostorage.b2.S3Uploader
 import com.hriyaan.photostorage.databinding.ActivityIndexRecoveryBinding
-import com.hriyaan.photostorage.ui.GalleryActivity
 import com.hriyaan.photostorage.worker.NightlyScanScheduler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -220,7 +220,7 @@ class IndexRecoveryActivity : AppCompatActivity() {
 
     private fun goToGallery() {
         startActivity(
-            Intent(this, GalleryActivity::class.java)
+            Intent(this, MainActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         )
         finish()

@@ -9,7 +9,7 @@
 - **Architecture:** Traditional Activities + ViewModels (no single Activity architecture)
 - **UI:** XML layouts with ViewBinding (NOT Jetpack Compose)
 - **Async:** Kotlin Coroutines
-- **Image Loading:** Glide
+- **Image Loading:** Coil (with a custom `ImageLoader`/`ThumbnailCacheFactory` for cloud thumbnails)
 - **Cloud Storage:** AWS S3 SDK (aws.sdk.kotlin:s3)
 - **HTTP Client:** AWS Smithy OkHttp engine
 - **Security:** AndroidX Security Crypto (EncryptedSharedPreferences)
@@ -53,20 +53,33 @@ app/src/main/java/com/hriyaan/photostorage/
     S3Config.kt           # S3 configuration
     S3KeyBuilder.kt       # Key/path generation for uploads
     S3Uploader.kt         # Upload orchestration
+  gallery/       # Gallery domain logic and view-mode mapping
+    DeletionEngine.kt     # Local/cloud batch deletion logic
+    GalleryItem.kt        # Sealed class: LocalOnly / CloudOnly / Synced
+    GalleryRepository.kt  # Builds items for LOCAL/CLOUD/MERGED tabs
+    GalleryViewMode.kt    # LOCAL / CLOUD / MERGED enum
+    ThumbnailSourceResolver.kt  # Picks local URI vs cloud thumbnail path
   ui/            # Activities, Adapters, custom views
     GalleryActivity.kt    # Main gallery screen
     GalleryAdapter.kt     # RecyclerView adapter
-    GalleryItem.kt        # Gallery item model
+    DetailActivity.kt     # Full-screen pager
+    DetailAdapter.kt      # Pager adapter; source selection by item type
+    LocalDeleteReviewActivity.kt # Review before freeing local storage
     OnboardingActivity.kt # First-launch onboarding
     SquareFrameLayout.kt  # Custom layout widget
-  thumbnail/     # Thumbnail generation
+  thumbnail/     # Thumbnail generation and loading
+    B2ThumbnailFetcher.kt
+    ThumbnailCacheFactory.kt
     ThumbnailGen.kt
+    VideoFrameFetcher.kt
   MainActivity.kt         # App entry point
   PhotoBackupApp.kt       # Application class
 app/src/main/res/layout/  # XML layouts
   activity_gallery.xml
+  activity_detail.xml
   activity_onboarding.xml
   item_gallery.xml
+  item_detail_page.xml
 app/src/test/    # Unit tests (mirrors main structure)
 app/src/androidTest/  # Instrumented tests (separate CI job)
 ```
@@ -79,9 +92,14 @@ app/src/androidTest/  # Instrumented tests (separate CI job)
 - `androidx.lifecycle:lifecycle-runtime-ktx` - Lifecycle coroutines
 - `aws.sdk.kotlin:s3` - AWS S3 SDK for Kotlin
 - `aws.smithy.kotlin:http-client-engine-okhttp` - HTTP client for AWS SDK
-- `com.github.bumptech.glide:glide` - Image loading
+- `com.github.bumptech.glide:glide` - Image loading (legacy; current code uses Coil)
 - `androidx.security:security-crypto` - EncryptedSharedPreferences
 - `org.jetbrains.kotlinx:kotlinx-coroutines-android` - Coroutines
+
+## Domain Notes
+- **`GalleryItem` type is the source of truth for local vs. cloud behavior.** `ThumbnailSourceResolver` only decides which *thumbnail* URI to display. `DetailAdapter`, `DeletionEngine`, share links, and playback all branch on whether an item is `LocalOnly`, `CloudOnly`, or `Synced`. If a cloud record has a local copy available, it must be emitted as `Synced` (with a `mediaStoreUri`) for the detail view to use the local asset.
+- **`UploadRecord.localPresent` is a hint, not proof.** `GalleryRepository` uses it to skip unnecessary `MediaStore` queries, but the actual availability of a local asset must be verified with `ThumbnailSourceResolver.isLocalUriAvailable(context, uri)` before emitting a `Synced` item.
+- **View modes differ only in how `GalleryRepository` builds the list.** `LOCAL` shows device media, `CLOUD` shows uploaded records (now emitting `Synced` for locally-available records and `CloudOnly` otherwise), and `MERGED` combines both.
 
 ## Rules for AI Changes
 1. Make minimal changes -- fix only what's needed

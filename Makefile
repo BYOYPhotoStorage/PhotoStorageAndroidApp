@@ -19,7 +19,7 @@ ifneq (,$(wildcard ./e2e-runner/.env))
     export
 endif
 
-.PHONY: help build test lint install run bundle clean reset stop logs kill maestro-test build-companion install-companion run-companion clean-companion kill-companion logs-companion e2e-baseline e2e-idempotent e2e-verify e2e-clean e2e-clean-tag e2e-clean-all
+.PHONY: help build test lint install run bundle clean reset stop logs appLogs kill maestro-test build-companion install-companion run-companion clean-companion kill-companion logs-companion e2e-baseline e2e-idempotent e2e-verify e2e-clean e2e-clean-tag e2e-clean-all
 
 help: ## Show available commands
 	@echo "PhotoStorage - available make commands"
@@ -34,6 +34,7 @@ help: ## Show available commands
 	@echo "  make reset   - Force-stop, clear app data, and uninstall the main app"
 	@echo "  make stop    - Stop the Gradle daemon"
 	@echo "  make logs    - Tail logcat filtered to this app"
+	@echo "  make appLogs - Print the persisted app log file from the device"
 	@echo "  make kill    - Force-stop the app on the connected device"
 	@echo "  make maestro-test - Run Maestro smoke test (test0307 login)"
 	@echo ""
@@ -91,6 +92,9 @@ stop: ## Stop the Gradle daemon
 
 logs: ## Tail logcat filtered to this app (run while app is open)
 	$(ADB) logcat --pid=$$($(ADB) shell pidof $(PACKAGE))
+
+appLogs: ## Print the persisted app log file from the device
+	$(ADB) shell run-as $(PACKAGE) cat files/logs/app.log
 
 kill: ## Force-stop the app on the connected device
 	$(ADB) shell am force-stop $(PACKAGE)
