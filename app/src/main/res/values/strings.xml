@@ -154,6 +154,7 @@
     <string name="first_backup_videos_toggle">Include videos</string>
     <string name="first_backup_videos_finish">Finish</string>
     <string name="first_backup_videos_permission_denied">Videos disabled — permission denied.</string>
+    <string name="first_backup_photos_permission_denied">Photo backup requires permission to access your gallery.</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_back">Back</string>

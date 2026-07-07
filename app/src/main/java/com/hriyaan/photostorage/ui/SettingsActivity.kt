@@ -226,7 +226,9 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun bindVideosSection() {
-        findViewById<Switch>(R.id.switch_videos_enabled).setOnCheckedChangeListener { _, isChecked ->
+        val switch = findViewById<Switch>(R.id.switch_videos_enabled)
+        switch.isChecked = prefs.getVideosEnabled()
+        switch.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 videoPermissionLauncher.launch(Manifest.permission.READ_MEDIA_VIDEO)
             }

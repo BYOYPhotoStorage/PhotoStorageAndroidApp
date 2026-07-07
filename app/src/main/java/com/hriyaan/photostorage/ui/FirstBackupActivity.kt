@@ -3,6 +3,7 @@ package com.hriyaan.photostorage.ui
 import android.Manifest
 import android.app.DatePickerDialog
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +18,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -53,6 +55,24 @@ class FirstBackupActivity : AppCompatActivity() {
     private lateinit var btnPrimary: Button
     private lateinit var btnSecondary: Button
 
+    private val photoPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        FileLogger.getInstance(this).i(TAG, "photoPermissionLauncher result | granted=$granted")
+        if (granted) {
+            lifecycleScope.launch {
+                allFolders = withContext(Dispatchers.IO) {
+                    MediaStoreQuery(this@FirstBackupActivity).queryPhotoFolders()
+                }
+                selectedFolderIds = allFolders.map { it.bucketId }.toMutableSet()
+                FileLogger.getInstance(this@FirstBackupActivity).i(TAG, "folders loaded | count=${allFolders.size}")
+                advanceTo(Step.SCOPE)
+            }
+        } else {
+            Toast.makeText(this, R.string.first_backup_photos_permission_denied, Toast.LENGTH_LONG).show()
+        }
+    }
+
     private val videoPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -76,14 +96,7 @@ class FirstBackupActivity : AppCompatActivity() {
         btnPrimary = findViewById(R.id.btn_primary)
         btnSecondary = findViewById(R.id.btn_secondary)
 
-        lifecycleScope.launch {
-            allFolders = withContext(Dispatchers.IO) {
-                MediaStoreQuery(this@FirstBackupActivity).queryPhotoFolders()
-            }
-            selectedFolderIds = allFolders.map { it.bucketId }.toMutableSet()
-            FileLogger.getInstance(this@FirstBackupActivity).i(TAG, "folders loaded | count=${allFolders.size}")
-            renderStep(step)
-        }
+        renderStep(step)
     }
 
     override fun onStart() {
@@ -155,7 +168,22 @@ class FirstBackupActivity : AppCompatActivity() {
         btnPrimary.text = getString(R.string.first_backup_enable_primary)
         btnPrimary.setOnClickListener {
             autoUploadChoice = true
-            advanceTo(Step.SCOPE)
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES)
+                == PackageManager.PERMISSION_GRANTED
+            ) {
+                lifecycleScope.launch {
+                    if (allFolders.isEmpty()) {
+                        allFolders = withContext(Dispatchers.IO) {
+                            MediaStoreQuery(this@FirstBackupActivity).queryPhotoFolders()
+                        }
+                        selectedFolderIds = allFolders.map { it.bucketId }.toMutableSet()
+                        FileLogger.getInstance(this@FirstBackupActivity).i(TAG, "folders loaded | count=${allFolders.size}")
+                    }
+                    advanceTo(Step.SCOPE)
+                }
+            } else {
+                photoPermissionLauncher.launch(Manifest.permission.READ_MEDIA_IMAGES)
+            }
         }
     }
 
@@ -314,15 +342,14 @@ class FirstBackupActivity : AppCompatActivity() {
             ScopeOption.CUSTOM -> customDateMs ?: System.currentTimeMillis()
         }
 
-        prefs.setAutoUploadEnabled(enabled)
-        prefs.setFirstBackupSince(since)
-        prefs.setVideosEnabled(videosChoice)
-        prefs.setSelectedBucketIds(selectedFolderIds)
-        prefs.setFirstBackupFlowCompleted(true)
-        if (enabled) {
-            // Force a fresh scan so the foreground service picks up the newly configured scope.
-            prefs.setLastScanTimestamp(0L)
-        }
+        prefs.writeFirstBackupCompletion(
+            autoUploadEnabled = enabled,
+            firstBackupSince = since,
+            videosEnabled = videosChoice,
+            selectedBucketIds = selectedFolderIds,
+            lastScanTimestamp = if (enabled) 0L else null,
+            firstBackupFlowCompleted = true
+        )
         logger.i(TAG, "commitAndFinish prefs written | enabled=$enabled since=$since videos=$videosChoice buckets=${selectedFolderIds.size}")
 
         if (enabled) {

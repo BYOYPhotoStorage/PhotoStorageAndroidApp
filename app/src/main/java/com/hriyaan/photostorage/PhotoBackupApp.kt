@@ -71,13 +71,6 @@ class PhotoBackupApp : Application() {
         IndexSyncScheduler.schedule(this)
         SoftDeleteCleanupScheduler.schedule(this)
         LocalDeleteScheduler.schedule(this)
-
-        if (prefsStore.hasCredentials() && prefsStore.isAutoUploadEnabled() &&
-            !prefsStore.hasCompletedFirstBackupFlow()) {
-            prefsStore.setFirstBackupSince(0L)
-            prefsStore.setVideosEnabled(false)
-            prefsStore.setFirstBackupFlowCompleted(true)
-        }
     }
 
     fun initializeCloudServices() {

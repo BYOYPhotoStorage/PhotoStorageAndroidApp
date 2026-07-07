@@ -157,6 +157,28 @@ class PrefsStore(context: Context) {
         prefs.edit().putBoolean(KEY_FIRST_BACKUP_FLOW_COMPLETED, completed).apply()
     }
 
+    fun writeFirstBackupCompletion(
+        autoUploadEnabled: Boolean,
+        firstBackupSince: Long,
+        videosEnabled: Boolean,
+        selectedBucketIds: Set<String>,
+        lastScanTimestamp: Long?,
+        firstBackupFlowCompleted: Boolean
+    ) {
+        val scope = if (firstBackupSince == 0L) FIRST_BACKUP_SCOPE_ALL else FIRST_BACKUP_SCOPE_TODAY
+        val editor = prefs.edit()
+            .putBoolean(AUTO_UPLOAD_ENABLED, autoUploadEnabled)
+            .putLong(KEY_FIRST_BACKUP_SINCE, firstBackupSince)
+            .putString(KEY_FIRST_BACKUP_SCOPE, scope)
+            .putBoolean(KEY_VIDEOS_ENABLED, videosEnabled)
+            .putStringSet(KEY_SELECTED_BUCKET_IDS, selectedBucketIds)
+            .putBoolean(KEY_FIRST_BACKUP_FLOW_COMPLETED, firstBackupFlowCompleted)
+        if (lastScanTimestamp != null) {
+            editor.putLong(LAST_SCAN_TIMESTAMP, lastScanTimestamp)
+        }
+        editor.commit()
+    }
+
     fun getVideosEnabled(): Boolean {
         return prefs.getBoolean(KEY_VIDEOS_ENABLED, false)
     }
