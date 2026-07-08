@@ -148,7 +148,6 @@ class FolderChangeWorker(
 
         var deleted = 0
         var failed = 0
-        val now = System.currentTimeMillis()
         for (record in records) {
             val paths = listOfNotNull(
                 record.photoB2Path?.takeIf { it.isNotEmpty() },
@@ -159,7 +158,7 @@ class FolderChangeWorker(
                 s3Uploader.deleteObjectPermanently(path).isSuccess
             }
             if (allDeleted) {
-                dao.softDeleteCloud(record.id, now)
+                dao.hardDelete(record.id)
                 deleted++
             } else {
                 failed++
