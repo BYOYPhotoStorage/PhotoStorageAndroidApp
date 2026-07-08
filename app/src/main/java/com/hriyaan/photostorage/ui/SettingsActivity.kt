@@ -26,18 +26,24 @@ import com.hriyaan.photostorage.MainActivity
 import com.hriyaan.photostorage.PhotoBackupApp
 import com.hriyaan.photostorage.R
 import com.hriyaan.photostorage.data.FileLogger
+import com.hriyaan.photostorage.data.MediaStoreQuery
+import com.hriyaan.photostorage.data.PhotoFolder
 import com.hriyaan.photostorage.data.PrefsStore
 import com.hriyaan.photostorage.recovery.IndexRecoveryActivity
 import com.hriyaan.photostorage.service.UploadForegroundService
+import com.hriyaan.photostorage.util.FolderChangeHelper
+import com.hriyaan.photostorage.worker.FolderChangeScheduler
 import com.hriyaan.photostorage.worker.IndexSyncScheduler
 import com.hriyaan.photostorage.worker.LocalDeleteScheduler
 import com.hriyaan.photostorage.worker.NightlyScanScheduler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.resume
 
 class SettingsActivity : AppCompatActivity() {
 
@@ -82,6 +88,7 @@ class SettingsActivity : AppCompatActivity() {
         val autoUpload = prefs.isAutoUploadEnabled()
         findViewById<Switch>(R.id.switch_auto_upload).isChecked = autoUpload
         findViewById<Switch>(R.id.switch_wifi_only).isChecked = prefs.isWifiOnly()
+        findViewById<Switch>(R.id.switch_backup_all_folders).isChecked = prefs.isBackupAllFolders()
         updateTimingValue()
         updateBackupFoldersValue()
         updateDeleteStrategyValue()
@@ -95,7 +102,8 @@ class SettingsActivity : AppCompatActivity() {
         updateAboutSection()
         setSectionEnabled(R.id.row_timing, autoUpload)
         setSectionEnabled(R.id.row_wifi_only, autoUpload)
-        setSectionEnabled(R.id.row_backup_folders, autoUpload)
+        setSectionEnabled(R.id.row_backup_all_folders, autoUpload)
+        setSectionEnabled(R.id.row_backup_folders, autoUpload && !prefs.isBackupAllFolders())
         setSectionEnabled(R.id.row_videos_enabled, autoUpload)
         setSectionEnabled(R.id.row_video_quality, autoUpload)
         setSectionEnabled(R.id.row_video_threshold, autoUpload)
@@ -164,8 +172,13 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun bindBackupFoldersSection() {
+        findViewById<Switch>(R.id.switch_backup_all_folders).setOnCheckedChangeListener { _, isChecked ->
+            if (isFinishing) return@setOnCheckedChangeListener
+            proposeFolderChange(isChecked, prefs.getSelectedBucketIds())
+        }
+
         findViewById<LinearLayout>(R.id.row_backup_folders).setOnClickListener {
-            if (!prefs.isAutoUploadEnabled()) return@setOnClickListener
+            if (!prefs.isAutoUploadEnabled() || prefs.isBackupAllFolders()) return@setOnClickListener
             showFolderPickerDialog()
         }
     }
@@ -173,7 +186,7 @@ class SettingsActivity : AppCompatActivity() {
     private fun showFolderPickerDialog() {
         lifecycleScope.launch {
             val folders = withContext(Dispatchers.IO) {
-                com.hriyaan.photostorage.data.MediaStoreQuery(this@SettingsActivity).queryPhotoFolders()
+                MediaStoreQuery(this@SettingsActivity).queryPhotoFolders()
             }
             if (folders.isEmpty()) {
                 Toast.makeText(this@SettingsActivity, "No folders found", Toast.LENGTH_SHORT).show()
@@ -195,23 +208,144 @@ class SettingsActivity : AppCompatActivity() {
                         .filterIndexed { index, _ -> mutableChecked[index] }
                         .map { it.bucketId }
                         .toSet()
-                    prefs.setSelectedBucketIds(newSelection)
-                    updateBackupFoldersValue()
-                    lifecycleScope.launch {
-                        withContext(Dispatchers.IO) {
-                            app.uploadDatabase.dao.clearPendingQueue()
-                        }
-                        app.galleryRepository.invalidate()
-                    }
+                    proposeFolderChange(prefs.isBackupAllFolders(), newSelection)
                 }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
         }
     }
 
+    private fun proposeFolderChange(newBackupAllFolders: Boolean, newSelectedIds: Set<String>) {
+        lifecycleScope.launch {
+            if (isFinishing) return@launch
+            val allFolders = withContext(Dispatchers.IO) {
+                MediaStoreQuery(this@SettingsActivity).queryPhotoFolders()
+            }
+            val oldEffective = FolderChangeHelper.computeEffectiveBuckets(
+                allFolders,
+                prefs.isBackupAllFolders(),
+                prefs.getSelectedBucketIds()
+            )
+            val newEffective = FolderChangeHelper.computeEffectiveBuckets(
+                allFolders,
+                newBackupAllFolders,
+                newSelectedIds
+            )
+            val changes = FolderChangeHelper.computeFolderChanges(oldEffective, newEffective)
+            if (changes.added.isEmpty() && changes.removed.isEmpty()) {
+                commitFolderChange(
+                    newBackupAllFolders,
+                    newSelectedIds,
+                    uploadAdded = false,
+                    deleteRemoved = false,
+                    added = emptySet(),
+                    removed = emptySet(),
+                    allFolders = allFolders
+                )
+                return@launch
+            }
+
+            val uploadCount = if (changes.added.isNotEmpty()) {
+                withContext(Dispatchers.IO) {
+                    FolderChangeHelper.countUploadCandidates(
+                        this@SettingsActivity,
+                        changes.added,
+                        prefs.getFirstBackupSince()
+                    )
+                }
+            } else 0
+            val removeCount = if (changes.removed.isNotEmpty()) {
+                withContext(Dispatchers.IO) {
+                    app.uploadDatabase.dao.countUploadedByBucketIds(changes.removed)
+                }
+            } else 0
+
+            val uploadAdded = if (uploadCount > 0) showUploadDialog(uploadCount) else false
+            val deleteRemoved = if (removeCount > 0) showDeleteDialog(removeCount) else false
+
+            commitFolderChange(
+                newBackupAllFolders,
+                newSelectedIds,
+                uploadAdded,
+                deleteRemoved,
+                changes.added,
+                changes.removed,
+                allFolders
+            )
+        }
+    }
+
+    private fun commitFolderChange(
+        newBackupAllFolders: Boolean,
+        newSelectedIds: Set<String>,
+        uploadAdded: Boolean,
+        deleteRemoved: Boolean,
+        added: Set<String>,
+        removed: Set<String>,
+        allFolders: List<PhotoFolder>
+    ) {
+        val idsToSave = when {
+            newBackupAllFolders -> emptySet<String>()
+            newSelectedIds.isEmpty() -> allFolders.map { it.bucketId }.toSet()
+            else -> newSelectedIds
+        }
+        prefs.setBackupAllFolders(newBackupAllFolders)
+        prefs.setSelectedBucketIds(idsToSave)
+
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                app.uploadDatabase.dao.clearPendingQueue()
+            }
+            app.galleryRepository.invalidate()
+            refreshAll()
+            FolderChangeScheduler.runNow(
+                this@SettingsActivity,
+                addedBucketIds = if (uploadAdded) added else emptySet(),
+                removedBucketIds = if (deleteRemoved) removed else emptySet()
+            )
+        }
+    }
+
+    private suspend fun showUploadDialog(count: Int): Boolean = suspendCancellableCoroutine { cont ->
+        AlertDialog.Builder(this@SettingsActivity)
+            .setTitle(R.string.settings_backup_folders_added_title)
+            .setMessage(getString(R.string.settings_backup_folders_added_body, count))
+            .setPositiveButton(R.string.settings_backup_folders_added_upload) { _, _ ->
+                cont.resume(true)
+            }
+            .setNegativeButton(R.string.settings_backup_folders_added_skip) { _, _ ->
+                cont.resume(false)
+            }
+            .setOnCancelListener {
+                if (cont.isActive) cont.resume(false)
+            }
+            .show()
+    }
+
+    private suspend fun showDeleteDialog(count: Int): Boolean = suspendCancellableCoroutine { cont ->
+        AlertDialog.Builder(this@SettingsActivity)
+            .setTitle(R.string.settings_backup_folders_removed_title)
+            .setMessage(getString(R.string.settings_backup_folders_removed_body, count))
+            .setPositiveButton(R.string.settings_backup_folders_removed_delete) { _, _ ->
+                cont.resume(true)
+            }
+            .setNegativeButton(R.string.settings_backup_folders_removed_keep) { _, _ ->
+                cont.resume(false)
+            }
+            .setOnCancelListener {
+                if (cont.isActive) cont.resume(false)
+            }
+            .show()
+    }
+
     private fun updateBackupFoldersValue() {
-        val selected = prefs.getSelectedBucketIds()
         val textView = findViewById<TextView>(R.id.backup_folders_value)
+        if (prefs.isBackupAllFolders()) {
+            textView.text = getString(R.string.settings_backup_folders_all)
+            return
+        }
+
+        val selected = prefs.getSelectedBucketIds()
         if (selected.isEmpty()) {
             textView.text = getString(R.string.settings_backup_folders_all)
         } else {

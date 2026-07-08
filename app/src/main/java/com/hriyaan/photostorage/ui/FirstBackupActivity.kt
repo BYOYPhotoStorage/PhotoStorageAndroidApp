@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.FrameLayout
+import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Switch
@@ -46,6 +47,7 @@ class FirstBackupActivity : AppCompatActivity() {
     private var scopeChoice: ScopeOption = ScopeOption.NEW_ONLY
     private var customDateMs: Long? = null
     private var videosChoice: Boolean = false
+    private var backupAllFolders: Boolean = true
     private var selectedFolderIds: MutableSet<String> = mutableSetOf()
     private var allFolders: List<PhotoFolder> = emptyList()
 
@@ -287,14 +289,33 @@ class FirstBackupActivity : AppCompatActivity() {
             }
             contentSlot.addView(emptyView)
         } else {
+            val container = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+            }
+
             val recyclerView = RecyclerView(this).apply {
                 layoutManager = LinearLayoutManager(this@FirstBackupActivity)
                 adapter = FolderAdapter(
                     allFolders,
-                    selectedFolderIds
+                    selectedFolderIds,
+                    backupAllFolders
                 )
             }
-            contentSlot.addView(recyclerView)
+
+            val allFoldersSwitch = Switch(this@FirstBackupActivity).apply {
+                text = getString(R.string.first_backup_all_folders)
+                isChecked = backupAllFolders
+                setOnCheckedChangeListener { _, isChecked ->
+                    backupAllFolders = isChecked
+                    if (isChecked) {
+                        selectedFolderIds = allFolders.map { it.bucketId }.toMutableSet()
+                    }
+                    (recyclerView.adapter as? FolderAdapter)?.setAllFoldersMode(isChecked)
+                }
+            }
+            container.addView(allFoldersSwitch)
+            container.addView(recyclerView)
+            contentSlot.addView(container)
         }
 
         btnPrimary.text = getString(R.string.first_backup_folders_continue)
@@ -350,7 +371,8 @@ class FirstBackupActivity : AppCompatActivity() {
             lastScanTimestamp = if (enabled) 0L else null,
             firstBackupFlowCompleted = true
         )
-        logger.i(TAG, "commitAndFinish prefs written | enabled=$enabled since=$since videos=$videosChoice buckets=${selectedFolderIds.size}")
+        prefs.setBackupAllFolders(backupAllFolders)
+        logger.i(TAG, "commitAndFinish prefs written | enabled=$enabled since=$since videos=$videosChoice buckets=${selectedFolderIds.size} allFolders=$backupAllFolders")
 
         if (enabled) {
             try {
@@ -371,8 +393,18 @@ class FirstBackupActivity : AppCompatActivity() {
 
     private class FolderAdapter(
         private val items: List<PhotoFolder>,
-        private val selectedIds: MutableSet<String>
+        private val selectedIds: MutableSet<String>,
+        private var allFoldersMode: Boolean
     ) : RecyclerView.Adapter<FolderAdapter.VH>() {
+
+        fun setAllFoldersMode(enabled: Boolean) {
+            if (allFoldersMode == enabled) return
+            allFoldersMode = enabled
+            if (enabled) {
+                selectedIds.addAll(items.map { it.bucketId })
+            }
+            notifyDataSetChanged()
+        }
 
         override fun getItemCount(): Int = items.size
 
@@ -388,8 +420,10 @@ class FirstBackupActivity : AppCompatActivity() {
             holder.countView.text = holder.itemView.context.resources
                 .getQuantityString(R.plurals.folder_items_count, folder.itemCount, folder.itemCount)
             holder.checkbox.setOnCheckedChangeListener(null)
-            holder.checkbox.isChecked = folder.bucketId in selectedIds
+            holder.checkbox.isChecked = folder.bucketId in selectedIds || allFoldersMode
+            holder.checkbox.isEnabled = !allFoldersMode
             holder.checkbox.setOnCheckedChangeListener { _, isChecked ->
+                if (allFoldersMode) return@setOnCheckedChangeListener
                 if (isChecked) selectedIds.add(folder.bucketId)
                 else selectedIds.remove(folder.bucketId)
             }

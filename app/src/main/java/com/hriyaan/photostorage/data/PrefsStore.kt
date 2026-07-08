@@ -369,6 +369,18 @@ class PrefsStore(context: Context) {
         prefs.edit().putStringSet(KEY_SELECTED_BUCKET_IDS, ids).apply()
     }
 
+    fun isBackupAllFolders(): Boolean {
+        return prefs.getBoolean(KEY_BACKUP_ALL_FOLDERS, false)
+    }
+
+    fun setBackupAllFolders(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_BACKUP_ALL_FOLDERS, enabled).apply()
+    }
+
+    fun getEffectiveBucketIds(): Set<String> {
+        return if (isBackupAllFolders()) emptySet() else getSelectedBucketIds()
+    }
+
     fun registerOnChangedListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
         prefs.registerOnSharedPreferenceChangeListener(listener)
     }
@@ -421,6 +433,7 @@ class PrefsStore(context: Context) {
         private const val KEY_DIAGNOSTICS_ENABLED = "diagnostics_enabled"
         private const val KEY_DIAGNOSTICS_STARTED_AT = "diagnostics_started_at"
         private const val KEY_SELECTED_BUCKET_IDS = "selected_bucket_ids"
+        private const val KEY_BACKUP_ALL_FOLDERS = "backup_all_folders"
         private const val DIAGNOSTICS_TIMEOUT_MS = 15L * 60L * 1000L
 
         private const val MODE_LOCAL = "local"

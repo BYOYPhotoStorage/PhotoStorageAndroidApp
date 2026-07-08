@@ -28,7 +28,7 @@ class InitialBackfillWorker(
 
         val since = inputData.getLong(KEY_SINCE, 0L)
         val sinceValue = if (since <= 0L) null else since
-        val selectedBuckets = prefs.getSelectedBucketIds()
+        val selectedBuckets = prefs.getEffectiveBucketIds()
 
         logger.i(TAG, "doWork start | since=${sinceValue ?: "null"} bucketCount=${selectedBuckets.size} buckets=${selectedBuckets.joinToString(",")}")
 

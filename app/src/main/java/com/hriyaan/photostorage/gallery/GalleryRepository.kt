@@ -201,7 +201,7 @@ class GalleryRepository(
     private fun queryAllMediaStorePhotos(): List<MediaStorePhoto> {
         val logger = FileLogger.getInstance(context)
         val out = ArrayList<MediaStorePhoto>()
-        val selectedBuckets = prefsStore.getSelectedBucketIds()
+        val selectedBuckets = prefsStore.getEffectiveBucketIds()
         logger.d(TAG, "queryAllMediaStorePhotos | bucketCount=${selectedBuckets.size} buckets=${selectedBuckets.joinToString(",") ?: "all"}")
 
         val projection = arrayOf(

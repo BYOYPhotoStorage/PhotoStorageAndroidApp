@@ -59,7 +59,7 @@ class UploadWorker(
             return
         }
 
-        val selectedBuckets = prefsStore.getSelectedBucketIds()
+        val selectedBuckets = prefsStore.getEffectiveBucketIds()
         val pending = uploadDao.getPendingQueue()
         val retryable = uploadDao.getFailedRetryable()
         val allQueue = (pending + retryable).sortedBy { it.createdAt }

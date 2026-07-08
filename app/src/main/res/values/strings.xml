@@ -147,6 +147,7 @@
 
     <string name="first_backup_folders_title">Which folders should we back up?</string>
     <string name="first_backup_folders_body">Select the folders you want to include. You can change this in settings later.</string>
+    <string name="first_backup_all_folders">Back up all folders, including new folders</string>
     <string name="first_backup_folders_continue">Continue</string>
 
     <string name="first_backup_videos_title">Back up videos too?</string>
@@ -166,9 +167,18 @@
     <string name="settings_timing_hybrid">Hybrid</string>
     <string name="settings_wifi_only">Wi-Fi only</string>
     <string name="settings_backup_folders">Backup folders</string>
+    <string name="settings_backup_all_folders">Back up all folders</string>
     <string name="settings_backup_folders_all">All folders</string>
     <string name="settings_backup_folders_count">%1$d of %2$d folders</string>
     <string name="settings_backup_folders_dialog_title">Select folders to back up</string>
+    <string name="settings_backup_folders_added_title">Upload existing items?</string>
+    <string name="settings_backup_folders_added_body">Up to %1$d items were found in the folders you added. Upload them to the cloud now?</string>
+    <string name="settings_backup_folders_added_upload">Upload now</string>
+    <string name="settings_backup_folders_added_skip">Skip</string>
+    <string name="settings_backup_folders_removed_title">Delete cloud copies?</string>
+    <string name="settings_backup_folders_removed_body">%1$d backed-up items from folders you removed will stay in the cloud unless you delete them.</string>
+    <string name="settings_backup_folders_removed_delete">Delete from cloud</string>
+    <string name="settings_backup_folders_removed_keep">Keep</string>
 
     <string name="settings_section_videos">Videos</string>
     <string name="settings_videos_enabled">Include videos</string>

@@ -269,6 +269,35 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) {
         }
     }
 
+    fun countUploadedByBucketIds(bucketIds: Set<String>): Int {
+        if (bucketIds.isEmpty()) return 0
+        val placeholders = bucketIds.joinToString(",") { "?" }
+        helper.readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM $TABLE_UPLOADS WHERE $COL_STATUS = ? AND $COL_CLOUD_DELETED_AT IS NULL AND $COL_BUCKET_ID IN ($placeholders)",
+            arrayOf(STATUS_UPLOADED) + bucketIds.toTypedArray()
+        ).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
+    fun getUploadedByBucketIds(bucketIds: Set<String>): List<UploadRecord> {
+        if (bucketIds.isEmpty()) return emptyList()
+        val placeholders = bucketIds.joinToString(",") { "?" }
+        helper.readableDatabase.query(
+            TABLE_UPLOADS,
+            null,
+            "$COL_STATUS = ? AND $COL_CLOUD_DELETED_AT IS NULL AND $COL_BUCKET_ID IN ($placeholders)",
+            arrayOf(STATUS_UPLOADED) + bucketIds.toTypedArray(),
+            null,
+            null,
+            "$COL_DATE_TAKEN DESC"
+        ).use { c ->
+            val out = ArrayList<UploadRecord>(c.count)
+            while (c.moveToNext()) out += c.toRecord()
+            return out
+        }
+    }
+
     fun setLocalPresent(id: Long, present: Boolean): Int {
         val values = ContentValues().apply {
             put(COL_LOCAL_PRESENT, if (present) 1 else 0)

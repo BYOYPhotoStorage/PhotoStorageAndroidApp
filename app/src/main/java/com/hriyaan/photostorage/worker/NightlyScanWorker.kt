@@ -28,7 +28,7 @@ class NightlyScanWorker(context: Context, params: WorkerParameters) : CoroutineW
         val duplicateDetector = DuplicateDetector(applicationContext, uploadDao)
         val logger = FileLogger.getInstance(applicationContext)
 
-        val selectedBuckets = prefsStore.getSelectedBucketIds()
+        val selectedBuckets = prefsStore.getEffectiveBucketIds()
         val sinceFromInput = inputData.getLong(KEY_SINCE, -1L).takeIf { it >= 0L }
         val sinceArg = (sinceFromInput ?: prefsStore.getLastScanTimestamp()).takeIf { it > 0L }
         val firstBackupSince = prefsStore.getFirstBackupSince()

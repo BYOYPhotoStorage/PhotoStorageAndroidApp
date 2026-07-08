@@ -206,7 +206,7 @@ class UploadForegroundService : Service() {
         val logger = FileLogger.getInstance(this)
         val lastScan = prefsStore.getLastScanTimestamp()
         val sinceArg = lastScan.takeIf { it > 0L }
-        val selectedBuckets = prefsStore.getSelectedBucketIds()
+        val selectedBuckets = prefsStore.getEffectiveBucketIds()
         val firstBackupSince = prefsStore.getFirstBackupSince()
         logger.i(TAG, "handleMediaChange start | lastScan=$lastScan sinceArg=$sinceArg bucketCount=${selectedBuckets.size} firstBackupSince=$firstBackupSince")
 
