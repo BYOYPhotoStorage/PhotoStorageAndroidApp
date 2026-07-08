@@ -69,6 +69,7 @@ class DetailAdapter(
         fun bind(item: GalleryItem) {
             currentItem = item
             release()
+            binding.photoView.reset()
 
             val context = binding.root.context
             val isVideo = isVideo(item)
@@ -136,6 +137,7 @@ class DetailAdapter(
             binding.downloadProgressBar.progress = 0
             val isVideo = currentItem?.let { isVideo(it) } ?: false
             binding.videoPlayButton.isVisible = isVideo
+            binding.photoView.reset()
         }
 
         fun release() {
@@ -144,6 +146,7 @@ class DetailAdapter(
             binding.videoView.stopPlayback()
             binding.videoView.setMediaController(null)
             mediaController = null
+            binding.photoView.reset()
         }
 
         private fun onPlayClicked(item: GalleryItem) {
