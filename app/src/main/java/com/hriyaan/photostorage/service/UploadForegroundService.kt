@@ -197,7 +197,7 @@ class UploadForegroundService : Service() {
     }
 
     private fun scheduleDebouncedScan() {
-        FileLogger.getInstance(this).d(TAG, "scheduleDebouncedScan | debounce=${DEBOUNCE_MS}ms")
+        FileLogger.getInstance(this).i(TAG, "scheduleDebouncedScan | debounce=${DEBOUNCE_MS}ms")
         handler.removeCallbacks(debounceRunnable)
         handler.postDelayed(debounceRunnable, DEBOUNCE_MS)
     }
@@ -220,11 +220,13 @@ class UploadForegroundService : Service() {
         var outOfScope = 0
         for (item in items) {
             if (firstBackupSince > 0 && item.dateTaken < firstBackupSince) {
+                logger.i(TAG, "handleMediaChange skip outOfScope | filename=${item.filename} dateTaken=${item.dateTaken}")
                 outOfScope++
                 continue
             }
             val dupResult = duplicateDetector.isDuplicate(item.toMediaStorePhoto())
             if (dupResult is com.hriyaan.photostorage.dedup.DuplicateResult.Duplicate) {
+                logger.i(TAG, "handleMediaChange skip duplicate | filename=${item.filename} reason=${dupResult.reason}")
                 duplicates++
                 continue
             }
@@ -247,6 +249,7 @@ class UploadForegroundService : Service() {
                 )
             )
             enqueued++
+            logger.i(TAG, "handleMediaChange enqueue | filename=${item.filename} size=${item.size} type=${item.mediaType} bucket=${item.bucketId}")
 
             if (item.dateTaken > newestTimestamp) {
                 newestTimestamp = item.dateTaken

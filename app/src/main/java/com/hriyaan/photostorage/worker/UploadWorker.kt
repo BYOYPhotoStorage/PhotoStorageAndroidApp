@@ -219,11 +219,11 @@ class UploadWorker(
 
         val qualityMode = prefsStore.getVideoQualityMode()
         val thresholdMin = prefsStore.getVideoDurationThresholdMinutes()
+        val durationMs = extractVideoDurationMs(uri)
         val shouldCompress = when (qualityMode) {
             QUALITY_COMPRESSED -> true
             QUALITY_DURATION_BASED -> {
-                val durationMs = extractVideoDurationMs(uri) ?: Long.MAX_VALUE
-                durationMs > thresholdMin * 60_000L
+                (durationMs ?: Long.MAX_VALUE) > thresholdMin * 60_000L
             }
             else -> false
         }
@@ -237,7 +237,7 @@ class UploadWorker(
         var actuallyCompressed = false
         var uploadedKey = originalKey
 
-        logger.d(TAG, "processVideoRecord start | id=${record.id} filename=${record.filename} shouldCompress=$shouldCompress qualityMode=$qualityMode")
+        logger.i(TAG, "processVideoRecord start | id=${record.id} filename=${record.filename} size=${record.size} durationMs=$durationMs thresholdMin=$thresholdMin qualityMode=$qualityMode shouldCompress=$shouldCompress")
 
         return try {
             if (shouldCompress) {
@@ -262,7 +262,7 @@ class UploadWorker(
                 tempUploadFile = temp
                 temp
             }
-            logger.d(TAG, "processVideoRecord upload | id=${record.id} key=$uploadedKey size=${uploadFile.length()} compressed=$actuallyCompressed")
+            logger.i(TAG, "processVideoRecord upload | id=${record.id} key=$uploadedKey size=${uploadFile.length()} compressed=$actuallyCompressed")
 
             s3Uploader.upload(
                 key = uploadedKey,

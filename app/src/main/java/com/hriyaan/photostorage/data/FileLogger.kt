@@ -45,8 +45,9 @@ class FileLogger private constructor(context: Context) {
     }
 
     private fun maybeWrite(level: String, tag: String, message: String) {
-        if (!prefs.isDiagnosticsEnabled()) return
+        if (level == LEVEL_DEBUG && !prefs.isDiagnosticsEnabled()) return
         synchronized(lock) {
+            trimIfNeeded()
             FileWriter(logFile, true).use { writer ->
                 val timestamp = dateFormat.format(Date())
                 writer.appendLine("$timestamp [$level] $tag: $message")
@@ -54,7 +55,21 @@ class FileLogger private constructor(context: Context) {
         }
     }
 
+    private fun trimIfNeeded() {
+        val length = logFile.length()
+        if (length <= MAX_LOG_SIZE_BYTES) return
+        val bytes = logFile.readBytes()
+        val targetStart = (length - RECENT_LOG_SIZE_BYTES).toInt().coerceAtLeast(0)
+        val tail = bytes.copyOfRange(targetStart, bytes.size)
+        val newlineIndex = tail.indexOf('\n'.toByte())
+        val keepFrom = if (newlineIndex == -1) targetStart else targetStart + newlineIndex + 1
+        logFile.writeBytes(bytes.copyOfRange(keepFrom, bytes.size))
+    }
+
     companion object {
+        private const val LEVEL_DEBUG = "D"
+        private const val MAX_LOG_SIZE_BYTES = 1024L * 1024L
+        private const val RECENT_LOG_SIZE_BYTES = 512L * 1024L
         private val lock = Any()
 
         @Volatile

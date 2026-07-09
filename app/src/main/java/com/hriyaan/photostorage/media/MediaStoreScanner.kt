@@ -29,7 +29,7 @@ class MediaStoreScanner(private val context: Context) {
         )
         val (selection, args) = buildSelection(dateColumn, since, bucketIds, isImage = true)
 
-        logger.d(TAG, "scanImages | since=$since dateColumn=$dateColumn bucketCount=${bucketIds?.size ?: 0} buckets=${bucketIds?.joinToString(",") ?: "all"}")
+        logger.i(TAG, "scanImages | since=$since dateColumn=$dateColumn bucketCount=${bucketIds?.size ?: 0} buckets=${bucketIds?.joinToString(",") ?: "all"}")
 
         val cursor = context.contentResolver.query(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
@@ -71,7 +71,7 @@ class MediaStoreScanner(private val context: Context) {
                     bucketId = bucketId
                 )
             }
-            logger.d(TAG, "scanImages result | count=${out.size}")
+            logger.i(TAG, "scanImages result | count=${out.size}")
             out
         }
     }
@@ -103,7 +103,7 @@ class MediaStoreScanner(private val context: Context) {
         )
         val (selection, args) = buildSelection(dateColumn, since, bucketIds, isImage = false)
 
-        logger.d(TAG, "scanVideos | since=$since dateColumn=$dateColumn bucketCount=${bucketIds?.size ?: 0}")
+        logger.i(TAG, "scanVideos | since=$since dateColumn=$dateColumn bucketCount=${bucketIds?.size ?: 0}")
 
         val cursor = context.contentResolver.query(
             MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
@@ -123,11 +123,15 @@ class MediaStoreScanner(private val context: Context) {
             val bucketIdCol = c.getColumnIndexOrThrow(MediaStore.Video.Media.BUCKET_ID)
 
             val out = ArrayList<MediaItem>(c.count)
+            val skippedZeroSize = mutableListOf<String>()
             while (c.moveToNext()) {
                 val id = c.getLong(idCol)
                 val filename = c.getString(nameCol) ?: continue
                 val size = if (c.isNull(sizeCol)) 0L else c.getLong(sizeCol)
-                if (size == 0L) continue
+                if (size == 0L) {
+                    skippedZeroSize += filename
+                    continue
+                }
                 val dateTaken = if (c.isNull(dateTakenCol)) {
                     c.getLong(dateAddedCol) * 1000L
                 } else {
@@ -148,7 +152,7 @@ class MediaStoreScanner(private val context: Context) {
                     bucketId = bucketId
                 )
             }
-            logger.d(TAG, "scanVideos result | count=${out.size}")
+            logger.i(TAG, "scanVideos result | count=${out.size} skippedZeroSize=${skippedZeroSize.size} ${if (skippedZeroSize.isEmpty()) "" else "skipped=" + skippedZeroSize.joinToString(",")}")
             out
         }
     }
