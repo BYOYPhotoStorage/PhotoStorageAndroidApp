@@ -1,5 +1,6 @@
 package com.hriyaan.photostorage.recovery
 
+import android.content.ContentUris
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.provider.MediaStore
@@ -70,41 +71,87 @@ class IndexRecoveryService(
         val records = uploadDao.getCloudView()
         if (records.isEmpty()) return@withContext
 
-        data class Key(val filename: String, val size: Long, val dateTaken: Long)
-        val recordsByKey = records.associateBy { Key(it.filename, it.size, it.dateTaken) }
+        data class Key(val filename: String, val size: Long, val mediaType: String)
+        val recordsByKey = records.associateBy { Key(it.filename, it.size, it.mediaType) }
+
+        val found = mutableMapOf<Long, String>()
+        val selectedBuckets = prefsStore.getEffectiveBucketIds()
 
         val projection = arrayOf(
+            MediaStore.Images.Media._ID,
             MediaStore.Images.Media.DISPLAY_NAME,
-            MediaStore.Images.Media.SIZE,
-            MediaStore.Images.Media.DATE_TAKEN
+            MediaStore.Images.Media.SIZE
         )
-        val cursor = context.contentResolver.query(
+        val (selection, selectionArgs) = bucketSelection(selectedBuckets, isImage = true)
+        context.contentResolver.query(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             projection,
-            null,
-            null,
+            selection,
+            selectionArgs,
             null
-        ) ?: return@withContext
-
-        val foundIds = mutableSetOf<Long>()
-        cursor.use { c ->
+        )?.use { c ->
+            val idIdx = c.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
             val nameIdx = c.getColumnIndexOrThrow(MediaStore.Images.Media.DISPLAY_NAME)
             val sizeIdx = c.getColumnIndexOrThrow(MediaStore.Images.Media.SIZE)
-            val dateIdx = c.getColumnIndexOrThrow(MediaStore.Images.Media.DATE_TAKEN)
             while (c.moveToNext()) {
                 val filename = c.getString(nameIdx) ?: continue
                 val size = c.getLong(sizeIdx)
-                val dateTaken = if (c.isNull(dateIdx)) 0L else c.getLong(dateIdx)
-                val key = Key(filename, size, dateTaken)
-                val match = recordsByKey[key] ?: continue
-                foundIds += match.id
+                val match = recordsByKey[Key(filename, size, UploadDao.MEDIA_TYPE_PHOTO)] ?: continue
+                val id = c.getLong(idIdx)
+                val uri = ContentUris.withAppendedId(
+                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                    id
+                ).toString()
+                found[match.id] = uri
             }
         }
 
-        val recordIds = records.map { it.id }.toSet()
-        val notFound = recordIds - foundIds
-        for (id in foundIds) uploadDao.setLocalPresent(id, true)
-        for (id in notFound) uploadDao.setLocalPresent(id, false)
+        if (prefsStore.getVideosEnabled()) {
+            val videoProjection = arrayOf(
+                MediaStore.Video.Media._ID,
+                MediaStore.Video.Media.DISPLAY_NAME,
+                MediaStore.Video.Media.SIZE
+            )
+            val (videoSelection, videoSelectionArgs) = bucketSelection(selectedBuckets, isImage = false)
+            context.contentResolver.query(
+                MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
+                videoProjection,
+                videoSelection,
+                videoSelectionArgs,
+                null
+            )?.use { c ->
+                val idIdx = c.getColumnIndexOrThrow(MediaStore.Video.Media._ID)
+                val nameIdx = c.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME)
+                val sizeIdx = c.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE)
+                while (c.moveToNext()) {
+                    val filename = c.getString(nameIdx) ?: continue
+                    val size = c.getLong(sizeIdx)
+                    val match = recordsByKey[Key(filename, size, UploadDao.MEDIA_TYPE_VIDEO)] ?: continue
+                    val id = c.getLong(idIdx)
+                    val uri = ContentUris.withAppendedId(
+                        MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
+                        id
+                    ).toString()
+                    found[match.id] = uri
+                }
+            }
+        }
+
+        val notFound = records.map { it.id }.toSet() - found.keys
+        for ((id, uri) in found) {
+            uploadDao.setLocalPresentAndUri(id, true, uri)
+        }
+        for (id in notFound) {
+            val record = records.first { it.id == id }
+            uploadDao.setLocalPresentAndUri(id, false, record.localUri)
+        }
+    }
+
+    private fun bucketSelection(bucketIds: Set<String>?, isImage: Boolean): Pair<String?, Array<String>?> {
+        if (bucketIds.isNullOrEmpty()) return null to null
+        val column = if (isImage) MediaStore.Images.Media.BUCKET_ID else MediaStore.Video.Media.BUCKET_ID
+        val placeholders = bucketIds.joinToString(",") { "?" }
+        return "$column IN ($placeholders)" to bucketIds.toTypedArray()
     }
 
     private fun validateRestoredFile(file: File): Throwable? {

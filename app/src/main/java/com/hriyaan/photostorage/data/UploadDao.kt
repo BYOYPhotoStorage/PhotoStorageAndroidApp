@@ -310,6 +310,19 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) {
         )
     }
 
+    fun setLocalPresentAndUri(id: Long, present: Boolean, uri: String): Int {
+        val values = ContentValues().apply {
+            put(COL_LOCAL_PRESENT, if (present) 1 else 0)
+            put(COL_LOCAL_URI, uri)
+        }
+        return helper.writableDatabase.update(
+            TABLE_UPLOADS,
+            values,
+            "$COL_ID = ?",
+            arrayOf(id.toString())
+        )
+    }
+
     fun softDeleteCloud(id: Long, now: Long): Int {
         val values = ContentValues().apply {
             put(COL_STATUS, STATUS_CLOUD_DELETED)

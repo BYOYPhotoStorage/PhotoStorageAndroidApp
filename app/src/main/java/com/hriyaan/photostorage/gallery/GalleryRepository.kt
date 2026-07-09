@@ -2,6 +2,7 @@ package com.hriyaan.photostorage.gallery
 
 import android.content.ContentUris
 import android.content.Context
+import android.net.Uri
 import android.provider.MediaStore
 import com.hriyaan.photostorage.data.FileLogger
 import com.hriyaan.photostorage.data.MediaStorePhoto
@@ -83,11 +84,7 @@ class GalleryRepository(
     private fun loadCloud(): List<GalleryItem> {
         val logger = FileLogger.getInstance(context)
         val records = uploadDao.getCloudView()
-        val mediaAll = if (records.any { it.localPresent }) {
-            queryAllMediaStorePhotos()
-        } else {
-            emptyList()
-        }
+        val mediaAll = if (records.isEmpty()) emptyList() else queryAllMediaStorePhotos()
         val mediaByUriStr = mediaAll.associateBy { it.uri.toString() }
         val mediaByNatKey = mediaAll.associateBy { it.filename to it.size }
 
@@ -97,7 +94,7 @@ class GalleryRepository(
             val match: MediaStorePhoto? = mediaByUriStr[record.localUri]
                 ?: mediaByNatKey[record.filename to record.size]
 
-            val localAvailable = match != null && record.localPresent
+            val localAvailable = match != null
                     && ThumbnailSourceResolver.isLocalUriAvailable(context, match.uri)
 
             if (localAvailable) {
@@ -134,68 +131,19 @@ class GalleryRepository(
         val allRecords = uploadDao.getAll()
         val mediaAll = queryAllMediaStorePhotos()
 
-        val mediaByUriStr = mediaAll.associateBy { it.uri.toString() }
-        val mediaByNatKey = mediaAll.associateBy { it.filename to it.size }
-        val recordsByNatKey = allRecords.associateBy { it.filename to it.size }
+        val items = mergeGalleryItems(
+            uploaded = uploaded,
+            allRecords = allRecords,
+            mediaAll = mediaAll,
+            firstBackupSince = firstBackupSince,
+            isLocalUriAvailable = { ThumbnailSourceResolver.isLocalUriAvailable(context, it) }
+        )
 
-        val claimedMediaUris = mutableSetOf<String>()
-        val items = mutableListOf<GalleryItem>()
-        var syncedCount = 0
-        var cloudOnlyCount = 0
-        var localOnlyCount = 0
-
-        for (record in uploaded) {
-            val match: MediaStorePhoto? = mediaByUriStr[record.localUri]
-                ?: mediaByNatKey[record.filename to record.size]
-
-            val localAvailable = match != null && record.localPresent
-                    && ThumbnailSourceResolver.isLocalUriAvailable(context, match.uri)
-
-            if (localAvailable) {
-                claimedMediaUris += match.uri.toString()
-                items += GalleryItem.Synced(
-                    id = "synced:${record.id}",
-                    dateTaken = record.dateTaken,
-                    filename = record.filename,
-                    thumbnailSource = ThumbnailSource.LocalUri(match.uri),
-                    mediaStoreUri = match.uri,
-                    uploadRecord = record
-                )
-                syncedCount++
-            } else {
-                items += GalleryItem.CloudOnly(
-                    id = "cloud:${record.id}",
-                    dateTaken = record.dateTaken,
-                    filename = record.filename,
-                    thumbnailSource = ThumbnailSource.B2Path(
-                        ThumbnailSourceResolver.resolveCloudThumbnailPath(record)
-                    ),
-                    uploadRecord = record
-                )
-                cloudOnlyCount++
-            }
-        }
-
-        for (photo in mediaAll) {
-            if (firstBackupSince > 0 && photo.dateTakenMs < firstBackupSince) continue
-            if (photo.uri.toString() in claimedMediaUris) continue
-            val record = recordsByNatKey[photo.filename to photo.size]
-            val queued: UploadRecord? = if (record != null && record.status in QUEUE_STATUSES) record else null
-            items += GalleryItem.LocalOnly(
-                id = "local:${photo.uri}",
-                dateTaken = photo.dateTakenMs,
-                filename = photo.filename,
-                thumbnailSource = ThumbnailSource.LocalUri(photo.uri),
-                mediaStoreUri = photo.uri,
-                sizeBytes = photo.size,
-                queuedRecord = queued,
-                bucketId = photo.bucketId
-            )
-            localOnlyCount++
-        }
-
+        val syncedCount = items.count { it is GalleryItem.Synced }
+        val cloudOnlyCount = items.count { it is GalleryItem.CloudOnly }
+        val localOnlyCount = items.count { it is GalleryItem.LocalOnly }
         logger.d(TAG, "loadMerged | uploaded=${uploaded.size} media=${mediaAll.size} synced=$syncedCount cloudOnly=$cloudOnlyCount localOnly=$localOnlyCount firstBackupSince=$firstBackupSince")
-        return items.sortedByDescending { it.dateTaken }
+        return items
     }
 
     private fun queryAllMediaStorePhotos(): List<MediaStorePhoto> {
@@ -318,5 +266,69 @@ class GalleryRepository(
             UploadDao.STATUS_FAILED,
             UploadDao.STATUS_PERMANENTLY_FAILED
         )
+
+        internal fun mergeGalleryItems(
+            uploaded: List<UploadRecord>,
+            allRecords: List<UploadRecord>,
+            mediaAll: List<MediaStorePhoto>,
+            firstBackupSince: Long,
+            isLocalUriAvailable: (Uri) -> Boolean
+        ): List<GalleryItem> {
+            val mediaByUriStr = mediaAll.associateBy { it.uri.toString() }
+            val mediaByNatKey = mediaAll.associateBy { it.filename to it.size }
+            val recordsByNatKey = allRecords.associateBy { it.filename to it.size }
+
+            val claimedMediaUris = mutableSetOf<String>()
+            val items = mutableListOf<GalleryItem>()
+
+            for (record in uploaded) {
+                val match: MediaStorePhoto? = mediaByUriStr[record.localUri]
+                    ?: mediaByNatKey[record.filename to record.size]
+
+                val localAvailable = match != null && isLocalUriAvailable(match.uri)
+
+                if (localAvailable) {
+                    claimedMediaUris += match.uri.toString()
+                    items += GalleryItem.Synced(
+                        id = "synced:${record.id}",
+                        dateTaken = record.dateTaken,
+                        filename = record.filename,
+                        thumbnailSource = ThumbnailSource.LocalUri(match.uri),
+                        mediaStoreUri = match.uri,
+                        uploadRecord = record
+                    )
+                } else {
+                    items += GalleryItem.CloudOnly(
+                        id = "cloud:${record.id}",
+                        dateTaken = record.dateTaken,
+                        filename = record.filename,
+                        thumbnailSource = ThumbnailSource.B2Path(
+                            ThumbnailSourceResolver.resolveCloudThumbnailPath(record)
+                        ),
+                        uploadRecord = record
+                    )
+                }
+            }
+
+            for (photo in mediaAll) {
+                if (firstBackupSince > 0 && photo.dateTakenMs < firstBackupSince) continue
+                if (photo.uri.toString() in claimedMediaUris) continue
+                val record = recordsByNatKey[photo.filename to photo.size]
+                val queued: UploadRecord? = if (record != null && record.status in QUEUE_STATUSES) record else null
+                items += GalleryItem.LocalOnly(
+                    id = "local:${photo.uri}",
+                    dateTaken = photo.dateTakenMs,
+                    filename = photo.filename,
+                    thumbnailSource = ThumbnailSource.LocalUri(photo.uri),
+                    mediaStoreUri = photo.uri,
+                    sizeBytes = photo.size,
+                    queuedRecord = queued,
+                    mediaType = photo.mediaType,
+                    bucketId = photo.bucketId
+                )
+            }
+
+            return items.sortedByDescending { it.dateTaken }
+        }
     }
 }
