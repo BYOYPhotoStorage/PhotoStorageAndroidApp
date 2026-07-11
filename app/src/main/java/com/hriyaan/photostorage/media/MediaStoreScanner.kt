@@ -163,18 +163,26 @@ class MediaStoreScanner(private val context: Context) {
         bucketIds: Set<String>?,
         isImage: Boolean
     ): Pair<String?, Array<String>?> {
-        val sinceClause = sinceClause(dateColumn, since)
-        val bucketClause = bucketClause(bucketIds, isImage)
+        val clauses = mutableListOf<String>()
+        val args = mutableListOf<String>()
 
-        return when {
-            sinceClause.first != null && bucketClause.first != null -> {
-                val allArgs = sinceClause.second!! + bucketClause.second!!
-                "${sinceClause.first} AND ${bucketClause.first}" to allArgs
+        sinceClause(dateColumn, since).let {
+            if (it.first != null) {
+                clauses += it.first!!
+                args += it.second!!.toList()
             }
-            sinceClause.first != null -> sinceClause
-            bucketClause.first != null -> bucketClause
-            else -> null to null
         }
+
+        bucketClause(bucketIds, isImage).let {
+            if (it.first != null) {
+                clauses += it.first!!
+                args += it.second!!.toList()
+            }
+        }
+
+        clauses += "(${MediaStore.MediaColumns.IS_TRASHED} = 0 OR ${MediaStore.MediaColumns.IS_TRASHED} IS NULL)"
+
+        return if (clauses.isEmpty()) null to null else clauses.joinToString(" AND ") to args.toTypedArray()
     }
 
     private fun sinceClause(column: String, since: Long?): Pair<String?, Array<String>?> {

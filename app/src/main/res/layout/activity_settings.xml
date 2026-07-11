@@ -361,6 +361,56 @@
                 android:maxLength="5" />
         </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/row_sync_local_deletions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/settings_sync_local_deletions"
+                android:textSize="16sp" />
+
+            <Switch
+                android:id="@+id/switch_sync_local_deletions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/row_free_up_age_days"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_free_up_age_days"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/edit_free_up_age_days"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLength="3" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_free_up_storage"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_free_up_storage_now"
+            android:textColor="?android:attr/colorAccent" />
+
         <Button
             android:id="@+id/btn_review_deletions"
             style="?android:attr/borderlessButtonStyle"

@@ -33,6 +33,7 @@ import com.hriyaan.photostorage.recovery.IndexRecoveryActivity
 import com.hriyaan.photostorage.service.UploadForegroundService
 import com.hriyaan.photostorage.util.FolderChangeHelper
 import com.hriyaan.photostorage.worker.FolderChangeScheduler
+import com.hriyaan.photostorage.worker.FreeUpStorageHelper
 import com.hriyaan.photostorage.worker.IndexSyncScheduler
 import com.hriyaan.photostorage.worker.LocalDeleteScheduler
 import com.hriyaan.photostorage.worker.NightlyScanScheduler
@@ -91,6 +92,8 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<Switch>(R.id.switch_backup_all_folders).isChecked = prefs.isBackupAllFolders()
         updateTimingValue()
         updateBackupFoldersValue()
+        findViewById<Switch>(R.id.switch_sync_local_deletions).isChecked = prefs.isSyncLocalDeletionsEnabled()
+        findViewById<EditText>(R.id.edit_free_up_age_days).setText(prefs.getFreeUpStorageAgeDays().toString())
         updateDeleteStrategyValue()
         updateVideoQualityValue()
         updateVideoResolutionValue()
@@ -111,6 +114,9 @@ class SettingsActivity : AppCompatActivity() {
         setSectionEnabled(R.id.row_delete_strategy, autoUpload)
         setSectionEnabled(R.id.row_delete_days, autoUpload)
         setSectionEnabled(R.id.row_delete_count, autoUpload)
+        setSectionEnabled(R.id.row_sync_local_deletions, autoUpload)
+        setSectionEnabled(R.id.row_free_up_age_days, autoUpload)
+        setSectionEnabled(R.id.btn_free_up_storage, autoUpload)
         setSectionEnabled(R.id.btn_review_deletions, autoUpload)
     }
 
@@ -470,6 +476,44 @@ class SettingsActivity : AppCompatActivity() {
             if (!prefs.isAutoUploadEnabled()) return@setOnClickListener
             LocalDeleteScheduler.runNow(this)
             Toast.makeText(this, R.string.settings_storage_review_now, Toast.LENGTH_SHORT).show()
+        }
+
+        findViewById<Switch>(R.id.switch_sync_local_deletions).setOnCheckedChangeListener { _, isChecked ->
+            prefs.setSyncLocalDeletionsEnabled(isChecked)
+        }
+
+        val freeUpDaysEdit = findViewById<EditText>(R.id.edit_free_up_age_days)
+        freeUpDaysEdit.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) {
+                val value = freeUpDaysEdit.text.toString().toIntOrNull()?.coerceIn(0, 365) ?: 30
+                prefs.setFreeUpStorageAgeDays(value)
+                freeUpDaysEdit.setText(value.toString())
+            }
+        }
+
+        findViewById<Button>(R.id.btn_free_up_storage).setOnClickListener {
+            if (!prefs.isAutoUploadEnabled()) return@setOnClickListener
+            lifecycleScope.launch {
+                val result = withContext(Dispatchers.IO) {
+                    FreeUpStorageHelper.launchReview(this@SettingsActivity, prefs, app.uploadDatabase.dao)
+                }
+                result.fold(
+                    onSuccess = { count ->
+                        Toast.makeText(
+                            this@SettingsActivity,
+                            getString(R.string.settings_free_up_storage_now) + ": $count",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    },
+                    onFailure = {
+                        Toast.makeText(
+                            this@SettingsActivity,
+                            R.string.settings_free_up_storage_none,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
+            }
         }
 
         val daysEdit = findViewById<EditText>(R.id.edit_delete_days)

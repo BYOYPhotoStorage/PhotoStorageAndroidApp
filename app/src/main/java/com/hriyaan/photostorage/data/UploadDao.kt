@@ -25,7 +25,9 @@ import com.hriyaan.photostorage.data.UploadDatabase.Companion.COL_THUMBNAIL_B2_P
 import com.hriyaan.photostorage.data.UploadDatabase.Companion.COL_UPLOADED_AT
 import com.hriyaan.photostorage.data.UploadDatabase.Companion.TABLE_UPLOADS
 
-class UploadDao internal constructor(private val helper: SQLiteOpenHelper) {
+import com.hriyaan.photostorage.worker.LocalDeletionDao
+
+class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : LocalDeletionDao {
 
     companion object {
         const val STATUS_PENDING = "pending"
@@ -41,7 +43,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) {
         private const val MAX_RETRIES = 5
     }
 
-    fun insert(record: UploadRecord): Long {
+    override fun insert(record: UploadRecord): Long {
         val values = ContentValues().apply {
             put(COL_LOCAL_URI, record.localUri)
             put(COL_FILENAME, record.filename)
@@ -352,7 +354,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) {
         }
     }
 
-    fun hardDelete(id: Long): Int {
+    override fun hardDelete(id: Long): Int {
         return helper.writableDatabase.delete(
             TABLE_UPLOADS,
             "$COL_ID = ?",
@@ -438,7 +440,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) {
         }
     }
 
-    fun markPendingLocalDelete(ids: List<Long>): Int {
+    override fun markPendingLocalDelete(ids: List<Long>): Int {
         if (ids.isEmpty()) return 0
         val db = helper.writableDatabase
         var affected = 0
@@ -482,6 +484,38 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) {
             null,
             "$COL_STATUS = ? AND $COL_UPLOADED_AT <= ? AND $COL_PENDING_LOCAL_DELETE = 0 AND $COL_LOCAL_PRESENT = 1",
             arrayOf(STATUS_UPLOADED, olderThanUploadedAt.toString()),
+            null,
+            null,
+            "$COL_UPLOADED_AT ASC"
+        ).use { c ->
+            val out = ArrayList<UploadRecord>(c.count)
+            while (c.moveToNext()) out += c.toRecord()
+            return out
+        }
+    }
+
+    override fun getLocalPresentUploaded(): List<UploadRecord> {
+        helper.readableDatabase.query(
+            TABLE_UPLOADS,
+            null,
+            "$COL_STATUS = ? AND $COL_CLOUD_DELETED_AT IS NULL AND $COL_LOCAL_PRESENT = 1 AND $COL_PENDING_LOCAL_DELETE = 0 AND $COL_UPLOADED_AT IS NOT NULL",
+            arrayOf(STATUS_UPLOADED),
+            null,
+            null,
+            "$COL_UPLOADED_AT ASC"
+        ).use { c ->
+            val out = ArrayList<UploadRecord>(c.count)
+            while (c.moveToNext()) out += c.toRecord()
+            return out
+        }
+    }
+
+    override fun getUploadedLocalPresentBefore(uploadedAt: Long): List<UploadRecord> {
+        helper.readableDatabase.query(
+            TABLE_UPLOADS,
+            null,
+            "$COL_STATUS = ? AND $COL_CLOUD_DELETED_AT IS NULL AND $COL_LOCAL_PRESENT = 1 AND $COL_PENDING_LOCAL_DELETE = 0 AND $COL_UPLOADED_AT IS NOT NULL AND $COL_UPLOADED_AT <= ?",
+            arrayOf(STATUS_UPLOADED, uploadedAt.toString()),
             null,
             null,
             "$COL_UPLOADED_AT ASC"

@@ -11,6 +11,8 @@ class UploadDatabase(context: Context) {
 
     val dao: UploadDao by lazy { UploadDao(helper) }
 
+    val deletedPhotoDao: DeletedPhotoDao by lazy { DeletedPhotoDaoImpl(helper) }
+
     val shareLinkDao: ShareLinkDao by lazy { ShareLinkDao(helper) }
 
     val shareGalleryDao: ShareGalleryDao by lazy { ShareGalleryDao(helper) }
@@ -60,6 +62,8 @@ class UploadDatabase(context: Context) {
             db.execSQL("CREATE INDEX idx_date_taken ON $TABLE_UPLOADS($COL_DATE_TAKEN)")
             db.execSQL("CREATE INDEX idx_media_type ON $TABLE_UPLOADS($COL_MEDIA_TYPE)")
             db.execSQL("CREATE INDEX idx_pending_local_delete ON $TABLE_UPLOADS($COL_PENDING_LOCAL_DELETE)")
+
+            createDeletedPhotosTable(db)
 
             db.execSQL(
                 """
@@ -112,24 +116,48 @@ class UploadDatabase(context: Context) {
             db.execSQL("CREATE INDEX idx_cloud_asset_cache_last_accessed_at ON $TABLE_CLOUD_ASSET_CACHE($COL_CACHE_LAST_ACCESSED_AT)")
         }
 
+        private fun createDeletedPhotosTable(db: SQLiteDatabase) {
+            db.execSQL(
+                """
+                CREATE TABLE $TABLE_DELETED_PHOTOS (
+                    $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                    $COL_FILENAME TEXT NOT NULL,
+                    $COL_SIZE INTEGER NOT NULL,
+                    $COL_DATE_TAKEN INTEGER NOT NULL,
+                    $COL_MEDIA_TYPE TEXT NOT NULL,
+                    $COL_BUCKET_ID TEXT,
+                    $COL_DELETED_AT INTEGER NOT NULL
+                )
+                """.trimIndent()
+            )
+            db.execSQL("CREATE INDEX idx_deleted_photos_filename ON $TABLE_DELETED_PHOTOS($COL_FILENAME)")
+            db.execSQL("CREATE INDEX idx_deleted_photos_deleted_at ON $TABLE_DELETED_PHOTOS($COL_DELETED_AT)")
+        }
+
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
             if (oldVersion == 6 && newVersion == 7) {
                 createCloudAssetCacheTable(db)
+                return
+            }
+            if (oldVersion == 7 && newVersion == 8) {
+                createDeletedPhotosTable(db)
                 return
             }
             db.execSQL("DROP TABLE IF EXISTS $TABLE_SHARE_LINKS")
             db.execSQL("DROP TABLE IF EXISTS $TABLE_SHARE_GALLERIES")
             db.execSQL("DROP TABLE IF EXISTS $TABLE_UPLOADS")
             db.execSQL("DROP TABLE IF EXISTS $TABLE_CLOUD_ASSET_CACHE")
+            db.execSQL("DROP TABLE IF EXISTS $TABLE_DELETED_PHOTOS")
             onCreate(db)
         }
     }
 
     internal companion object {
         const val DB_NAME = "uploads.db"
-        const val DB_VERSION = 7
+        const val DB_VERSION = 8
 
         const val TABLE_UPLOADS = "uploads"
+        const val TABLE_DELETED_PHOTOS = "deleted_photos"
         const val COL_ID = "id"
         const val COL_LOCAL_URI = "local_uri"
         const val COL_FILENAME = "filename"
@@ -150,6 +178,7 @@ class UploadDatabase(context: Context) {
         const val COL_PENDING_LOCAL_DELETE = "pending_local_delete"
         const val COL_COMPRESSED = "compressed"
         const val COL_BUCKET_ID = "bucket_id"
+        const val COL_DELETED_AT = "deleted_at"
 
         const val TABLE_SHARE_LINKS = "share_links"
         const val COL_SHARE_ID = "id"

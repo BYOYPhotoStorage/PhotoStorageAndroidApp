@@ -200,6 +200,10 @@
     <string name="settings_storage_days">Days after upload</string>
     <string name="settings_storage_count">New photos before deletion</string>
     <string name="settings_storage_review_now">Review pending deletions now</string>
+    <string name="settings_sync_local_deletions">Sync local deletions to cloud</string>
+    <string name="settings_free_up_age_days">Free up photos uploaded more than X days ago</string>
+    <string name="settings_free_up_storage_now">Free up device storage now</string>
+    <string name="settings_free_up_storage_none">No backed-up photos to free up</string>
 
     <string name="settings_section_storage_cost">Storage &amp; cost</string>
     <string name="settings_section_index">Backup index</string>

@@ -27,6 +27,8 @@ import com.hriyaan.photostorage.media.MediaStoreScanner
 import com.hriyaan.photostorage.media.MediaType
 import com.hriyaan.photostorage.notification.UploadNotificationManager
 import com.hriyaan.photostorage.thumbnail.ThumbnailGen
+import com.hriyaan.photostorage.worker.LocalDeletionSyncHelper
+import com.hriyaan.photostorage.worker.RestoreDetectionHelper
 import com.hriyaan.photostorage.worker.UploadWorker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,6 +40,8 @@ import kotlinx.coroutines.sync.withLock
 
 class UploadForegroundService : Service() {
 
+    private val app: PhotoBackupApp get() = application as PhotoBackupApp
+
     private lateinit var uploadDao: UploadDao
     private lateinit var prefsStore: PrefsStore
     private lateinit var notificationManager: UploadNotificationManager
@@ -45,6 +49,7 @@ class UploadForegroundService : Service() {
     private lateinit var galleryRepository: GalleryRepository
     private lateinit var scanner: MediaStoreScanner
     private var uploadWorker: UploadWorker? = null
+    private var s3Uploader: S3Uploader? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val handler = Handler(Looper.getMainLooper())
@@ -52,6 +57,12 @@ class UploadForegroundService : Service() {
     private var isProcessing = false
 
     private val debounceRunnable = Runnable {
+        scope.launch(Dispatchers.IO) {
+            handleMediaChange()
+        }
+    }
+
+    private val delayedSyncRunnable = Runnable {
         scope.launch(Dispatchers.IO) {
             handleMediaChange()
         }
@@ -102,11 +113,12 @@ class UploadForegroundService : Service() {
             try {
                 val config = S3Config.forBucket(creds.bucketName)
                 val client = S3ClientFactory.create(creds, config)
-                val s3Uploader = S3Uploader(client, creds.bucketName)
+                val uploader = S3Uploader(client, creds.bucketName)
+                s3Uploader = uploader
                 uploadWorker = UploadWorker(
                     this,
                     uploadDao,
-                    s3Uploader,
+                    uploader,
                     ThumbnailGen(this),
                     notificationManager
                 )
@@ -264,6 +276,27 @@ class UploadForegroundService : Service() {
         }
         logger.i(TAG, "handleMediaChange end | enqueued=$enqueued duplicates=$duplicates outOfScope=$outOfScope newLastScan=$newestTimestamp")
 
+        val s3Uploader = this.s3Uploader
+        if (s3Uploader != null) {
+            try {
+                val stats = LocalDeletionSyncHelper.sync(this, prefsStore, uploadDao, app.uploadDatabase.deletedPhotoDao, s3Uploader)
+                logger.i(TAG, "localDeletionSync | checked=${stats.checked} cloudDeleted=${stats.cloudDeleted}")
+                if (stats.cloudDeleted > 0) {
+                    handler.removeCallbacks(delayedSyncRunnable)
+                    handler.postDelayed(delayedSyncRunnable, DELAYED_SYNC_MS)
+                    logger.i(TAG, "localDeletionSync scheduled re-check | delay=${DELAYED_SYNC_MS}ms")
+                }
+            } catch (e: Exception) {
+                logger.e(TAG, "localDeletionSync failed", e)
+            }
+        }
+
+        val restoredCount = RestoreDetectionHelper.checkRestored(this, uploadDao, app.uploadDatabase.deletedPhotoDao, logger)
+        if (restoredCount > 0) {
+            logger.i(TAG, "handleMediaChange restored | count=$restoredCount")
+            galleryRepository.invalidate()
+        }
+
         triggerWorker()
     }
 
@@ -300,6 +333,7 @@ class UploadForegroundService : Service() {
     companion object {
         private const val TAG = "UploadForegroundService"
         private const val DEBOUNCE_MS = 3000L
+        private const val DELAYED_SYNC_MS = 10000L
         private const val KEY_VIDEOS_ENABLED = "videos_enabled"
 
         fun start(context: Context) {

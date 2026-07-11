@@ -4,8 +4,9 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import com.hriyaan.photostorage.worker.LocalDeletionPrefs
 
-class PrefsStore(context: Context) {
+class PrefsStore(context: Context) : LocalDeletionPrefs {
 
     private val prefs: SharedPreferences = EncryptedSharedPreferences.create(
         context.applicationContext,
@@ -302,6 +303,38 @@ class PrefsStore(context: Context) {
         prefs.edit().putInt(KEY_LOCAL_DELETE_DISMISS_STREAK, clamped).apply()
     }
 
+    override fun isSyncLocalDeletionsEnabled(): Boolean {
+        return prefs.getBoolean(KEY_SYNC_LOCAL_DELETIONS_ENABLED, false)
+    }
+
+    override fun setSyncLocalDeletionsEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SYNC_LOCAL_DELETIONS_ENABLED, enabled).apply()
+    }
+
+    override fun getFreeUpStorageAgeDays(): Int {
+        return prefs.getInt(KEY_FREE_UP_STORAGE_AGE_DAYS, DEFAULT_FREE_UP_STORAGE_AGE_DAYS)
+    }
+
+    override fun setFreeUpStorageAgeDays(days: Int) {
+        val clamped = days.coerceIn(0, 365)
+        prefs.edit().putInt(KEY_FREE_UP_STORAGE_AGE_DAYS, clamped).apply()
+    }
+
+    override fun getLastLocalDeletionSyncAt(): Long? {
+        val value = prefs.getLong(KEY_LAST_LOCAL_DELETION_SYNC_AT, -1L)
+        return if (value == -1L) null else value
+    }
+
+    override fun setLastLocalDeletionSyncAt(timestamp: Long?) {
+        val editor = prefs.edit()
+        if (timestamp == null) {
+            editor.remove(KEY_LAST_LOCAL_DELETION_SYNC_AT)
+        } else {
+            editor.putLong(KEY_LAST_LOCAL_DELETION_SYNC_AT, timestamp)
+        }
+        editor.apply()
+    }
+
     fun getEgressBytesMonth(): Long {
         return prefs.getLong(KEY_EGRESS_BYTES_MONTH, 0L)
     }
@@ -428,6 +461,11 @@ class PrefsStore(context: Context) {
         private const val KEY_LOCAL_DELETE_SUPPRESS_UNTIL = "local_delete_suppress_until"
         private const val KEY_LAST_LOCAL_DELETE_RUN_AT = "last_local_delete_run_at"
         private const val KEY_LOCAL_DELETE_DISMISS_STREAK = "local_delete_dismiss_streak"
+        private const val KEY_SYNC_LOCAL_DELETIONS_ENABLED = "sync_local_deletions_enabled"
+        private const val KEY_FREE_UP_STORAGE_AGE_DAYS = "free_up_storage_age_days"
+        private const val KEY_LAST_LOCAL_DELETION_SYNC_AT = "last_local_deletion_sync_at"
+        private const val DEFAULT_FREE_UP_STORAGE_AGE_DAYS = 30
+
         private const val KEY_EGRESS_BYTES_MONTH = "cost_dashboard_egress_bytes_month"
         private const val KEY_EGRESS_MONTH_ANCHOR = "cost_dashboard_egress_month_anchor"
         private const val KEY_DIAGNOSTICS_ENABLED = "diagnostics_enabled"

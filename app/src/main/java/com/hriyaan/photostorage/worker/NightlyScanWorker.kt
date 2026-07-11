@@ -28,6 +28,19 @@ class NightlyScanWorker(context: Context, params: WorkerParameters) : CoroutineW
         val duplicateDetector = DuplicateDetector(applicationContext, uploadDao)
         val logger = FileLogger.getInstance(applicationContext)
 
+        val deletedPhotoDao = app.uploadDatabase.deletedPhotoDao
+
+        val s3Uploader = prefsStore.getCredentials()?.let { creds ->
+            try {
+                val config = S3Config.forBucket(creds.bucketName)
+                val client = S3ClientFactory.create(creds, config)
+                S3Uploader(client, creds.bucketName)
+            } catch (e: Exception) {
+                logger.e(TAG, "doWork failed to create s3Uploader", e)
+                null
+            }
+        }
+
         val selectedBuckets = prefsStore.getEffectiveBucketIds()
         val sinceFromInput = inputData.getLong(KEY_SINCE, -1L).takeIf { it >= 0L }
         val sinceArg = (sinceFromInput ?: prefsStore.getLastScanTimestamp()).takeIf { it > 0L }
@@ -76,15 +89,12 @@ class NightlyScanWorker(context: Context, params: WorkerParameters) : CoroutineW
         logger.i(TAG, "enqueue complete | enqueued=$enqueuedCount duplicates=$duplicateCount outOfScope=$outOfScope")
 
         if (enqueuedCount > 0) {
-            val creds = prefsStore.getCredentials()
-            if (creds != null) {
-                val config = S3Config.forBucket(creds.bucketName)
-                val client = S3ClientFactory.create(creds, config)
-                val s3Uploader = S3Uploader(client, creds.bucketName)
+            val uploader = s3Uploader
+            if (uploader != null) {
                 val worker = UploadWorker(
                     applicationContext,
                     uploadDao,
-                    s3Uploader,
+                    uploader,
                     ThumbnailGen(applicationContext),
                     UploadNotificationManager(applicationContext)
                 )
@@ -92,6 +102,32 @@ class NightlyScanWorker(context: Context, params: WorkerParameters) : CoroutineW
                 worker.processQueue()
             } else {
                 logger.w(TAG, "doWork: no credentials, skipping processQueue")
+            }
+        }
+
+        val uploader = s3Uploader
+        if (uploader != null) {
+            try {
+                val stats = LocalDeletionSyncHelper.sync(applicationContext, prefsStore, uploadDao, deletedPhotoDao, uploader)
+                logger.i(TAG, "localDeletionSync | checked=${stats.checked} cloudDeleted=${stats.cloudDeleted}")
+            } catch (e: Exception) {
+                logger.e(TAG, "localDeletionSync failed", e)
+            }
+        }
+
+        val restoredCount = RestoreDetectionHelper.checkRestored(applicationContext, uploadDao, deletedPhotoDao, logger)
+        if (restoredCount > 0) {
+            logger.i(TAG, "restored photos | count=$restoredCount")
+            val uploader = s3Uploader
+            if (uploader != null) {
+                val worker = UploadWorker(
+                    applicationContext,
+                    uploadDao,
+                    uploader,
+                    ThumbnailGen(applicationContext),
+                    UploadNotificationManager(applicationContext)
+                )
+                worker.processQueue()
             }
         }
 
