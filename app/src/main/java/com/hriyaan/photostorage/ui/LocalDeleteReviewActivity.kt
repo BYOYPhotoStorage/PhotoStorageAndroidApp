@@ -23,9 +23,12 @@ import coil.ImageLoader
 import coil.request.ImageRequest
 import com.hriyaan.photostorage.PhotoBackupApp
 import com.hriyaan.photostorage.R
+import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.data.UploadRecord
 import com.hriyaan.photostorage.gallery.ThumbnailSource
 import com.hriyaan.photostorage.gallery.ThumbnailSourceResolver
+import com.hriyaan.photostorage.thumbnail.VideoFrameFetcher
+import com.hriyaan.photostorage.worker.IndexSyncDebouncer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -41,6 +44,14 @@ class LocalDeleteReviewActivity : AppCompatActivity() {
         else onUserCancelled()
     }
 
+    private val imageLoader by lazy {
+        ImageLoader.Builder(this)
+            .components {
+                add(VideoFrameFetcher.Factory(this@LocalDeleteReviewActivity))
+            }
+            .build()
+    }
+
     private lateinit var adapter: PendingDeleteAdapter
     private var pendingSelected: List<UploadRecord> = emptyList()
 
@@ -49,7 +60,7 @@ class LocalDeleteReviewActivity : AppCompatActivity() {
         setContentView(R.layout.activity_local_delete_review)
 
         val app = application as PhotoBackupApp
-        val dao = app.uploadDatabase.dao
+        val dao = UploadDao(app.indexShardManager)
 
         adapter = PendingDeleteAdapter()
         findViewById<RecyclerView>(R.id.list).apply {
@@ -82,7 +93,7 @@ class LocalDeleteReviewActivity : AppCompatActivity() {
         }
 
         val app = application as PhotoBackupApp
-        val dao = app.uploadDatabase.dao
+        val dao = UploadDao(app.indexShardManager)
 
         lifecycleScope.launch(Dispatchers.IO) {
             for (row in unchecked) {
@@ -98,7 +109,7 @@ class LocalDeleteReviewActivity : AppCompatActivity() {
 
     private fun onUserApproved() {
         val app = application as PhotoBackupApp
-        val dao = app.uploadDatabase.dao
+        val dao = UploadDao(app.indexShardManager)
         lifecycleScope.launch(Dispatchers.IO) {
             for (row in pendingSelected) {
                 dao.setLocalPresent(row.id, false)
@@ -107,6 +118,7 @@ class LocalDeleteReviewActivity : AppCompatActivity() {
             app.prefsStore.setLocalDeleteDismissStreak(0)
             app.prefsStore.setLocalDeleteSuppressUntil(null)
             app.galleryRepository.invalidate()
+            IndexSyncDebouncer.trigger(this@LocalDeleteReviewActivity)
         }
         Toast.makeText(this, R.string.local_delete_confirm, Toast.LENGTH_SHORT).show()
         finish()
@@ -167,10 +179,8 @@ class LocalDeleteReviewActivity : AppCompatActivity() {
             fun bind(record: UploadRecord) {
                 filename.text = record.filename
                 val sizeStr = humanReadableByteCountBin(record.size)
-                val uploadedRel = record.uploadedAt?.let {
-                    DateUtils.getRelativeTimeSpanString(it)
-                } ?: ""
-                details.text = "$sizeStr · $uploadedRel"
+                val takenRel = DateUtils.getRelativeTimeSpanString(record.dateTaken)
+                details.text = "$sizeStr · $takenRel"
 
                 checkbox.isChecked = record.id in checkedIds
                 checkbox.setOnCheckedChangeListener { _, isChecked ->
@@ -191,7 +201,7 @@ class LocalDeleteReviewActivity : AppCompatActivity() {
                     .placeholder(R.drawable.thumbnail_placeholder)
                     .target(thumbnail)
                     .build()
-                ImageLoader(context).enqueue(request)
+                imageLoader.enqueue(request)
             }
         }
     }
