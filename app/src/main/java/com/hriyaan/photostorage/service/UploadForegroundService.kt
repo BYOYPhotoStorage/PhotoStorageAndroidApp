@@ -5,6 +5,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.database.ContentObserver
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -17,18 +20,22 @@ import com.hriyaan.photostorage.b2.S3KeyBuilder
 import com.hriyaan.photostorage.b2.S3Uploader
 import com.hriyaan.photostorage.data.FileLogger
 import com.hriyaan.photostorage.data.MediaStorePhoto
+import com.hriyaan.photostorage.data.PrefsStore
 import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.data.UploadRecord
-import com.hriyaan.photostorage.data.PrefsStore
 import com.hriyaan.photostorage.dedup.DuplicateDetector
 import com.hriyaan.photostorage.gallery.GalleryRepository
+import com.hriyaan.photostorage.index.IndexShardManager
 import com.hriyaan.photostorage.media.MediaItem
 import com.hriyaan.photostorage.media.MediaStoreScanner
 import com.hriyaan.photostorage.media.MediaType
 import com.hriyaan.photostorage.notification.UploadNotificationManager
 import com.hriyaan.photostorage.thumbnail.ThumbnailGen
+import com.hriyaan.photostorage.worker.IndexSyncDebouncer
 import com.hriyaan.photostorage.worker.LocalDeletionSyncHelper
+import com.hriyaan.photostorage.worker.MetadataSyncDebouncer
 import com.hriyaan.photostorage.worker.RestoreDetectionHelper
+import com.hriyaan.photostorage.worker.UploadModeGate
 import com.hriyaan.photostorage.worker.UploadWorker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -42,6 +49,7 @@ class UploadForegroundService : Service() {
 
     private val app: PhotoBackupApp get() = application as PhotoBackupApp
 
+    private lateinit var indexShardManager: IndexShardManager
     private lateinit var uploadDao: UploadDao
     private lateinit var prefsStore: PrefsStore
     private lateinit var notificationManager: UploadNotificationManager
@@ -55,6 +63,28 @@ class UploadForegroundService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private val processLock = Mutex()
     private var isProcessing = false
+
+    private val connectivityManager by lazy {
+        getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    }
+
+    private val networkCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            onNetworkMaybeReady()
+        }
+
+        override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) {
+            onNetworkMaybeReady()
+        }
+
+        override fun onLost(network: Network) {
+            handler.removeCallbacks(networkTriggerRunnable)
+        }
+    }
+
+    private val networkTriggerRunnable = Runnable {
+        triggerWorkerIfNetworkSuitable()
+    }
 
     private val debounceRunnable = Runnable {
         scope.launch(Dispatchers.IO) {
@@ -96,7 +126,8 @@ class UploadForegroundService : Service() {
         }
 
         val app = application as PhotoBackupApp
-        uploadDao = app.uploadDatabase.dao
+        indexShardManager = app.indexShardManager
+        uploadDao = UploadDao(indexShardManager)
         prefsStore = app.prefsStore
         notificationManager = UploadNotificationManager(this)
         duplicateDetector = DuplicateDetector(this, uploadDao)
@@ -117,7 +148,7 @@ class UploadForegroundService : Service() {
                 s3Uploader = uploader
                 uploadWorker = UploadWorker(
                     this,
-                    uploadDao,
+                    indexShardManager,
                     uploader,
                     ThumbnailGen(this),
                     notificationManager
@@ -142,6 +173,13 @@ class UploadForegroundService : Service() {
             logger.e(TAG, "onCreate startForeground failed", e)
             stopSelf()
             return
+        }
+
+        try {
+            connectivityManager.registerDefaultNetworkCallback(networkCallback)
+            logger.i(TAG, "networkCallback registered")
+        } catch (e: Exception) {
+            logger.e(TAG, "failed to register networkCallback", e)
         }
 
         contentResolver.registerContentObserver(
@@ -177,6 +215,7 @@ class UploadForegroundService : Service() {
     override fun onDestroy() {
         FileLogger.getInstance(this).i(TAG, "onDestroy | unregistering observers")
         if (::prefsStore.isInitialized) {
+            runCatching { connectivityManager.unregisterNetworkCallback(networkCallback) }
             contentResolver.unregisterContentObserver(imageObserver)
             unregisterVideoObserver()
             prefsStore.unregisterOnChangedListener(prefsListener)
@@ -216,6 +255,7 @@ class UploadForegroundService : Service() {
 
     private suspend fun handleMediaChange() {
         val logger = FileLogger.getInstance(this)
+        indexShardManager.loadAllArchives()
         val lastScan = prefsStore.getLastScanTimestamp()
         val sinceArg = lastScan.takeIf { it > 0L }
         val selectedBuckets = prefsStore.getEffectiveBucketIds()
@@ -273,15 +313,18 @@ class UploadForegroundService : Service() {
         } else {
             prefsStore.setLastScanTimestamp(newestTimestamp)
             galleryRepository.invalidate()
+            IndexSyncDebouncer.trigger(this)
         }
         logger.i(TAG, "handleMediaChange end | enqueued=$enqueued duplicates=$duplicates outOfScope=$outOfScope newLastScan=$newestTimestamp")
 
         val s3Uploader = this.s3Uploader
         if (s3Uploader != null) {
             try {
-                val stats = LocalDeletionSyncHelper.sync(this, prefsStore, uploadDao, app.uploadDatabase.deletedPhotoDao, s3Uploader)
+                val stats = LocalDeletionSyncHelper.sync(this, prefsStore, indexShardManager, app.metadataDatabase.deletedPhotoDao, s3Uploader)
                 logger.i(TAG, "localDeletionSync | checked=${stats.checked} cloudDeleted=${stats.cloudDeleted}")
                 if (stats.cloudDeleted > 0) {
+                    IndexSyncDebouncer.trigger(this)
+                    MetadataSyncDebouncer.trigger(this)
                     handler.removeCallbacks(delayedSyncRunnable)
                     handler.postDelayed(delayedSyncRunnable, DELAYED_SYNC_MS)
                     logger.i(TAG, "localDeletionSync scheduled re-check | delay=${DELAYED_SYNC_MS}ms")
@@ -291,10 +334,11 @@ class UploadForegroundService : Service() {
             }
         }
 
-        val restoredCount = RestoreDetectionHelper.checkRestored(this, uploadDao, app.uploadDatabase.deletedPhotoDao, logger)
+        val restoredCount = RestoreDetectionHelper.checkRestored(this, indexShardManager, app.metadataDatabase.deletedPhotoDao, logger)
         if (restoredCount > 0) {
             logger.i(TAG, "handleMediaChange restored | count=$restoredCount")
             galleryRepository.invalidate()
+            IndexSyncDebouncer.trigger(this)
         }
 
         triggerWorker()
@@ -330,10 +374,27 @@ class UploadForegroundService : Service() {
         }
     }
 
+    private fun onNetworkMaybeReady() {
+        handler.removeCallbacks(networkTriggerRunnable)
+        handler.postDelayed(networkTriggerRunnable, NETWORK_TRIGGER_DEBOUNCE_MS)
+    }
+
+    private fun triggerWorkerIfNetworkSuitable() {
+        val logger = FileLogger.getInstance(this)
+        val gate = UploadModeGate(this, prefsStore)
+        if (gate.decide() !is UploadModeGate.Decision.UploadNow) {
+            logger.d(TAG, "triggerWorkerIfNetworkSuitable | network not suitable for upload")
+            return
+        }
+        logger.i(TAG, "triggerWorkerIfNetworkSuitable | network became suitable, triggering queue")
+        triggerWorker()
+    }
+
     companion object {
         private const val TAG = "UploadForegroundService"
         private const val DEBOUNCE_MS = 3000L
         private const val DELAYED_SYNC_MS = 10000L
+        private const val NETWORK_TRIGGER_DEBOUNCE_MS = 1500L
         private const val KEY_VIDEOS_ENABLED = "videos_enabled"
 
         fun start(context: Context) {

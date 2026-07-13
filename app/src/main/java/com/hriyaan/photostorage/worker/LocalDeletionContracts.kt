@@ -17,8 +17,9 @@ interface LocalDeletionDao {
     fun insert(record: UploadRecord): Long
     fun getLocalPresentUploaded(): List<UploadRecord>
     fun hardDelete(id: Long): Int
-    fun getUploadedLocalPresentBefore(uploadedAt: Long): List<UploadRecord>
+    fun getUploadedLocalPresentBefore(dateTaken: Long): List<UploadRecord>
     fun markPendingLocalDelete(ids: List<Long>): Int
+    fun getPendingLocalDelete(): List<UploadRecord>
 }
 
 fun interface CloudObjectDeleter {

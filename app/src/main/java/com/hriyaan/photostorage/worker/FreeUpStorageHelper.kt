@@ -5,6 +5,7 @@ import android.content.Intent
 import com.hriyaan.photostorage.data.FileLogger
 import com.hriyaan.photostorage.data.PrefsStore
 import com.hriyaan.photostorage.data.UploadDao
+import com.hriyaan.photostorage.index.IndexShardManager
 import com.hriyaan.photostorage.ui.LocalDeleteReviewActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -16,12 +17,12 @@ object FreeUpStorageHelper {
     suspend fun launchReview(
         context: Context,
         prefs: PrefsStore,
-        dao: UploadDao
+        indexShardManager: IndexShardManager
     ): Result<Int> {
         val logger = FileLogger.getInstance(context)
-        return launchReview(
+        val result = launchReview(
             prefs = prefs,
-            dao = dao,
+            dao = UploadDao(indexShardManager),
             startReview = {
                 val intent = Intent(context, LocalDeleteReviewActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -30,6 +31,10 @@ object FreeUpStorageHelper {
             },
             logger = logger
         )
+        if (result.isSuccess) {
+            IndexSyncDebouncer.trigger(context)
+        }
+        return result
     }
 
     internal suspend fun launchReview(
@@ -41,6 +46,13 @@ object FreeUpStorageHelper {
         val ageDays = prefs.getFreeUpStorageAgeDays().coerceIn(0, 365)
         val now = System.currentTimeMillis()
         val cutoff = if (ageDays > 0) now - ageDays * DAY_MS else Long.MAX_VALUE
+
+        val pending = dao.getPendingLocalDelete()
+        if (pending.isNotEmpty()) {
+            logger?.i(TAG, "launchReview existing pending | count=${pending.size} ageDays=$ageDays")
+            startReview()
+            return@withContext Result.success(pending.size)
+        }
 
         val records = dao.getUploadedLocalPresentBefore(cutoff)
         if (records.isEmpty()) {
