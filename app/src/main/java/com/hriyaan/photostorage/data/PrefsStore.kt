@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import kotlin.math.max
 import com.hriyaan.photostorage.worker.LocalDeletionPrefs
 
 class PrefsStore(context: Context) : LocalDeletionPrefs {
@@ -104,6 +105,86 @@ class PrefsStore(context: Context) : LocalDeletionPrefs {
             editor.putLong(KEY_LAST_INDEX_SYNC_AT, timestamp)
         }
         editor.apply()
+    }
+
+    fun getIndexSyncMinPhotos(): Int {
+        return prefs.getInt(KEY_INDEX_SYNC_MIN_PHOTOS, DEFAULT_INDEX_SYNC_MIN_PHOTOS)
+            .coerceIn(1, 1_000)
+    }
+
+    fun setIndexSyncMinPhotos(count: Int) {
+        val clamped = count.coerceIn(1, 1_000)
+        prefs.edit().putInt(KEY_INDEX_SYNC_MIN_PHOTOS, clamped).apply()
+    }
+
+    fun getIndexSyncPendingChanges(): Int {
+        return prefs.getInt(KEY_INDEX_SYNC_PENDING_CHANGES, 0).coerceAtLeast(0)
+    }
+
+    fun setIndexSyncPendingChanges(count: Int) {
+        prefs.edit().putInt(KEY_INDEX_SYNC_PENDING_CHANGES, count.coerceAtLeast(0)).apply()
+    }
+
+    fun getMetadataSyncPendingChanges(): Int {
+        return prefs.getInt(KEY_METADATA_SYNC_PENDING_CHANGES, 0).coerceAtLeast(0)
+    }
+
+    fun setMetadataSyncPendingChanges(count: Int) {
+        prefs.edit().putInt(KEY_METADATA_SYNC_PENDING_CHANGES, count.coerceAtLeast(0)).apply()
+    }
+
+    fun getIndexShardActiveTarget(): Int {
+        return prefs.getInt(KEY_INDEX_SHARD_ACTIVE_TARGET, DEFAULT_INDEX_SHARD_ACTIVE_TARGET)
+            .coerceIn(30, 50_000)
+    }
+
+    fun setIndexShardActiveTarget(count: Int) {
+        val clamped = count.coerceIn(30, 50_000)
+        prefs.edit().putInt(KEY_INDEX_SHARD_ACTIVE_TARGET, clamped).apply()
+    }
+
+    fun getIndexShardArchiveLimit(): Int {
+        return prefs.getInt(KEY_INDEX_SHARD_ARCHIVE_LIMIT, DEFAULT_INDEX_SHARD_ARCHIVE_LIMIT)
+            .coerceIn(45, 50_000)
+    }
+
+    fun setIndexShardArchiveLimit(count: Int) {
+        val clamped = count.coerceIn(45, 50_000)
+        prefs.edit().putInt(KEY_INDEX_SHARD_ARCHIVE_LIMIT, clamped).apply()
+    }
+
+    fun getIndexShardRotationThreshold(): Int {
+        val min = max(50, getIndexShardActiveTarget() + 1)
+        return prefs.getInt(KEY_INDEX_SHARD_ROTATION_THRESHOLD, DEFAULT_INDEX_SHARD_ROTATION_THRESHOLD)
+            .coerceIn(min, 100_000)
+    }
+
+    fun setIndexShardRotationThreshold(count: Int) {
+        val min = max(50, getIndexShardActiveTarget() + 1)
+        val clamped = count.coerceIn(min, 100_000)
+        prefs.edit().putInt(KEY_INDEX_SHARD_ROTATION_THRESHOLD, clamped).apply()
+    }
+
+    fun getIndexShardManifestJson(): String? {
+        return prefs.getString(KEY_INDEX_SHARD_MANIFEST, null)
+    }
+
+    fun setIndexShardManifestJson(json: String?) {
+        val editor = prefs.edit()
+        if (json == null) {
+            editor.remove(KEY_INDEX_SHARD_MANIFEST)
+        } else {
+            editor.putString(KEY_INDEX_SHARD_MANIFEST, json)
+        }
+        editor.apply()
+    }
+
+    fun isInitialBacklogCompleted(): Boolean {
+        return prefs.getBoolean(KEY_INITIAL_BACKLOG_COMPLETED, false)
+    }
+
+    fun setInitialBacklogCompleted(completed: Boolean) {
+        prefs.edit().putBoolean(KEY_INITIAL_BACKLOG_COMPLETED, completed).apply()
     }
 
     fun hasCompletedRecoveryFlow(): Boolean {
@@ -440,7 +521,20 @@ class PrefsStore(context: Context) : LocalDeletionPrefs {
         private const val KEY_GALLERY_VIEW_MODE = "gallery_view_mode"
         private const val KEY_LAST_SYNCED_INDEX_HASH = "last_synced_index_hash"
         private const val KEY_LAST_INDEX_SYNC_AT = "last_index_sync_at"
+        private const val KEY_INDEX_SYNC_MIN_PHOTOS = "index_sync_min_photos"
+        private const val KEY_INDEX_SYNC_PENDING_CHANGES = "index_sync_pending_changes"
+        private const val KEY_METADATA_SYNC_PENDING_CHANGES = "metadata_sync_pending_changes"
+        private const val KEY_INDEX_SHARD_ACTIVE_TARGET = "index_shard_active_target"
+        private const val KEY_INDEX_SHARD_ARCHIVE_LIMIT = "index_shard_archive_limit"
+        private const val KEY_INDEX_SHARD_ROTATION_THRESHOLD = "index_shard_rotation_threshold"
+        private const val KEY_INDEX_SHARD_MANIFEST = "index_shard_manifest_json"
+        private const val KEY_INITIAL_BACKLOG_COMPLETED = "initial_backlog_completed"
         private const val KEY_RECOVERY_FLOW_COMPLETED = "recovery_flow_completed"
+
+        private const val DEFAULT_INDEX_SYNC_MIN_PHOTOS = 1
+        private const val DEFAULT_INDEX_SHARD_ACTIVE_TARGET = 5_000
+        private const val DEFAULT_INDEX_SHARD_ARCHIVE_LIMIT = 10_000
+        private const val DEFAULT_INDEX_SHARD_ROTATION_THRESHOLD = 15_000
 
         private const val KEY_FIRST_BACKUP_SCOPE = "first_backup_scope"
         private const val KEY_FIRST_BACKUP_SINCE = "first_backup_since"

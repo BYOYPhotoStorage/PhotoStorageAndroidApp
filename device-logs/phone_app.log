@@ -1,0 +1,1019 @@
+--------- beginning of system
+07-10 22:57:18.577  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 22:57:18.585  7580  7630 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+07-10 22:57:18.692  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 22:57:26.197  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 22:58:08.258  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 22:58:17.417  7580  7580 D Activity: onKeyDown(KEYCODE_BACK), activity=com.hriyaan.photostorage.ui.CostDashboardActivity@7352a42
+07-10 22:58:17.423  7580  7580 D Activity: onBackInvoked, activity=com.hriyaan.photostorage.ui.CostDashboardActivity@7352a42, caller=android.app.Activity.onBackPressed:4470 androidx.activity.ComponentActivity.access$onBackPressed$s1027565324:112 androidx.activity.ComponentActivity$onBackPressedDispatcher$2.invoke$lambda$0:627 
+--------- beginning of main
+07-10 22:58:32.363  7580  7580 I VRI[GalleryActivity]@222fa86: ViewPostIme pointer 0
+07-10 22:58:32.365  7580  7580 I VRI[GalleryActivity]@222fa86: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[GalleryActivity]@222fa86
+07-10 22:58:32.520  7580  7580 I VRI[GalleryActivity]@222fa86: ViewPostIme pointer 1
+07-10 22:58:34.908  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:58:34.931  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:58:35.235  7580  7606 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 22:58:35.236  7580  7645 D SessionLifecycleService: Activity backgrounding at 222604206
+07-10 22:58:35.250  7580  7580 I VRI[GalleryActivity]@222fa86: stopped(true) old = false
+07-10 22:58:35.251  7580  7580 D VRI[GalleryActivity]@222fa86: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to true
+07-10 22:58:35.251  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 22:58:35.286  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 22:58:35.301  7580  7580 I VRI[GalleryActivity]@222fa86: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)4 dur=8 res=0x2 s={false 0x0} ch=false seqId=0
+07-10 22:58:35.301  7580  7580 D VRI[GalleryActivity]@222fa86: Not drawing due to not visible. Reason=View.INVISIBLE
+07-10 22:58:35.302  7580  7580 D InputTransport: Input channel destroyed: 'ClientS', fd=163
+07-10 22:58:35.305  7580  7580 I VRI[GalleryActivity]@222fa86: handleAppVisibility mAppVisible = true visible = false
+07-10 22:58:35.308  7580  7580 D BBA2    : setIsFg isFg = false; delayValue 3999ms
+07-10 22:58:36.605  7580  7580 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda16@403790f
+07-10 22:58:36.622  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 22:58:36.624  7580  7580 I VRI[GalleryActivity]@222fa86: dispatchDetachedFromWindow
+07-10 22:58:36.631  7580  7580 D InputTransport: Input channel destroyed: '7d00a9f', fd=127
+07-10 22:58:54.629  7580  7666 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 22:58:54.630  7580  7666 D NotificationManager: BOOTING pkg =com.hriyaan.photostorage mBlockedChannelsForOverflowNoti=[]
+07-10 22:59:04.738  7580  7580 D BBA2    : setIsFg isFg = true
+07-10 22:59:04.741  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 22:59:04.816  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff141218 d=android.graphics.drawable.ColorDrawable@473a859
+07-10 22:59:04.828  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 22:59:04.897  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff141218 d=android.graphics.drawable.ColorDrawable@845a62e
+07-10 22:59:04.938  7580  7604 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 22:59:04.938  7580  7645 D SessionLifecycleService: Activity foregrounding at 222633909.
+07-10 22:59:04.940  7580  7580 I ViewRootImpl: dVRR is disabled
+07-10 22:59:04.941  7580  7630 D NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::BpCustomFrequencyManager()
+07-10 22:59:04.948  7580  7580 D InputTransport: Input channel constructed: '444150 ', fd=134
+07-10 22:59:04.949  7580  7580 I InsetsController: onStateChanged: host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity, from=android.view.ViewRootImpl.onInsetsStateChanged:3026, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2340), mDisplayCutout=DisplayCutout{insets=Rect(0, 100 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(470, 0 - 610, 100), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 H -24.88888888888889 V 35.55555555555556 H 24.88888888888889 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=110, center=Point(110, 110)}, RoundedCorner{position=TopRight, radius=110, center=Point(970, 110)}, RoundedCorner{position=BottomRight, radius=110, center=Point(970, 2230)}, RoundedCorner{position=BottomLeft, radius=110, center=Point(110, 2230)}]}  mRoundedCornerFrame=Rect(0, 0 - 1080, 2340), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(956, 0 - 1080, 100) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {c9cd0001 mType=navigationBars mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0004 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {c9cd0005 mType=mandatorySystemGestures mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0006 mType=tappableElement mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0024 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {3 mType=ime mFrame=[0,0][0,0] mVisible=false mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0000 mType=statusBars mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0005 mType=mandatorySystemGestures mFrame=[0,0][1080,134] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0006 mType=tappableElement mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null} }
+07-10 22:59:04.950  7580  7580 I VRI[GalleryActivity]@3b5d619: synced displayState. AttachInfo displayState=2
+07-10 22:59:04.951  7580  7580 I VRI[GalleryActivity]@3b5d619: setView = com.android.internal.policy.DecorView@9ee1feb IsHRR=false mFlingFrameRateChange=0 TM=true
+07-10 22:59:04.957  7580  7630 D HWUI    : HWUI - treat SMPTE_170M as sRGB
+07-10 22:59:04.985  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GalleryActivity]@3b5d619 mNativeObject= 0xb400007abb654000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 22:59:04.985  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[GalleryActivity]@3b5d619 mNativeObject= 0xb400007abb654000 sc.mNativeObject= 0xb400007af50ef580 format= -1 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 22:59:04.986  7580  7580 I VRI[GalleryActivity]@3b5d619: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=9 res=0x3 s={true 0xb400007ab65b3700} ch=true seqId=0
+07-10 22:59:04.987  7580  7580 I VRI[GalleryActivity]@3b5d619: performConfigurationChange setNightDimText nightDimLevel=0
+07-10 22:59:04.987  7580  7580 D VRI[GalleryActivity]@3b5d619: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007ab65b3700} hwInitialized=true
+07-10 22:59:05.085  7580  7580 D VRI[GalleryActivity]@3b5d619: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 22:59:05.092  7580  7611 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4736)] [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4904)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5321)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5291)] [coil.network.RealNetworkObserver.<init>(NetworkObserver.kt:88)] [coil.network.NetworkObserverKt.NetworkObserver(NetworkObserver.kt:33)] [coil.util.SystemCallbacks.registerNetworkObserver(SystemCallbacks.kt:52)] [coil.util.SystemCallbacks.isOnline(SystemCallbacks.kt:34)] [coil.request.RequestService.updateOptionsOnWorkerThread(RequestService.kt:130)] [coil.intercept.EngineInterceptor.execute(EngineInterceptor.kt:116)] [coil.intercept.EngineInterceptor.access$execute(EngineInterceptor.kt:42)] [coil.intercept.EngineInterceptor$intercept$2.invokeSuspend(EngineInterceptor.kt:77)] [kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)] [kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)] [kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)] [kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)] [kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)]
+07-10 22:59:05.102  7580  7580 D VRI[GalleryActivity]@3b5d619: Setup new sync=wmsSync-VRI[GalleryActivity]@3b5d619#20
+07-10 22:59:05.103  7580  7580 I VRI[GalleryActivity]@3b5d619: Creating new active sync group VRI[GalleryActivity]@3b5d619#21
+07-10 22:59:05.104  7580  7580 D VRI[GalleryActivity]@3b5d619: registerCallbacksForSync syncBuffer=false
+07-10 22:59:05.109  7580  8467 D B2ThumbnailFetcher: fetch start | path=thumbnails/2026/07/09/20260708_211631.webp
+07-10 22:59:05.113  7580  8467 D B2ThumbnailFetcher: fetch cache hit | path=thumbnails/2026/07/09/20260708_211631.webp cache=/data/user/0/com.hriyaan.photostorage/cache/thumbnails/5932e55aebf877b139fcb2f5bd2717a4798b2540dd8e3be6cabffb3a56ae485e
+07-10 22:59:05.114  7580  7669 V MediaMetadataRetriever: constructor
+07-10 22:59:05.121  7580  8467 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.122  7580  7611 V MediaMetadataRetriever: constructor
+07-10 22:59:05.122  7580  7650 D VRI[GalleryActivity]@3b5d619: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 22:59:05.122  7580  7650 I VRI[GalleryActivity]@3b5d619: mWNT: t=0xb400007a5ab2e400 mBlastBufferQueue=0xb400007abb654000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 22:59:05.122  7580  7650 I VRI[GalleryActivity]@3b5d619: Setting up sync and frameCommitCallback
+07-10 22:59:05.126  7580  8467 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.127  7580  7630 I BLASTBufferQueue: [VRI[GalleryActivity]@3b5d619#8](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 22:59:05.128  7580  7630 I VRI[GalleryActivity]@3b5d619: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 22:59:05.129  7580  7630 D HWUI    : CFMS:: SetUp Pid : 7580    Tid : 7630
+07-10 22:59:05.129  7580  7580 D VRI[GalleryActivity]@3b5d619: reportDrawFinished seqId=0
+07-10 22:59:05.134  7580  7671 V MediaMetadataRetriever: constructor
+07-10 22:59:05.139  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 22:59:05.140  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 22:59:05.146  7580  7613 V MediaMetadataRetriever: constructor
+07-10 22:59:05.158  7580  7580 D VRI[GalleryActivity]@3b5d619: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007ab65b3700}
+07-10 22:59:05.169  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 22:59:05.169  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 22:59:05.179  7580  7592 D InputTransport: Input channel constructed: 'ClientS', fd=200
+07-10 22:59:05.179  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 22:59:05.179  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 22:59:05.180  7580  7580 I ImeTracker: com.hriyaan.photostorage:44119465: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 22:59:05.189  7580  7611 V MediaMetadataRetriever: setDataSource(186, 0, 576460752303423487)
+07-10 22:59:05.202  7580  7669 V MediaMetadataRetriever: setDataSource(204, 0, 576460752303423487)
+07-10 22:59:05.222  7580  7671 V MediaMetadataRetriever: setDataSource(206, 0, 576460752303423487)
+07-10 22:59:05.225  7580  7612 V MediaMetadataRetriever: constructor
+07-10 22:59:05.257  7580  7613 V MediaMetadataRetriever: setDataSource(210, 0, 576460752303423487)
+07-10 22:59:05.259  7580  7587 I an.photostorage: Background concurrent mark compact GC freed 7310KB AllocSpace bytes, 8(288KB) LOS objects, 49% free, 9890KB/19MB, paused 526us,4.691ms total 164.343ms
+07-10 22:59:05.262  7580  7588 D InputTransport: Input channel destroyed: 'ClientS', fd=133
+07-10 22:59:05.263  7580  7588 D InputTransport: Input channel destroyed: 'ClientS', fd=219
+07-10 22:59:05.263  7580  7588 D InputTransport: Input channel destroyed: 'ClientS', fd=135
+07-10 22:59:05.265  7580  7588 D InputTransport: Input channel destroyed: 'ClientS', fd=138
+07-10 22:59:05.265  7580  7671 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 22:59:05.267  7580  7671 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 22:59:05.267  7580  7611 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 22:59:05.268  7580  7669 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 22:59:05.268  7580  7611 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 22:59:05.268  7580  7669 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 22:59:05.270  7580  7613 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 22:59:05.271  7580  8468 V MediaMetadataRetriever: constructor
+07-10 22:59:05.271  7580  7613 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 22:59:05.277  7580  7612 V MediaMetadataRetriever: setDataSource(181, 0, 576460752303423487)
+07-10 22:59:05.285  7580  7612 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 22:59:05.286  7580  7612 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 22:59:05.288  7580  8466 V MediaMetadataRetriever: constructor
+07-10 22:59:05.302  7580  8468 V MediaMetadataRetriever: setDataSource(204, 0, 576460752303423487)
+07-10 22:59:05.319  7580  8472 V MediaMetadataRetriever: constructor
+07-10 22:59:05.328  7580  7670 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.330  7580  7670 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.330  7580  8466 V MediaMetadataRetriever: setDataSource(211, 0, 576460752303423487)
+07-10 22:59:05.332  7580  8468 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 22:59:05.333  7580  8468 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 22:59:05.345  7580  7665 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.348  7580  8466 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 22:59:05.349  7580  8466 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 22:59:05.350  7580  7665 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.355  7580  8464 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.361  7580  8472 V MediaMetadataRetriever: setDataSource(209, 0, 576460752303423487)
+07-10 22:59:05.361  7580  8464 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.373  7580  8462 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.376  7580  8462 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.380  7580  8472 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 22:59:05.382  7580  8472 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 22:59:05.451  7580  7671 V MediaMetadataRetriever: destructor
+07-10 22:59:05.451  7580  7671 V MediaMetadataRetriever: disconnect
+07-10 22:59:05.481  7580  8463 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.485  7580  8463 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.507  7580  7671 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.508  7580  7671 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.526  7580  8464 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.527  7580  8464 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.611  7580  7611 V MediaMetadataRetriever: destructor
+07-10 22:59:05.611  7580  7611 V MediaMetadataRetriever: disconnect
+07-10 22:59:05.618  7580  7665 D B2ThumbnailFetcher: fetch start | path=thumbnails/2026/07/09/20260708_214706.webp
+07-10 22:59:05.623  7580  7665 D B2ThumbnailFetcher: fetch download | path=thumbnails/2026/07/09/20260708_214706.webp tmp=/data/user/0/com.hriyaan.photostorage/cache/thumbnails/5705af3110e56216cc656619f890a325a069ed689c5fbd9a405dc45dae681043.tmp
+07-10 22:59:05.634  7580  7665 D S3Uploader: downloadObject | bucket=test0307 key=thumbnails/2026/07/09/20260708_214706.webp
+07-10 22:59:05.678  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.682  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.733  7580  7669 V MediaMetadataRetriever: destructor
+07-10 22:59:05.733  7580  7669 V MediaMetadataRetriever: disconnect
+07-10 22:59:05.763  7580  7669 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.765  7580  7669 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.766  7580  7665 D CompatChangeReporter: Compat change id reported: 247079863; UID 10475; state: ENABLED
+07-10 22:59:05.885  7580  7613 V MediaMetadataRetriever: destructor
+07-10 22:59:05.885  7580  7613 V MediaMetadataRetriever: disconnect
+07-10 22:59:05.914  7580  7613 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:05.915  7580  7613 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.052  7580  7612 V MediaMetadataRetriever: destructor
+07-10 22:59:06.052  7580  7612 V MediaMetadataRetriever: disconnect
+07-10 22:59:06.087  7580  7612 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.088  7580  7612 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.128  7580  8468 V MediaMetadataRetriever: destructor
+07-10 22:59:06.128  7580  8468 V MediaMetadataRetriever: disconnect
+07-10 22:59:06.153  7580  8468 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.154  7580  8468 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.223  7580  8466 V MediaMetadataRetriever: destructor
+07-10 22:59:06.223  7580  8466 V MediaMetadataRetriever: disconnect
+07-10 22:59:06.271  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.278  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.300  7580  8468 D B2ThumbnailFetcher: fetch downloaded | path=thumbnails/2026/07/09/20260708_214706.webp size=3478
+07-10 22:59:06.307  7580  8468 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.309  7580  8468 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.324  7580  8472 V MediaMetadataRetriever: destructor
+07-10 22:59:06.324  7580  8472 V MediaMetadataRetriever: disconnect
+07-10 22:59:06.351  7580  8472 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:06.352  7580  8472 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 22:59:16.362  7580  7580 I VRI[GalleryActivity]@3b5d619: ViewPostIme pointer 0
+07-10 22:59:16.363  7580  7580 I VRI[GalleryActivity]@3b5d619: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[GalleryActivity]@3b5d619
+07-10 22:59:16.451  7580  7580 I VRI[GalleryActivity]@3b5d619: ViewPostIme pointer 1
+07-10 22:59:16.494  7580  7580 I WindowManager: WindowManagerGlobal#addView, ty=1002, view=android.widget.PopupWindow$PopupDecorView{cd6931d V.E...... R.....I. 0,0-0,0}, caller=android.view.WindowManagerImpl.addView:158 android.widget.PopupWindow.invokePopup:1692 android.widget.PopupWindow.showAsDropDown:1499 
+07-10 22:59:16.495  7580  7580 I ViewRootImpl: dVRR is disabled
+07-10 22:59:16.496  7580  7630 D NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::BpCustomFrequencyManager()
+07-10 22:59:16.512  7580  7580 D InputTransport: Input channel constructed: '9715b6c', fd=138
+07-10 22:59:16.513  7580  7580 I InsetsController: onStateChanged: host=PopupWindow:c204ff4, from=android.view.ViewRootImpl.onInsetsStateChanged:3026, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2340), mDisplayCutout=DisplayCutout{insets=Rect(0, 100 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(470, 0 - 610, 100), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 H -24.88888888888889 V 35.55555555555556 H 24.88888888888889 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=110, center=Point(110, 110)}, RoundedCorner{position=TopRight, radius=110, center=Point(970, 110)}, RoundedCorner{position=BottomRight, radius=110, center=Point(970, 2230)}, RoundedCorner{position=BottomLeft, radius=110, center=Point(110, 2230)}]}  mRoundedCornerFrame=Rect(0, 0 - 1080, 2340), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(956, 0 - 1080, 100) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {c9cd0001 mType=navigationBars mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0004 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {c9cd0005 mType=mandatorySystemGestures mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0006 mType=tappableElement mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0024 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0000 mType=statusBars mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0005 mType=mandatorySystemGestures mFrame=[0,0][1080,134] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0006 mType=tappableElement mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null} }
+07-10 22:59:16.514  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: synced displayState. AttachInfo displayState=2
+07-10 22:59:16.515  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: setView = android.widget.PopupWindow$PopupDecorView@cd6931d IsHRR=false mFlingFrameRateChange=0 TM=true
+07-10 22:59:16.539  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=PopupWindow:c204ff4
+07-10 22:59:16.540  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=PopupWindow:c204ff4
+07-10 22:59:16.543  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[PopupWindow:c204ff4]@d9da992 mNativeObject= 0xb400007a5be9e000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 22:59:16.543  7580  7580 I BLASTBufferQueue_Java: update, w= 658 h= 618 mName = VRI[PopupWindow:c204ff4]@d9da992 mNativeObject= 0xb400007a5be9e000 sc.mNativeObject= 0xb400007a5ad29f80 format= -3 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 22:59:16.544  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: Relayout returned: old=(445,123,1069,123) new=(445,123,1069,707) relayoutAsync=false req=(624,584)0 dur=15 res=0x3 s={true 0xb400007a5ad21e00} ch=true seqId=0
+07-10 22:59:16.545  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: performConfigurationChange setNightDimText nightDimLevel=0
+07-10 22:59:16.546  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007a5ad21e00} hwInitialized=true
+07-10 22:59:16.568  7580  7580 D AbsListView:  in onLayout changed 
+07-10 22:59:16.568  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 22:59:16.569  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: Setup new sync=wmsSync-VRI[PopupWindow:c204ff4]@d9da992#22
+07-10 22:59:16.569  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: Creating new active sync group VRI[PopupWindow:c204ff4]@d9da992#23
+07-10 22:59:16.570  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: registerCallbacksForSync syncBuffer=false
+07-10 22:59:16.572  7580  7648 D VRI[PopupWindow:c204ff4]@d9da992: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 22:59:16.572  7580  7648 I VRI[PopupWindow:c204ff4]@d9da992: mWNT: t=0xb400007ab6573280 mBlastBufferQueue=0xb400007a5be9e000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 22:59:16.572  7580  7648 I VRI[PopupWindow:c204ff4]@d9da992: Setting up sync and frameCommitCallback
+07-10 22:59:16.574  7580  7630 I BLASTBufferQueue: [VRI[PopupWindow:c204ff4]@d9da992#9](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 22:59:16.574  7580  7630 I VRI[PopupWindow:c204ff4]@d9da992: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 22:59:16.575  7580  7630 D HWUI    : CFMS:: SetUp Pid : 7580    Tid : 7630
+07-10 22:59:16.575  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: reportDrawFinished seqId=0
+07-10 22:59:16.577  7580  7630 D HWUI    : HWUI - treat SMPTE_170M as sRGB
+07-10 22:59:16.579  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: handleResized, frames=ClientWindowFrames{frame=[445,123][1069,707] display=[-100000,-100000][100000,100000] parentFrame=[0,0][0,0] attachedFrame=[0,0][1080,2340]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false displayChanged=false compatScaleChanged=false dragResizingChanged=false
+07-10 22:59:16.579  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: handleResized mSyncSeqId = 0
+07-10 22:59:16.579  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: reportNextDraw android.view.ViewRootImpl.handleResized:2983 android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$W.resized:14082 android.app.servertransaction.WindowStateResizeItem.execute:93 android.app.servertransaction.WindowStateTransactionItem.execute:62 
+07-10 22:59:16.579  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: Setup new sync=wmsSync-VRI[PopupWindow:c204ff4]@d9da992#24
+07-10 22:59:16.579  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: Creating new active sync group VRI[PopupWindow:c204ff4]@d9da992#25
+07-10 22:59:16.580  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: registerCallbacksForSync syncBuffer=false
+07-10 22:59:16.580  7580  7650 D VRI[PopupWindow:c204ff4]@d9da992: Received frameDrawingCallback syncResult=8 frameNum=2.
+07-10 22:59:16.580  7580  7650 I VRI[PopupWindow:c204ff4]@d9da992: Setting up sync and frameCommitCallback
+07-10 22:59:16.583  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:59:16.584  7580  7630 I VRI[PopupWindow:c204ff4]@d9da992: Received frameCommittedCallback lastAttemptedDrawFrameNum=2 didProduceBuffer=false
+07-10 22:59:16.587  7580  7630 I BLASTBufferQueue_Java: gatherPendingTransactions, mName= VRI[PopupWindow:c204ff4]@d9da992 mNativeObject= 0xb400007a5be9e000 frameNumber= 2 caller= android.view.ViewRootImpl$12.lambda$onFrameDraw$3:15525 android.view.ViewRootImpl$12.$r8$lambda$CTo3ExVBk8akdVTGlqHPAoYLRVI:0 android.view.ViewRootImpl$12$$ExternalSyntheticLambda1.onFrameCommit:0 android.view.ThreadedRenderer$1.lambda$onFrameDraw$0:730 android.view.ThreadedRenderer$1$$ExternalSyntheticLambda0.onFrameCommit:0 <bottom of call stack> 
+07-10 22:59:16.587  7580  7630 D VRI[PopupWindow:c204ff4]@d9da992: reportDrawFinished seqId=0
+07-10 22:59:16.594  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:59:16.600  7580  7580 D VRI[PopupWindow:c204ff4]@d9da992: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007a5ad21e00}
+07-10 22:59:16.600  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=true mHasImeFocus=false
+07-10 22:59:16.600  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=true mHasImeFocus=false
+07-10 22:59:17.452  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: ViewPostIme pointer 0
+07-10 22:59:17.453  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[PopupWindow:c204ff4]@d9da992
+07-10 22:59:17.522  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: ViewPostIme pointer 1
+07-10 22:59:17.523  7580  7580 D AbsListView: onTouchUp() mTouchMode : 0
+07-10 22:59:17.606  7580  7580 I BLASTBufferQueue_Java: update, w= 658 h= 618 mName = VRI[PopupWindow:c204ff4]@d9da992 mNativeObject= 0xb400007a5be9e000 sc.mNativeObject= 0xb400007a5ad29f80 format= -3 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3574 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 22:59:17.606  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: Relayout returned: old=(445,123,1069,707) new=(445,123,1069,707) relayoutAsync=true req=(624,584)0 dur=1 res=0x0 s={true 0xb400007a5ad21e00} ch=false seqId=0
+07-10 22:59:17.607  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: registerCallbackForPendingTransactions
+07-10 22:59:17.607  7580  7648 I VRI[PopupWindow:c204ff4]@d9da992: mWNT: t=0xb400007ab6573a00 mBlastBufferQueue=0xb400007a5be9e000 fn= 31 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$10.onFrameDraw:6536 android.view.ViewRootImpl$4.onFrameDraw:2489 android.view.ThreadedRenderer$1.onFrameDraw:718 
+07-10 22:59:17.619  7580  7609 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 22:59:17.619  7580  7645 D SessionLifecycleService: Activity backgrounding at 222646590
+07-10 22:59:17.627  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 22:59:17.642  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff141218 d=android.graphics.drawable.ColorDrawable@57231d9
+07-10 22:59:17.649  7580  7580 D ScrollView: initGoToTop
+07-10 22:59:17.903  7580  7580 I ViewRootImpl: dVRR is disabled
+07-10 22:59:17.903  7580  7606 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 22:59:17.903  7580  7645 D SessionLifecycleService: Activity foregrounding at 222646874.
+07-10 22:59:17.903  7580  7630 D NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::BpCustomFrequencyManager()
+07-10 22:59:17.908  7580  7580 D InputTransport: Input channel constructed: '1bd0b6 ', fd=143
+07-10 22:59:17.908  7580  7580 I InsetsController: onStateChanged: host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity, from=android.view.ViewRootImpl.onInsetsStateChanged:3026, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2340), mDisplayCutout=DisplayCutout{insets=Rect(0, 100 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(470, 0 - 610, 100), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 H -24.88888888888889 V 35.55555555555556 H 24.88888888888889 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=110, center=Point(110, 110)}, RoundedCorner{position=TopRight, radius=110, center=Point(970, 110)}, RoundedCorner{position=BottomRight, radius=110, center=Point(970, 2230)}, RoundedCorner{position=BottomLeft, radius=110, center=Point(110, 2230)}]}  mRoundedCornerFrame=Rect(0, 0 - 1080, 2340), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(956, 0 - 1080, 100) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {c9cd0001 mType=navigationBars mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0004 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {c9cd0005 mType=mandatorySystemGestures mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0006 mType=tappableElement mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0024 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {3 mType=ime mFrame=[0,0][0,0] mVisible=false mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0000 mType=statusBars mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0005 mType=mandatorySystemGestures mFrame=[0,0][1080,134] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0006 mType=tappableElement mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null} }
+07-10 22:59:17.909  7580  7580 I VRI[SettingsActivity]@d2bbefb: synced displayState. AttachInfo displayState=2
+07-10 22:59:17.909  7580  7580 I VRI[SettingsActivity]@d2bbefb: setView = com.android.internal.policy.DecorView@7c18356 IsHRR=false mFlingFrameRateChange=0 TM=true
+07-10 22:59:17.933  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[SettingsActivity]@d2bbefb mNativeObject= 0xb400007990e2b000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 22:59:17.933  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[SettingsActivity]@d2bbefb mNativeObject= 0xb400007990e2b000 sc.mNativeObject= 0xb400007af50ed6c0 format= -1 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 22:59:17.934  7580  7580 I VRI[SettingsActivity]@d2bbefb: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=8 res=0x3 s={true 0xb400007aaf38e500} ch=true seqId=0
+07-10 22:59:17.934  7580  7580 I VRI[SettingsActivity]@d2bbefb: performConfigurationChange setNightDimText nightDimLevel=0
+07-10 22:59:17.934  7580  7580 D VRI[SettingsActivity]@d2bbefb: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007aaf38e500} hwInitialized=true
+07-10 22:59:17.941  7580  7580 D ScrollView:  onsize change changed 
+07-10 22:59:17.941  7580  7580 D VRI[SettingsActivity]@d2bbefb: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 22:59:17.942  7580  7580 D VRI[SettingsActivity]@d2bbefb: Setup new sync=wmsSync-VRI[SettingsActivity]@d2bbefb#26
+07-10 22:59:17.942  7580  7580 I VRI[SettingsActivity]@d2bbefb: Creating new active sync group VRI[SettingsActivity]@d2bbefb#27
+07-10 22:59:17.942  7580  7580 D VRI[SettingsActivity]@d2bbefb: registerCallbacksForSync syncBuffer=false
+07-10 22:59:17.951  7580  7650 D VRI[SettingsActivity]@d2bbefb: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 22:59:17.952  7580  7650 I VRI[SettingsActivity]@d2bbefb: mWNT: t=0xb400007aaf3eb600 mBlastBufferQueue=0xb400007990e2b000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 22:59:17.952  7580  7650 I VRI[SettingsActivity]@d2bbefb: Setting up sync and frameCommitCallback
+07-10 22:59:17.954  7580  7630 I BLASTBufferQueue: [VRI[SettingsActivity]@d2bbefb#10](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 22:59:17.954  7580  7630 I VRI[SettingsActivity]@d2bbefb: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 22:59:17.955  7580  7630 D HWUI    : CFMS:: SetUp Pid : 7580    Tid : 7630
+07-10 22:59:17.955  7580  7580 D VRI[SettingsActivity]@d2bbefb: reportDrawFinished seqId=0
+07-10 22:59:17.957  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 22:59:17.957  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 22:59:17.967  7580  7630 D HWUI    : HWUI - treat SMPTE_170M as sRGB
+07-10 22:59:17.967  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=false
+07-10 22:59:17.968  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=false
+07-10 22:59:17.968  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:59:17.975  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:59:17.977  7580  7580 I WindowManager: WindowManagerGlobal#removeView, ty=1002, view=android.widget.PopupWindow$PopupDecorView{cd6931d V.E...... R.....ID 0,0-624,584}, caller=android.view.WindowManagerGlobal.removeView:654 android.view.WindowManagerImpl.removeViewImmediate:216 android.widget.PopupWindow.dismissImmediate:2415 
+07-10 22:59:17.977  7580  7580 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda16@ebf0ebf
+07-10 22:59:17.979  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: dispatchDetachedFromWindow
+07-10 22:59:17.982  7580  7580 D InputTransport: Input channel destroyed: '9715b6c', fd=138
+07-10 22:59:17.991  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity
+07-10 22:59:17.991  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity
+07-10 22:59:18.096  7580  7580 D VRI[SettingsActivity]@d2bbefb: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf38e500}
+07-10 22:59:18.097  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 22:59:18.097  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 22:59:18.102  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 22:59:18.102  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 22:59:18.103  7580  7580 I ImeTracker: com.hriyaan.photostorage:3e1f6bee: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 22:59:18.104  7580  7694 D InputTransport: Input channel constructed: 'ClientS', fd=145
+07-10 22:59:18.143  7580  7610 W JobInfo : Requested important-while-foreground flag for job17 is ignored and takes no effect
+07-10 22:59:18.178  7580  7628 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4736)] [android.net.ConnectivityManager.registerDefaultNetworkCallbackForUid(ConnectivityManager.java:5461)] [android.net.ConnectivityManager.registerDefaultNetworkCallback(ConnectivityManager.java:5428)] [android.net.ConnectivityManager.registerDefaultNetworkCallback(ConnectivityManager.java:5402)] [androidx.work.impl.utils.NetworkApi24.registerDefaultNetworkCallbackCompat(NetworkApi24.kt:28)] [androidx.work.impl.constraints.trackers.NetworkStateTracker24.startTracking(NetworkStateTracker.kt:138)] [androidx.work.impl.constraints.trackers.ConstraintTracker.addListener(ConstraintTracker.kt:56)] [androidx.work.impl.constraints.controllers.ConstraintController$track$1.invokeSuspend(ContraintControllers.kt:54)] [androidx.work.impl.constraints.controllers.ConstraintController$track$1.invoke(Unknown Source:8)] [androidx.work.impl.constraints.controllers.ConstraintController$track$1.invoke(Unknown Source:4)] [kotlinx.coroutines.flow.ChannelFlowBuilder.collectTo$suspendImpl(Builders.kt:316)] [kotlinx.coroutines.flow.ChannelFlowBuilder.collectTo(Unknown Source:0)] [kotlinx.coroutines.flow.CallbackFlowBuilder.collectTo(Builders.kt:330)] [kotlinx.coroutines.flow.internal.ChannelFlow$collectToFun$1.invokeSuspend(ChannelFlow.kt:56)] [kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)] [kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)] [androidx.work.impl.utils.SerialExecutorImpl$Task.run(SerialExecutorImpl.java:96)] [java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)] [java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)] [java.lang.Thread.run(Thread.java:1119)]
+07-10 22:59:18.186  7580  7646 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=19de668f-e100-4b30-ae79-1407818e7977, tags={ com.hriyaan.photostorage.worker.FolderChangeWorker } ]
+07-10 22:59:18.204  7580  7628 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.unregisterNetworkCallback(ConnectivityManager.java:5571)] [androidx.work.impl.utils.NetworkApi21.unregisterNetworkCallbackCompat(NetworkApi21.kt:31)] [androidx.work.impl.constraints.trackers.NetworkStateTracker24.stopTracking(NetworkStateTracker.kt:153)] [androidx.work.impl.constraints.trackers.ConstraintTracker.removeListener(ConstraintTracker.kt:72)] [androidx.work.impl.constraints.controllers.ConstraintController$track$1$1.invoke(ContraintControllers.kt:56)] [androidx.work.impl.constraints.controllers.ConstraintController$track$1$1.invoke(ContraintControllers.kt:55)] [kotlinx.coroutines.channels.ProduceKt.awaitClose(Produce.kt:69)] [kotlinx.coroutines.channels.ProduceKt$awaitClose$1.invokeSuspend(Unknown Source:13)] [kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)] [kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:98)] [androidx.work.impl.utils.SerialExecutorImpl$Task.run(SerialExecutorImpl.java:96)] [java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)] [java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)] [java.lang.Thread.run(Thread.java:1119)]
+07-10 22:59:18.442  7580  7580 I VRI[GalleryActivity]@3b5d619: handleAppVisibility mAppVisible = true visible = false
+07-10 22:59:18.442  7580  7580 D VRI[GalleryActivity]@3b5d619: visibilityChanged oldVisibility=true newVisibility=false
+07-10 22:59:18.463  7580  7580 I VRI[GalleryActivity]@3b5d619: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=6 res=0x2 s={false 0x0} ch=true seqId=0
+07-10 22:59:18.464  7580  7580 D VRI[GalleryActivity]@3b5d619: Not drawing due to not visible. Reason=!mAppVisible && !mForceDecorViewVisibility
+07-10 22:59:18.464  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: handleAppVisibility mAppVisible = true visible = false
+07-10 22:59:18.465  7580  7580 I VRI[GalleryActivity]@3b5d619: stopped(true) old = false
+07-10 22:59:18.465  7580  7580 D VRI[GalleryActivity]@3b5d619: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to true
+07-10 22:59:18.473  7580  7580 I VRI[GalleryActivity]@3b5d619: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=3 res=0x2 s={false 0x0} ch=false seqId=0
+07-10 22:59:19.058  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:19.058  7580  7580 I VRI[SettingsActivity]@d2bbefb: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[SettingsActivity]@d2bbefb
+07-10 22:59:19.335  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:19.978  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:20.096  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:22.217  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:22.339  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:24.168  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:24.252  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:24.257  7580  7580 I Dialog  : mIsDeviceDefault = false, mIsSamsungBasicInteraction = false, isMetaDataInActivity = false
+07-10 22:59:24.265  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff010102 d=android.graphics.drawable.InsetDrawable@3e2ebdd
+07-10 22:59:24.271  7580  7580 D ScrollView: initGoToTop
+07-10 22:59:24.274  7580  7580 D ScrollView: initGoToTop
+07-10 22:59:24.288  7580  7580 W Settings: Setting show_button_background has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+07-10 22:59:24.289  7580  7580 I WindowManager: WindowManagerGlobal#addView, ty=2, view=com.android.internal.policy.DecorView{92a7e13 V.E...... R.....I. 0,0-0,0}[SettingsActivity], caller=android.view.WindowManagerImpl.addView:158 android.app.Dialog.show:540 android.app.AlertDialog$Builder.show:1165 
+07-10 22:59:24.290  7580  7580 I ViewRootImpl: dVRR is disabled
+07-10 22:59:24.290  7580  7630 D NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::BpCustomFrequencyManager()
+07-10 22:59:24.296  7580  7580 D InputTransport: Input channel constructed: 'd08b937', fd=146
+07-10 22:59:24.297  7580  7580 I InsetsController: onStateChanged: host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity, from=android.view.ViewRootImpl.onInsetsStateChanged:3026, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2340), mDisplayCutout=DisplayCutout{insets=Rect(0, 100 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(470, 0 - 610, 100), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 H -24.88888888888889 V 35.55555555555556 H 24.88888888888889 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=110, center=Point(110, 110)}, RoundedCorner{position=TopRight, radius=110, center=Point(970, 110)}, RoundedCorner{position=BottomRight, radius=110, center=Point(970, 2230)}, RoundedCorner{position=BottomLeft, radius=110, center=Point(110, 2230)}]}  mRoundedCornerFrame=Rect(0, 0 - 1080, 2340), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(956, 0 - 1080, 100) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {c9cd0001 mType=navigationBars mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0004 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {c9cd0005 mType=mandatorySystemGestures mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0006 mType=tappableElement mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0024 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0000 mType=statusBars mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0005 mType=mandatorySystemGestures mFrame=[0,0][1080,134] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0006 mType=tappableElement mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null} }
+07-10 22:59:24.297  7580  7580 I VRI[SettingsActivity]@f33a850: synced displayState. AttachInfo displayState=2
+07-10 22:59:24.298  7580  7580 I VRI[SettingsActivity]@f33a850: setView = com.android.internal.policy.DecorView@92a7e13 IsHRR=false mFlingFrameRateChange=0 TM=true
+07-10 22:59:24.318  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity
+07-10 22:59:24.318  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity
+07-10 22:59:24.319  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[SettingsActivity]@f33a850 mNativeObject= 0xb400007990e4f000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 22:59:24.319  7580  7580 I BLASTBufferQueue_Java: update, w= 1206 h= 1117 mName = VRI[SettingsActivity]@f33a850 mNativeObject= 0xb400007990e4f000 sc.mNativeObject= 0xb400007a5a9c1d40 format= -3 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 22:59:24.320  7580  7580 I VRI[SettingsActivity]@f33a850: Relayout returned: old=(0,100,1080,2205) new=(27,684,1053,1621) relayoutAsync=false req=(1026,937)0 dur=5 res=0x3 s={true 0xb400007aaf38f900} ch=true seqId=0
+07-10 22:59:24.321  7580  7580 I VRI[SettingsActivity]@f33a850: performConfigurationChange setNightDimText nightDimLevel=0
+07-10 22:59:24.321  7580  7580 D VRI[SettingsActivity]@f33a850: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007aaf38f900} hwInitialized=true
+07-10 22:59:24.331  7580  7580 D AbsListView:  in onLayout changed 
+07-10 22:59:24.331  7580  7580 D ScrollView:  onsize change changed 
+07-10 22:59:24.332  7580  7580 D VRI[SettingsActivity]@f33a850: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 22:59:24.332  7580  7580 D VRI[SettingsActivity]@f33a850: Setup new sync=wmsSync-VRI[SettingsActivity]@f33a850#28
+07-10 22:59:24.332  7580  7580 I VRI[SettingsActivity]@f33a850: Creating new active sync group VRI[SettingsActivity]@f33a850#29
+07-10 22:59:24.332  7580  7580 D VRI[SettingsActivity]@f33a850: registerCallbacksForSync syncBuffer=false
+07-10 22:59:24.336  7580  7648 D VRI[SettingsActivity]@f33a850: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 22:59:24.336  7580  7648 I VRI[SettingsActivity]@f33a850: mWNT: t=0xb400007ab6571480 mBlastBufferQueue=0xb400007990e4f000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 22:59:24.336  7580  7648 I VRI[SettingsActivity]@f33a850: Setting up sync and frameCommitCallback
+07-10 22:59:24.339  7580  7630 I BLASTBufferQueue: [VRI[SettingsActivity]@f33a850#11](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 22:59:24.340  7580  7630 I VRI[SettingsActivity]@f33a850: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 22:59:24.342  7580  7630 D HWUI    : CFMS:: SetUp Pid : 7580    Tid : 7630
+07-10 22:59:24.342  7580  7580 D VRI[SettingsActivity]@f33a850: reportDrawFinished seqId=0
+07-10 22:59:24.342  7580  7630 D HWUI    : HWUI - treat SMPTE_170M as sRGB
+07-10 22:59:24.347  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:59:24.347  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:59:24.386  7580  7580 D VRI[SettingsActivity]@f33a850: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf38f900}
+07-10 22:59:24.386  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=true mHasImeFocus=false
+07-10 22:59:24.387  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=true mHasImeFocus=false
+07-10 22:59:26.464  7580  7580 I VRI[SettingsActivity]@f33a850: ViewPostIme pointer 0
+07-10 22:59:26.513  7580  7580 I VRI[SettingsActivity]@f33a850: ViewPostIme pointer 1
+07-10 22:59:27.253  7580  7580 I VRI[SettingsActivity]@d2bbefb: call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[SettingsActivity]@d2bbefb
+07-10 22:59:27.295  7580  7580 I VRI[SettingsActivity]@f33a850: ViewPostIme pointer 0
+07-10 22:59:27.296  7580  7580 I VRI[SettingsActivity]@f33a850: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[SettingsActivity]@f33a850
+07-10 22:59:27.370  7580  7580 I VRI[SettingsActivity]@f33a850: ViewPostIme pointer 1
+07-10 22:59:27.382  7580  7580 I WindowManager: WindowManagerGlobal#removeView, ty=2, view=com.android.internal.policy.DecorView{92a7e13 V.E...... R....... 0,0-1026,937}[SettingsActivity], caller=android.view.WindowManagerGlobal.removeView:654 android.view.WindowManagerImpl.removeViewImmediate:216 android.app.Dialog.dismissDialog:850 
+07-10 22:59:27.383  7580  7580 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda16@534e86f
+07-10 22:59:27.395  7580  7630 D HWUI    : endAllActiveAnimators on 0xb400007a5af63800 (RippleDrawable) with handle 0xb4000079b7fe5640
+07-10 22:59:27.395  7580  7580 I VRI[SettingsActivity]@f33a850: dispatchDetachedFromWindow
+07-10 22:59:27.405  7580  7580 D InputTransport: Input channel destroyed: 'd08b937', fd=146
+07-10 22:59:27.423  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity
+07-10 22:59:27.424  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity
+07-10 22:59:27.425  7580  7580 D VRI[SettingsActivity]@d2bbefb: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf38e500}
+07-10 22:59:27.429  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 22:59:27.429  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 22:59:27.437  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 22:59:27.437  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 22:59:27.437  7580  7580 I ImeTracker: com.hriyaan.photostorage:fef26e28: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 22:59:27.442  7580  7592 D InputTransport: Input channel constructed: 'ClientS', fd=175
+07-10 22:59:28.079  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:28.079  7580  7580 I VRI[SettingsActivity]@d2bbefb: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[SettingsActivity]@d2bbefb
+07-10 22:59:28.170  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:29.799  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:29.970  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:31.280  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:31.370  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:32.000  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:32.153  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:32.982  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:33.109  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:33.699  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 0
+07-10 22:59:33.853  7580  7580 I VRI[SettingsActivity]@d2bbefb: ViewPostIme pointer 1
+07-10 22:59:36.853  7580  7580 I VRI[SettingsActivity]@d2bbefb: call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[SettingsActivity]@d2bbefb
+07-10 22:59:36.947  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:59:36.951  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 22:59:37.279  7580  7580 I VRI[SettingsActivity]@d2bbefb: stopped(true) old = false
+07-10 22:59:37.279  7580  7580 D VRI[SettingsActivity]@d2bbefb: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.SettingsActivity set to true
+07-10 22:59:37.279  7580  7608 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 22:59:37.279  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 22:59:37.280  7580  7645 D SessionLifecycleService: Activity backgrounding at 222666250
+07-10 22:59:37.302  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 22:59:37.312  7580  7580 I VRI[SettingsActivity]@d2bbefb: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)4 dur=8 res=0x2 s={false 0x0} ch=false seqId=0
+07-10 22:59:37.312  7580  7580 D VRI[SettingsActivity]@d2bbefb: Not drawing due to not visible. Reason=View.INVISIBLE
+07-10 22:59:37.317  7580  7580 D InputTransport: Input channel destroyed: 'ClientS', fd=200
+07-10 22:59:37.321  7580  7580 I VRI[SettingsActivity]@d2bbefb: handleAppVisibility mAppVisible = true visible = false
+07-10 22:59:37.328  7580  7580 D BBA2    : setIsFg isFg = false; delayValue 3999ms
+07-10 22:59:38.227  7580  7580 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda16@ceea2ea
+07-10 22:59:38.256  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 22:59:38.257  7580  7580 I VRI[GalleryActivity]@3b5d619: dispatchDetachedFromWindow
+07-10 22:59:38.280  7580  7580 D InputTransport: Input channel destroyed: '444150 ', fd=134
+07-10 22:59:38.285  7580  7580 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda16@ecd1273
+07-10 22:59:38.292  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 22:59:38.292  7580  7580 I VRI[SettingsActivity]@d2bbefb: dispatchDetachedFromWindow
+07-10 22:59:38.312  7580  7580 D InputTransport: Input channel destroyed: '1bd0b6 ', fd=143
+07-10 23:02:42.142  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:03:09.739  7580  7580 D BBA2    : setIsFg isFg = true
+07-10 23:03:09.740  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 23:03:09.823  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff141218 d=android.graphics.drawable.ColorDrawable@b9a9536
+07-10 23:03:09.839  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 23:03:09.940  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff141218 d=android.graphics.drawable.ColorDrawable@e8b165d
+07-10 23:03:09.997  7580  7609 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 23:03:09.998  7580  7580 I ViewRootImpl: dVRR is disabled
+07-10 23:03:09.999  7580  7630 D NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::BpCustomFrequencyManager()
+07-10 23:03:10.001  7580  7645 D SessionLifecycleService: Activity foregrounding at 222878969.
+07-10 23:03:10.007  7580  7580 D InputTransport: Input channel constructed: '2c04337', fd=129
+07-10 23:03:10.008  7580  7580 I InsetsController: onStateChanged: host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity, from=android.view.ViewRootImpl.onInsetsStateChanged:3026, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2340), mDisplayCutout=DisplayCutout{insets=Rect(0, 100 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(470, 0 - 610, 100), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 H -24.88888888888889 V 35.55555555555556 H 24.88888888888889 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=110, center=Point(110, 110)}, RoundedCorner{position=TopRight, radius=110, center=Point(970, 110)}, RoundedCorner{position=BottomRight, radius=110, center=Point(970, 2230)}, RoundedCorner{position=BottomLeft, radius=110, center=Point(110, 2230)}]}  mRoundedCornerFrame=Rect(0, 0 - 1080, 2340), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(956, 0 - 1080, 100) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {c9cd0001 mType=navigationBars mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0004 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {c9cd0005 mType=mandatorySystemGestures mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0006 mType=tappableElement mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0024 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {3 mType=ime mFrame=[0,0][0,0] mVisible=false mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0000 mType=statusBars mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0005 mType=mandatorySystemGestures mFrame=[0,0][1080,134] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0006 mType=tappableElement mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null} }
+07-10 23:03:10.010  7580  7580 I VRI[GalleryActivity]@777b664: synced displayState. AttachInfo displayState=2
+07-10 23:03:10.011  7580  7580 I VRI[GalleryActivity]@777b664: setView = com.android.internal.policy.DecorView@296131e IsHRR=false mFlingFrameRateChange=0 TM=true
+07-10 23:03:10.018  7580  7630 D HWUI    : HWUI - treat SMPTE_170M as sRGB
+07-10 23:03:10.045  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GalleryActivity]@777b664 mNativeObject= 0xb400007a5bae9000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 23:03:10.045  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[GalleryActivity]@777b664 mNativeObject= 0xb400007a5bae9000 sc.mNativeObject= 0xb400007a5bb45180 format= -1 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 23:03:10.046  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=9 res=0x3 s={true 0xb400007aaf38fe00} ch=true seqId=0
+07-10 23:03:10.047  7580  7580 I VRI[GalleryActivity]@777b664: performConfigurationChange setNightDimText nightDimLevel=0
+07-10 23:03:10.049  7580  7580 D VRI[GalleryActivity]@777b664: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007aaf38fe00} hwInitialized=true
+07-10 23:03:10.187  7580  7587 I an.photostorage: Background concurrent mark compact GC freed 6778KB AllocSpace bytes, 35(1340KB) LOS objects, 49% free, 10MB/20MB, paused 1.772ms,6.827ms total 220.189ms
+07-10 23:03:10.197  7580  7588 D InputTransport: Input channel destroyed: 'ClientS', fd=145
+07-10 23:03:10.199  7580  7588 D InputTransport: Input channel destroyed: 'ClientS', fd=175
+07-10 23:03:10.212  7580  7580 D VRI[GalleryActivity]@777b664: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 23:03:10.228  7580  7580 D VRI[GalleryActivity]@777b664: Setup new sync=wmsSync-VRI[GalleryActivity]@777b664#30
+07-10 23:03:10.228  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#31
+07-10 23:03:10.228  7580  8468 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4736)] [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4904)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5321)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5291)] [coil.network.RealNetworkObserver.<init>(NetworkObserver.kt:88)] [coil.network.NetworkObserverKt.NetworkObserver(NetworkObserver.kt:33)] [coil.util.SystemCallbacks.registerNetworkObserver(SystemCallbacks.kt:52)] [coil.util.SystemCallbacks.isOnline(SystemCallbacks.kt:34)] [coil.request.RequestService.updateOptionsOnWorkerThread(RequestService.kt:130)] [coil.intercept.EngineInterceptor.execute(EngineInterceptor.kt:116)] [coil.intercept.EngineInterceptor.access$execute(EngineInterceptor.kt:42)] [coil.intercept.EngineInterceptor$intercept$2.invokeSuspend(EngineInterceptor.kt:77)] [kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)] [kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)] [kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)] [kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)] [kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)]
+07-10 23:03:10.229  7580  7580 D VRI[GalleryActivity]@777b664: registerCallbacksForSync syncBuffer=false
+07-10 23:03:10.238  7580  8468 D B2ThumbnailFetcher: fetch start | path=thumbnails/2026/07/09/20260708_214706.webp
+07-10 23:03:10.242  7580  8468 D B2ThumbnailFetcher: fetch cache hit | path=thumbnails/2026/07/09/20260708_214706.webp cache=/data/user/0/com.hriyaan.photostorage/cache/thumbnails/5705af3110e56216cc656619f890a325a069ed689c5fbd9a405dc45dae681043
+07-10 23:03:10.246  7580 10201 D B2ThumbnailFetcher: fetch start | path=thumbnails/2026/07/09/20260708_211631.webp
+07-10 23:03:10.248  7580  8468 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.249  7580  7648 D VRI[GalleryActivity]@777b664: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 23:03:10.250  7580  7648 I VRI[GalleryActivity]@777b664: mWNT: t=0xb400007ab3801c00 mBlastBufferQueue=0xb400007a5bae9000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 23:03:10.250  7580  7648 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:03:10.250  7580 10201 D B2ThumbnailFetcher: fetch cache hit | path=thumbnails/2026/07/09/20260708_211631.webp cache=/data/user/0/com.hriyaan.photostorage/cache/thumbnails/5932e55aebf877b139fcb2f5bd2717a4798b2540dd8e3be6cabffb3a56ae485e
+07-10 23:03:10.253  7580 10201 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.253  7580  8468 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.254  7580 10201 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.255  7580  7613 V MediaMetadataRetriever: constructor
+07-10 23:03:10.258  7580  7630 I BLASTBufferQueue: [VRI[GalleryActivity]@777b664#12](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 23:03:10.260  7580  7630 I VRI[GalleryActivity]@777b664: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 23:03:10.260  7580  7630 D HWUI    : CFMS:: SetUp Pid : 7580    Tid : 7630
+07-10 23:03:10.261  7580  7580 D VRI[GalleryActivity]@777b664: reportDrawFinished seqId=0
+07-10 23:03:10.269  7580  7611 V MediaMetadataRetriever: constructor
+07-10 23:03:10.271  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:03:10.271  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:03:10.295  7580  7580 D VRI[GalleryActivity]@777b664: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf38fe00}
+07-10 23:03:10.302  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 23:03:10.302  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 23:03:10.308  7580  7665 V MediaMetadataRetriever: constructor
+07-10 23:03:10.312  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 23:03:10.312  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 23:03:10.312  7580  7580 I ImeTracker: com.hriyaan.photostorage:f1bdc040: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 23:03:10.313  7580  7660 D InputTransport: Input channel constructed: 'ClientS', fd=153
+07-10 23:03:10.372  7580  7613 V MediaMetadataRetriever: setDataSource(179, 0, 576460752303423487)
+07-10 23:03:10.380  7580  7611 V MediaMetadataRetriever: setDataSource(184, 0, 576460752303423487)
+07-10 23:03:10.391  7580  7613 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.392  7580 10198 V MediaMetadataRetriever: constructor
+07-10 23:03:10.392  7580  7665 V MediaMetadataRetriever: setDataSource(187, 0, 576460752303423487)
+07-10 23:03:10.393  7580  7613 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:10.398  7580  7611 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.401  7580  7611 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:10.401  7580  7665 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.402  7580  7665 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:10.408  7580  8472 V MediaMetadataRetriever: constructor
+07-10 23:03:10.421  7580 10197 V MediaMetadataRetriever: constructor
+07-10 23:03:10.443  7580 10198 V MediaMetadataRetriever: setDataSource(190, 0, 576460752303423487)
+07-10 23:03:10.447  7580 10202 V MediaMetadataRetriever: constructor
+07-10 23:03:10.459  7580  7669 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.460  7580 10197 V MediaMetadataRetriever: setDataSource(193, 0, 576460752303423487)
+07-10 23:03:10.461  7580  8472 V MediaMetadataRetriever: setDataSource(194, 0, 576460752303423487)
+07-10 23:03:10.461  7580  7669 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.464  7580 10198 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.468  7580 10198 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:10.470  7580 10194 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.472  7580 10194 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.479  7580  8472 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.479  7580  8472 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:10.481  7580  7612 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.483  7580  7612 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.484  7580 10202 V MediaMetadataRetriever: setDataSource(187, 0, 576460752303423487)
+07-10 23:03:10.498  7580 10196 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.507  7580 10197 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.507  7580 10196 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.513  7580 10197 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:10.514  7580 10202 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.519  7580 10202 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:10.594  7580  7613 V MediaMetadataRetriever: destructor
+07-10 23:03:10.594  7580  7613 V MediaMetadataRetriever: disconnect
+07-10 23:03:10.600  7580 10195 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.602  7580 10195 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.676  7580  7613 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.678  7580  7613 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.691  7580 10194 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.694  7580 10194 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.787  7580  7611 V MediaMetadataRetriever: destructor
+07-10 23:03:10.787  7580  7611 V MediaMetadataRetriever: disconnect
+07-10 23:03:10.820  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.821  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.933  7580  7665 V MediaMetadataRetriever: destructor
+07-10 23:03:10.933  7580  7665 V MediaMetadataRetriever: disconnect
+07-10 23:03:10.955  7580  8466 V MediaMetadataRetriever: constructor
+07-10 23:03:10.962  7580  7611 V MediaMetadataRetriever: constructor
+07-10 23:03:10.969  7580  7665 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.970  7580  7665 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:10.984  7580  8466 V MediaMetadataRetriever: setDataSource(182, 0, 576460752303423487)
+07-10 23:03:10.985  7580  7611 V MediaMetadataRetriever: setDataSource(184, 0, 576460752303423487)
+07-10 23:03:10.990  7580  7611 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.991  7580  7611 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:10.992  7580  8466 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:03:10.993  7580  8466 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:03:11.056  7580 10198 V MediaMetadataRetriever: destructor
+07-10 23:03:11.056  7580 10198 V MediaMetadataRetriever: disconnect
+07-10 23:03:11.105  7580 10198 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.108  7580 10198 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.147  7580  8472 V MediaMetadataRetriever: destructor
+07-10 23:03:11.147  7580  8472 V MediaMetadataRetriever: disconnect
+07-10 23:03:11.175  7580  8472 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.176  7580  8472 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.248  7580 10197 V MediaMetadataRetriever: destructor
+07-10 23:03:11.248  7580 10197 V MediaMetadataRetriever: disconnect
+07-10 23:03:11.280  7580 10197 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.281  7580 10197 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.337  7580 10202 V MediaMetadataRetriever: destructor
+07-10 23:03:11.337  7580 10202 V MediaMetadataRetriever: disconnect
+07-10 23:03:11.362  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.363  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.422  7580  7611 V MediaMetadataRetriever: destructor
+07-10 23:03:11.422  7580  7611 V MediaMetadataRetriever: disconnect
+07-10 23:03:11.447  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.457  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.523  7580  8466 V MediaMetadataRetriever: destructor
+07-10 23:03:11.523  7580  8466 V MediaMetadataRetriever: disconnect
+07-10 23:03:11.546  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:11.547  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:03:20.188  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:03:20.217  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:03:20.659  7580  7604 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 23:03:20.659  7580  7645 D SessionLifecycleService: Activity backgrounding at 222889630
+07-10 23:03:20.660  7580  7580 I VRI[GalleryActivity]@777b664: stopped(true) old = false
+07-10 23:03:20.660  7580  7580 D VRI[GalleryActivity]@777b664: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to true
+07-10 23:03:20.660  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:03:20.706  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:03:20.713  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)4 dur=5 res=0x2 s={false 0x0} ch=false seqId=0
+07-10 23:03:20.713  7580  7580 D VRI[GalleryActivity]@777b664: Not drawing due to not visible. Reason=View.INVISIBLE
+07-10 23:03:20.714  7580  7580 D InputTransport: Input channel destroyed: 'ClientS', fd=153
+07-10 23:03:20.720  7580  7580 I VRI[GalleryActivity]@777b664: handleAppVisibility mAppVisible = true visible = false
+07-10 23:03:20.724  7580  7580 D BBA2    : setIsFg isFg = false; delayValue 3999ms
+07-10 23:03:29.386  7580  7580 I VRI[GalleryActivity]@777b664: onDisplayChanged oldDisplayState=2 newDisplayState=1
+07-10 23:03:30.400  7580  7580 I VRI[GalleryActivity]@777b664: onDisplayChanged oldDisplayState=1 newDisplayState=3
+07-10 23:03:30.406  7580  7580 D Choreographer: CoreRune.SYSPERF_ACTIVE_APP_BBA_ENABLE : stop animation in background states
+07-10 23:03:30.407  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:03:30.416  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=7 res=0x0 s={false 0x0} ch=false seqId=0
+07-10 23:03:35.913  7580  7580 I VRI[GalleryActivity]@777b664: onDisplayChanged oldDisplayState=3 newDisplayState=4
+07-10 23:08:00.866  7580  7580 I VRI[GalleryActivity]@777b664: onDisplayChanged oldDisplayState=4 newDisplayState=3
+07-10 23:08:00.939  7580  7580 I VRI[GalleryActivity]@777b664: onDisplayChanged oldDisplayState=3 newDisplayState=1
+07-10 23:32:49.025  7580  7580 I VRI[GalleryActivity]@777b664: onDisplayChanged oldDisplayState=1 newDisplayState=2
+07-10 23:33:13.620  7580  7611 I NotificationManager: com.hriyaan.photostorage: notify(2, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:33:13.630  7580  7611 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:33:13.638  7580  7611 I NotificationManager: com.hriyaan.photostorage: notify(2, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:33:13.911  7580  7587 I an.photostorage: Background concurrent mark compact GC freed 5386KB AllocSpace bytes, 94(5872KB) LOS objects, 49% free, 15MB/31MB, paused 1.398ms,7.924ms total 243.574ms
+07-10 23:33:13.911  7580  7587 W an.photostorage: Reducing the number of considered missed Gc histogram windows from 181 to 100
+07-10 23:33:15.855  7580  7611 I NotificationManager: com.hriyaan.photostorage: notify(3, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:33:15.950  7580  7611 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:33:29.310  7580  7580 I VRI[GalleryActivity]@777b664: handleAppVisibility mAppVisible = false visible = true
+07-10 23:33:29.315  7580  7580 I VRI[GalleryActivity]@777b664: stopped(false) old = true
+07-10 23:33:29.315  7580  7580 D VRI[GalleryActivity]@777b664: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to false
+07-10 23:33:29.322  7580  7580 D BBA2    : setIsFg isFg = true
+07-10 23:33:29.358  7580  7608 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 23:33:29.360  7580  7645 D SessionLifecycleService: Activity foregrounding at 224698330.
+07-10 23:33:29.369  7580  7645 D SessionLifecycleService: Session too long in background. Creating new session.
+07-10 23:33:29.371  7580  7645 D SessionLifecycleService: Generated new session.
+07-10 23:33:29.371  7580  7645 D SessionLifecycleService: Broadcasting new session
+07-10 23:33:29.374  7580  7609 D SessionFirelogPublisher: Data Collection is enabled for at least one Subscriber
+07-10 23:33:29.395  7580  7604 D EventGDTLogger: Session Event Type: SESSION_START
+07-10 23:33:29.396  7580  7604 D SessionFirelogPublisher: Successfully logged Session Start event.
+07-10 23:33:29.404  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GalleryActivity]@777b664 mNativeObject= 0xb400007990a17000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 23:33:29.404  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[GalleryActivity]@777b664 mNativeObject= 0xb400007990a17000 sc.mNativeObject= 0xb4000079b7d968c0 format= -1 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 23:33:29.406  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=12 res=0x3 s={true 0xb400007aaf390300} ch=true seqId=0
+07-10 23:33:29.407  7580  7580 D VRI[GalleryActivity]@777b664: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007aaf390300} hwInitialized=true
+07-10 23:33:29.410  7580  7580 D VRI[GalleryActivity]@777b664: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 23:33:29.411  7580  7580 D VRI[GalleryActivity]@777b664: Setup new sync=wmsSync-VRI[GalleryActivity]@777b664#32
+07-10 23:33:29.412  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#33
+07-10 23:33:29.412  7580  7580 D VRI[GalleryActivity]@777b664: Start draw after previous draw not visible
+07-10 23:33:29.412  7580  7580 D VRI[GalleryActivity]@777b664: registerCallbacksForSync syncBuffer=false
+07-10 23:33:29.445  7580  7650 D VRI[GalleryActivity]@777b664: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 23:33:29.445  7580  7650 I VRI[GalleryActivity]@777b664: mWNT: t=0xb400007af5136280 mBlastBufferQueue=0xb400007990a17000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 23:33:29.446  7580  7650 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:33:29.455  7580  7630 I BLASTBufferQueue: [VRI[GalleryActivity]@777b664#13](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 23:33:29.456  7580  7630 I VRI[GalleryActivity]@777b664: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 23:33:29.457  7580  7580 D VRI[GalleryActivity]@777b664: reportDrawFinished seqId=0
+07-10 23:33:29.457  7580  7580 D SessionLifecycleClient: Session update received.
+07-10 23:33:29.461  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:33:29.462  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:33:29.462  7580  7604 D SessionLifecycleClient: Notified CRASHLYTICS of new session 6c76c787b6854c7d9a106dc2bb4efc5d
+07-10 23:33:29.488  7580  7580 D VRI[GalleryActivity]@777b664: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf390300}
+07-10 23:33:29.502  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 23:33:29.502  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 23:33:29.513  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 23:33:29.513  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 23:33:29.514  7580  7580 I ImeTracker: com.hriyaan.photostorage:5990cb4d: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 23:33:29.514  7580  7592 D InputTransport: Input channel constructed: 'ClientS', fd=161
+07-10 23:33:30.033  7580  7611 V MediaMetadataRetriever: constructor
+07-10 23:33:30.038  7580 10202 V MediaMetadataRetriever: constructor
+07-10 23:33:30.053  7580  7611 V MediaMetadataRetriever: setDataSource(202, 0, 576460752303423487)
+07-10 23:33:30.054  7580 10202 V MediaMetadataRetriever: setDataSource(194, 0, 576460752303423487)
+07-10 23:33:30.068  7580  7611 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:33:30.068  7580  7611 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:33:30.076  7580 10202 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:33:30.078  7580 10202 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:33:30.189  7580  7611 V MediaMetadataRetriever: destructor
+07-10 23:33:30.189  7580  7611 V MediaMetadataRetriever: disconnect
+07-10 23:33:30.215  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:33:30.216  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:33:30.275  7580 10202 V MediaMetadataRetriever: destructor
+07-10 23:33:30.275  7580 10202 V MediaMetadataRetriever: disconnect
+07-10 23:33:30.298  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:33:30.300  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:33:31.605  7580  7580 I VRI[GalleryActivity]@777b664: ViewPostIme pointer 0
+07-10 23:33:31.609  7580  7580 I VRI[GalleryActivity]@777b664: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[GalleryActivity]@777b664
+07-10 23:33:31.705  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:33:31.716  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:33:31.751  7580  7580 I VRI[GalleryActivity]@777b664: ViewPostIme pointer 1
+07-10 23:33:31.818  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:33:34.060  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:33:34.092  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:33:34.564  7580  7608 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 23:33:34.565  7580  7645 D SessionLifecycleService: Activity backgrounding at 224703535
+07-10 23:33:34.569  7580  7580 I VRI[GalleryActivity]@777b664: stopped(true) old = false
+07-10 23:33:34.570  7580  7580 D VRI[GalleryActivity]@777b664: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to true
+07-10 23:33:34.570  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:33:34.609  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:33:34.622  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)4 dur=7 res=0x2 s={false 0x0} ch=false seqId=0
+07-10 23:33:34.622  7580  7580 D VRI[GalleryActivity]@777b664: Not drawing due to not visible. Reason=View.INVISIBLE
+07-10 23:33:34.624  7580  7580 D InputTransport: Input channel destroyed: 'ClientS', fd=161
+07-10 23:33:34.629  7580  7580 I VRI[GalleryActivity]@777b664: handleAppVisibility mAppVisible = true visible = false
+07-10 23:33:34.637  7580  7580 D BBA2    : setIsFg isFg = false; delayValue 3999ms
+07-10 23:33:46.947  7580 10202 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:33:48.807  7580  7580 I VRI[GalleryActivity]@777b664: handleAppVisibility mAppVisible = false visible = true
+07-10 23:33:48.814  7580  7580 I VRI[GalleryActivity]@777b664: stopped(false) old = true
+07-10 23:33:48.814  7580  7580 D VRI[GalleryActivity]@777b664: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to false
+07-10 23:33:48.816  7580  7580 D BBA2    : setIsFg isFg = true
+07-10 23:33:48.822  7580  7609 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 23:33:48.826  7580  7645 D SessionLifecycleService: Activity foregrounding at 224717793.
+07-10 23:33:48.859  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GalleryActivity]@777b664 mNativeObject= 0xb400007aaf2e0000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 23:33:48.859  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[GalleryActivity]@777b664 mNativeObject= 0xb400007aaf2e0000 sc.mNativeObject= 0xb400007a4548b7c0 format= -1 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 23:33:48.860  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=10 res=0x3 s={true 0xb400007a5beedf00} ch=true seqId=0
+07-10 23:33:48.861  7580  7580 D VRI[GalleryActivity]@777b664: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007a5beedf00} hwInitialized=true
+07-10 23:33:48.861  7580  7580 D VRI[GalleryActivity]@777b664: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 23:33:48.862  7580  7580 D VRI[GalleryActivity]@777b664: Setup new sync=wmsSync-VRI[GalleryActivity]@777b664#34
+07-10 23:33:48.862  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#35
+07-10 23:33:48.862  7580  7580 D VRI[GalleryActivity]@777b664: Start draw after previous draw not visible
+07-10 23:33:48.862  7580  7580 D VRI[GalleryActivity]@777b664: registerCallbacksForSync syncBuffer=false
+07-10 23:33:48.879  7580  7648 D VRI[GalleryActivity]@777b664: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 23:33:48.879  7580  7648 I VRI[GalleryActivity]@777b664: mWNT: t=0xb400007a5ab2ca80 mBlastBufferQueue=0xb400007aaf2e0000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 23:33:48.879  7580  7648 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:33:48.887  7580  7630 I BLASTBufferQueue: [VRI[GalleryActivity]@777b664#14](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 23:33:48.888  7580  7630 I VRI[GalleryActivity]@777b664: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 23:33:48.893  7580  7580 D VRI[GalleryActivity]@777b664: reportDrawFinished seqId=0
+07-10 23:33:48.896  7580  7580 I VRI[GalleryActivity]@777b664: handleResized, frames=ClientWindowFrames{frame=[0,0][1080,2340] display=[0,0][1080,2340] parentFrame=[0,0][0,0]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false displayChanged=false compatScaleChanged=false dragResizingChanged=false
+07-10 23:33:48.896  7580  7580 I VRI[GalleryActivity]@777b664: handleResized mSyncSeqId = 0
+07-10 23:33:48.897  7580  7580 D VRI[GalleryActivity]@777b664: reportNextDraw android.view.ViewRootImpl.handleResized:2983 android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$W.resized:14082 android.app.servertransaction.WindowStateResizeItem.execute:93 android.app.servertransaction.WindowStateTransactionItem.execute:62 
+07-10 23:33:48.897  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:33:48.898  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:33:48.909  7580  7580 D VRI[GalleryActivity]@777b664: Setup new sync=wmsSync-VRI[GalleryActivity]@777b664#36
+07-10 23:33:48.909  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#37
+07-10 23:33:48.909  7580  7580 D VRI[GalleryActivity]@777b664: registerCallbacksForSync syncBuffer=false
+07-10 23:33:48.910  7580  7650 D VRI[GalleryActivity]@777b664: Received frameDrawingCallback syncResult=0 frameNum=2.
+07-10 23:33:48.910  7580  7650 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:33:48.918  7580  7630 I VRI[GalleryActivity]@777b664: Received frameCommittedCallback lastAttemptedDrawFrameNum=2 didProduceBuffer=true
+07-10 23:33:48.918  7580  7580 D VRI[GalleryActivity]@777b664: reportDrawFinished seqId=0
+07-10 23:33:48.937  7580  7580 D VRI[GalleryActivity]@777b664: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007a5beedf00}
+07-10 23:33:48.950  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 23:33:48.950  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 23:33:48.960  7580  7592 D InputTransport: Input channel constructed: 'ClientS', fd=164
+07-10 23:33:48.968  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 23:33:48.968  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 23:33:48.968  7580  7580 I ImeTracker: com.hriyaan.photostorage:363f4d37: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 23:33:49.273  7580 10202 D B2ThumbnailFetcher: fetch start | path=thumbnails/2026/07/11/20260710_233306.webp
+07-10 23:33:49.276  7580 10202 D B2ThumbnailFetcher: fetch download | path=thumbnails/2026/07/11/20260710_233306.webp tmp=/data/user/0/com.hriyaan.photostorage/cache/thumbnails/d17a27c9973ff8929a0bfd58c8677bccb2a009db23708289ede7877047af991b.tmp
+07-10 23:33:49.276  7580 10202 D S3Uploader: downloadObject | bucket=test0307 key=thumbnails/2026/07/11/20260710_233306.webp
+07-10 23:33:49.540  7580 10202 D B2ThumbnailFetcher: fetch downloaded | path=thumbnails/2026/07/11/20260710_233306.webp size=4232
+07-10 23:33:49.548  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:33:49.550  7580 10202 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:34:01.337  7580  7607 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+07-10 23:34:03.477  7580  7607 I TRuntime.CctTransportBackend: Status Code: 200
+07-10 23:41:30.581  7580  7580 I VRI[GalleryActivity]@777b664: ViewPostIme pointer 0
+07-10 23:41:30.583  7580  7580 I VRI[GalleryActivity]@777b664: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[GalleryActivity]@777b664
+07-10 23:41:30.584  7580  7580 I VRI[GalleryActivity]@777b664: ViewPostIme pointer 1
+07-10 23:41:30.618  7580  7604 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 23:41:30.619  7580  7645 D SessionLifecycleService: Activity backgrounding at 225179589
+07-10 23:41:30.633  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 23:41:30.673  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff141218 d=android.graphics.drawable.ColorDrawable@15dff39
+07-10 23:41:30.697  7580  7608 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 23:41:30.698  7580  7645 D SessionLifecycleService: Activity foregrounding at 225179668.
+07-10 23:41:30.699  7580  7580 I ViewRootImpl: dVRR is disabled
+07-10 23:41:30.701  7580  7630 D NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::BpCustomFrequencyManager()
+07-10 23:41:30.704  7580  7580 D InputTransport: Input channel constructed: '377d386', fd=132
+07-10 23:41:30.705  7580  7580 I InsetsController: onStateChanged: host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.DetailActivity, from=android.view.ViewRootImpl.onInsetsStateChanged:3026, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2340), mDisplayCutout=DisplayCutout{insets=Rect(0, 100 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(470, 0 - 610, 100), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 H -24.88888888888889 V 35.55555555555556 H 24.88888888888889 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=110, center=Point(110, 110)}, RoundedCorner{position=TopRight, radius=110, center=Point(970, 110)}, RoundedCorner{position=BottomRight, radius=110, center=Point(970, 2230)}, RoundedCorner{position=BottomLeft, radius=110, center=Point(110, 2230)}]}  mRoundedCornerFrame=Rect(0, 0 - 1080, 2340), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(956, 0 - 1080, 100) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {c9cd0001 mType=navigationBars mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0004 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {c9cd0005 mType=mandatorySystemGestures mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0006 mType=tappableElement mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0024 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {3 mType=ime mFrame=[0,0][0,0] mVisible=false mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0000 mType=statusBars mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0005 mType=mandatorySystemGestures mFrame=[0,0][1080,134] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0006 mType=tappableElement mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null} }
+07-10 23:41:30.705  7580  7580 I VRI[DetailActivity]@a4865e2: synced displayState. AttachInfo displayState=2
+07-10 23:41:30.705  7580  7580 I VRI[DetailActivity]@a4865e2: setView = com.android.internal.policy.DecorView@f0afe2e IsHRR=false mFlingFrameRateChange=0 TM=true
+07-10 23:41:30.722  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[DetailActivity]@a4865e2 mNativeObject= 0xb400007a5bb28000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 23:41:30.722  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[DetailActivity]@a4865e2 mNativeObject= 0xb400007a5bb28000 sc.mNativeObject= 0xb400007a5bb45d80 format= -1 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 23:41:30.722  7580  7580 I VRI[DetailActivity]@a4865e2: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=8 res=0x3 s={true 0xb400007aaf38fe00} ch=true seqId=0
+07-10 23:41:30.723  7580  7580 I VRI[DetailActivity]@a4865e2: performConfigurationChange setNightDimText nightDimLevel=0
+07-10 23:41:30.723  7580  7580 D VRI[DetailActivity]@a4865e2: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007aaf38fe00} hwInitialized=true
+07-10 23:41:30.724  7580  7580 D VRI[DetailActivity]@a4865e2: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 23:41:30.724  7580  7580 D VRI[DetailActivity]@a4865e2: Setup new sync=wmsSync-VRI[DetailActivity]@a4865e2#38
+07-10 23:41:30.724  7580  7580 I VRI[DetailActivity]@a4865e2: Creating new active sync group VRI[DetailActivity]@a4865e2#39
+07-10 23:41:30.725  7580  7580 D VRI[DetailActivity]@a4865e2: registerCallbacksForSync syncBuffer=false
+07-10 23:41:30.726  7580  7648 D VRI[DetailActivity]@a4865e2: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 23:41:30.727  7580  7648 I VRI[DetailActivity]@a4865e2: mWNT: t=0xb400007ab3801c00 mBlastBufferQueue=0xb400007a5bb28000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 23:41:30.727  7580  7648 I VRI[DetailActivity]@a4865e2: Setting up sync and frameCommitCallback
+07-10 23:41:30.730  7580  7630 I BLASTBufferQueue: [VRI[DetailActivity]@a4865e2#15](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 23:41:30.733  7580  7630 I VRI[DetailActivity]@a4865e2: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 23:41:30.734  7580  7630 D HWUI    : CFMS:: SetUp Pid : 7580    Tid : 7630
+07-10 23:41:30.734  7580  7580 D VRI[DetailActivity]@a4865e2: reportDrawFinished seqId=0
+07-10 23:41:30.740  7580  7630 D HWUI    : HWUI - treat SMPTE_170M as sRGB
+07-10 23:41:30.741  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:41:30.747  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:41:30.778  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.782  7580  7580 I SV[252287331 DetailActivity]: onWindowVisibilityChanged(0) false android.widget.VideoView{f099963 GFE...... ......I. 0,0-0,0 #7f080232 app:id/videoView} of VRI[DetailActivity]@a4865e2
+07-10 23:41:30.782  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.783  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.783  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.793  7580  7611 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4736)] [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4904)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5321)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5291)] [coil.network.RealNetworkObserver.<init>(NetworkObserver.kt:88)] [coil.network.NetworkObserverKt.NetworkObserver(NetworkObserver.kt:33)] [coil.util.SystemCallbacks.registerNetworkObserver(SystemCallbacks.kt:52)] [coil.util.SystemCallbacks.isOnline(SystemCallbacks.kt:34)] [coil.request.RequestService.updateOptionsOnWorkerThread(RequestService.kt:130)] [coil.intercept.EngineInterceptor.execute(EngineInterceptor.kt:116)] [coil.intercept.EngineInterceptor.access$execute(EngineInterceptor.kt:42)] [coil.intercept.EngineInterceptor$intercept$2.invokeSuspend(EngineInterceptor.kt:77)] [kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)] [kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)] [kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)] [kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)] [kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)]
+07-10 23:41:30.796  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[DetailActivity]@a4865e2 mNativeObject= 0xb400007a5bb28000 sc.mNativeObject= 0xb400007a5bb45d80 format= -3 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3574 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 23:41:30.796  7580  7580 I VRI[DetailActivity]@a4865e2: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=true req=(1080,2340)0 dur=0 res=0x0 s={true 0xb400007aaf38fe00} ch=false seqId=0
+07-10 23:41:30.800  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.800  7580  7580 I VRI[DetailActivity]@a4865e2: registerCallbackForPendingTransactions
+07-10 23:41:30.804  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.DetailActivity
+07-10 23:41:30.804  7580  7650 I VRI[DetailActivity]@a4865e2: mWNT: t=0xb400007aaf3ec800 mBlastBufferQueue=0xb400007a5bb28000 fn= 3 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$10.onFrameDraw:6536 android.view.ViewRootImpl$4.onFrameDraw:2489 android.view.ThreadedRenderer$1.onFrameDraw:718 
+07-10 23:41:30.804  7580  7630 I BLASTBufferQueue_Java: applyPendingTransactions, mName= VRI[DetailActivity]@a4865e2 mNativeObject= 0xb400007a5bb28000 frameNumber= 3 caller= android.view.ViewRootImpl$10.lambda$onFrameDraw$0:6550 android.view.ViewRootImpl$10.$r8$lambda$9Asgene6-vG9RkigzOD8vEb0AKc:0 android.view.ViewRootImpl$10$$ExternalSyntheticLambda0.onFrameCommit:0 android.view.ThreadedRenderer$1.lambda$onFrameDraw$0:730 android.view.ThreadedRenderer$1$$ExternalSyntheticLambda0.onFrameCommit:0 <bottom of call stack> 
+07-10 23:41:30.804  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.DetailActivity
+07-10 23:41:30.806  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.806  7580  7580 D VRI[DetailActivity]@a4865e2: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf38fe00}
+07-10 23:41:30.806  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 23:41:30.807  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 23:41:30.808  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.812  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 23:41:30.812  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 23:41:30.812  7580  7580 I ImeTracker: com.hriyaan.photostorage:ca6fef28: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 23:41:30.814  7580  7592 D InputTransport: Input channel constructed: 'ClientS', fd=151
+07-10 23:41:30.820  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.831  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.842  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.851  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:41:30.853  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:41:30.853  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.864  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.875  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.886  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.897  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.909  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:30.920  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:31.120  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:31.220  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:31.248  7580  7580 I VRI[GalleryActivity]@777b664: handleAppVisibility mAppVisible = true visible = false
+07-10 23:41:31.248  7580  7580 D VRI[GalleryActivity]@777b664: visibilityChanged oldVisibility=true newVisibility=false
+07-10 23:41:31.280  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=4 res=0x2 s={false 0x0} ch=true seqId=0
+07-10 23:41:31.280  7580  7588 D InputTransport: Input channel destroyed: 'ClientS', fd=151
+07-10 23:41:31.280  7580  7580 D VRI[GalleryActivity]@777b664: Not drawing due to not visible. Reason=!mAppVisible && !mForceDecorViewVisibility
+07-10 23:41:31.281  7580  7580 I VRI[GalleryActivity]@777b664: stopped(true) old = false
+07-10 23:41:31.281  7580  7580 D VRI[GalleryActivity]@777b664: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to true
+07-10 23:41:31.289  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=2 res=0x2 s={false 0x0} ch=false seqId=0
+07-10 23:41:32.778  7580  7606 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 23:41:32.779  7580  7645 D SessionLifecycleService: Activity backgrounding at 225181749
+07-10 23:41:32.805  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:41:32.806  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:41:32.979  7580  7580 D InputTransport: Input channel destroyed: 'ClientS', fd=164
+07-10 23:41:33.193  7580  7580 I VRI[DetailActivity]@a4865e2: handleAppVisibility mAppVisible = true visible = false
+07-10 23:41:33.193  7580  7580 D VRI[DetailActivity]@a4865e2: visibilityChanged oldVisibility=true newVisibility=false
+07-10 23:41:33.198  7580  7580 I SV[252287331 DetailActivity]: onWindowVisibilityChanged(8) false android.widget.VideoView{f099963 GFE...... ......I. 0,0-0,0 #7f080232 app:id/videoView} of VRI[DetailActivity]@a4865e2
+07-10 23:41:33.199  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:33.205  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:41:33.213  7580  7580 I VRI[DetailActivity]@a4865e2: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=6 res=0x2 s={false 0x0} ch=true seqId=0
+07-10 23:41:33.213  7580  7580 I SV[252287331 DetailActivity]: windowStopped(true) false android.widget.VideoView{f099963 GFE...... ......I. 0,0-0,0 #7f080232 app:id/videoView} of VRI[DetailActivity]@a4865e2
+07-10 23:41:33.213  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:33.213  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:33.213  7580  7580 D VRI[DetailActivity]@a4865e2: Not drawing due to not visible. Reason=!mAppVisible && !mForceDecorViewVisibility
+07-10 23:41:33.214  7580  7580 I VRI[DetailActivity]@a4865e2: stopped(true) old = false
+07-10 23:41:33.215  7580  7580 D VRI[DetailActivity]@a4865e2: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.DetailActivity set to true
+07-10 23:41:33.216  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:41:33.240  7580  7580 I VRI[DetailActivity]@a4865e2: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=8 res=0x2 s={false 0x0} ch=false seqId=0
+07-10 23:41:33.240  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:41:33.270  7580  7580 D BBA2    : setIsFg isFg = false; delayValue 3999ms
+07-10 23:43:10.042  7580  7611 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:43:13.573  7580  7580 I VRI[DetailActivity]@a4865e2: handleAppVisibility mAppVisible = false visible = true
+07-10 23:43:13.578  7580  7580 I VRI[DetailActivity]@a4865e2: stopped(false) old = true
+07-10 23:43:13.578  7580  7580 D VRI[DetailActivity]@a4865e2: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.DetailActivity set to false
+07-10 23:43:13.580  7580  7580 D BBA2    : setIsFg isFg = true
+07-10 23:43:13.589  7580  7604 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 23:43:13.590  7580  7580 I SV[252287331 DetailActivity]: onWindowVisibilityChanged(0) false android.widget.VideoView{f099963 GFE...... ......I. 0,0-0,0 #7f080232 app:id/videoView} of VRI[DetailActivity]@a4865e2
+07-10 23:43:13.590  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:13.594  7580  7645 D SessionLifecycleService: Activity foregrounding at 225282560.
+07-10 23:43:13.617  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[DetailActivity]@a4865e2 mNativeObject= 0xb400007a5bb28000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 23:43:13.617  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[DetailActivity]@a4865e2 mNativeObject= 0xb400007a5bb28000 sc.mNativeObject= 0xb400007a5bb45d80 format= -3 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 23:43:13.620  7580  7580 I VRI[DetailActivity]@a4865e2: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=25 res=0x3 s={true 0xb400007aaf38f900} ch=true seqId=0
+07-10 23:43:13.621  7580  7580 D VRI[DetailActivity]@a4865e2: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007aaf38f900} hwInitialized=true
+07-10 23:43:13.622  7580  7580 I SV[252287331 DetailActivity]: windowStopped(false) false android.widget.VideoView{f099963 GFE...... ......I. 0,0-0,0 #7f080232 app:id/videoView} of VRI[DetailActivity]@a4865e2
+07-10 23:43:13.622  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:13.622  7580  7580 D VRI[DetailActivity]@a4865e2: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 23:43:13.622  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:13.622  7580  7580 D VRI[DetailActivity]@a4865e2: Setup new sync=wmsSync-VRI[DetailActivity]@a4865e2#40
+07-10 23:43:13.622  7580  7580 I VRI[DetailActivity]@a4865e2: Creating new active sync group VRI[DetailActivity]@a4865e2#41
+07-10 23:43:13.623  7580  7580 D VRI[DetailActivity]@a4865e2: Start draw after previous draw not visible
+07-10 23:43:13.623  7580  7580 D VRI[DetailActivity]@a4865e2: registerCallbacksForSync syncBuffer=false
+07-10 23:43:13.626  7580  7648 D VRI[DetailActivity]@a4865e2: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 23:43:13.626  7580  7648 I VRI[DetailActivity]@a4865e2: mWNT: t=0xb400007a5ab2cd80 mBlastBufferQueue=0xb400007a5bb28000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 23:43:13.626  7580  7648 I VRI[DetailActivity]@a4865e2: Setting up sync and frameCommitCallback
+07-10 23:43:13.648  7580  7630 I BLASTBufferQueue: [VRI[DetailActivity]@a4865e2#16](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 23:43:13.650  7580  7630 I VRI[DetailActivity]@a4865e2: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 23:43:13.651  7580  7580 D VRI[DetailActivity]@a4865e2: reportDrawFinished seqId=0
+07-10 23:43:13.653  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.DetailActivity
+07-10 23:43:13.656  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.DetailActivity
+07-10 23:43:13.665  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:13.692  7580  7580 D VRI[DetailActivity]@a4865e2: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf38f900}
+07-10 23:43:13.693  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 23:43:13.693  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 23:43:13.698  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 23:43:13.698  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 23:43:13.699  7580  7580 I ImeTracker: com.hriyaan.photostorage:6109289f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 23:43:13.702  7580  7592 D InputTransport: Input channel constructed: 'ClientS', fd=147
+07-10 23:43:14.020  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:14.020  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:14.458  7580  7580 I VRI[DetailActivity]@a4865e2: ViewPostIme pointer 0
+07-10 23:43:14.462  7580  7580 I VRI[DetailActivity]@a4865e2: call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[DetailActivity]@a4865e2
+07-10 23:43:14.465  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:14.538  7580  7580 I VRI[DetailActivity]@a4865e2: ViewPostIme pointer 1
+07-10 23:43:14.548  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:14.554  7580  7609 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 23:43:14.555  7580  7645 D SessionLifecycleService: Activity backgrounding at 225283526
+07-10 23:43:14.561  7580  7580 I VRI[GalleryActivity]@777b664: handleAppVisibility mAppVisible = false visible = true
+07-10 23:43:14.562  7580  7580 I VRI[GalleryActivity]@777b664: stopped(false) old = true
+07-10 23:43:14.562  7580  7580 D VRI[GalleryActivity]@777b664: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to false
+07-10 23:43:14.566  7580  7606 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 23:43:14.570  7580  7645 D SessionLifecycleService: Activity foregrounding at 225283537.
+07-10 23:43:14.596  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GalleryActivity]@777b664 mNativeObject= 0xb400007a5bbda000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 23:43:14.596  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[GalleryActivity]@777b664 mNativeObject= 0xb400007a5bbda000 sc.mNativeObject= 0xb4000079b7f45fc0 format= -1 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 23:43:14.597  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=17 res=0x3 s={true 0xb400007aaf392100} ch=true seqId=0
+07-10 23:43:14.597  7580  7580 D VRI[GalleryActivity]@777b664: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007aaf392100} hwInitialized=true
+07-10 23:43:14.598  7580  7580 D VRI[GalleryActivity]@777b664: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 23:43:14.598  7580  7580 D VRI[GalleryActivity]@777b664: Setup new sync=wmsSync-VRI[GalleryActivity]@777b664#42
+07-10 23:43:14.598  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#43
+07-10 23:43:14.598  7580  7580 D VRI[GalleryActivity]@777b664: Start draw after previous draw not visible
+07-10 23:43:14.598  7580  7580 D VRI[GalleryActivity]@777b664: registerCallbacksForSync syncBuffer=false
+07-10 23:43:14.616  7580  7650 D VRI[GalleryActivity]@777b664: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 23:43:14.617  7580  7650 I VRI[GalleryActivity]@777b664: mWNT: t=0xb400007ab37e7280 mBlastBufferQueue=0xb400007a5bbda000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 23:43:14.617  7580  7650 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:43:14.621  7580  7630 I BLASTBufferQueue: [VRI[GalleryActivity]@777b664#17](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 23:43:14.622  7580  7630 I VRI[GalleryActivity]@777b664: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 23:43:14.623  7580  7580 D VRI[GalleryActivity]@777b664: reportDrawFinished seqId=0
+07-10 23:43:14.628  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:43:14.629  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:43:14.630  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:43:14.630  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:43:14.679  7580  7580 D VRI[GalleryActivity]@777b664: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf392100}
+07-10 23:43:14.686  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 23:43:14.686  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 23:43:14.693  7580  7660 D InputTransport: Input channel constructed: 'ClientS', fd=137
+07-10 23:43:14.693  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 23:43:14.693  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 23:43:14.694  7580  7580 I ImeTracker: com.hriyaan.photostorage:249d6418: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 23:43:15.071  7580  7580 I VRI[DetailActivity]@a4865e2: handleAppVisibility mAppVisible = true visible = false
+07-10 23:43:15.071  7580  7580 D VRI[DetailActivity]@a4865e2: visibilityChanged oldVisibility=true newVisibility=false
+07-10 23:43:15.074  7580  7580 I SV[252287331 DetailActivity]: onWindowVisibilityChanged(8) false android.widget.VideoView{f099963 GFE...... ......I. 0,0-0,0 #7f080232 app:id/videoView} of VRI[DetailActivity]@a4865e2
+07-10 23:43:15.074  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:15.091  7580  7580 I VRI[DetailActivity]@a4865e2: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=9 res=0x2 s={false 0x0} ch=true seqId=0
+07-10 23:43:15.092  7580  7580 I SV[252287331 DetailActivity]: windowStopped(true) false android.widget.VideoView{f099963 GFE...... ......I. 0,0-0,0 #7f080232 app:id/videoView} of VRI[DetailActivity]@a4865e2
+07-10 23:43:15.092  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:15.092  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:15.092  7580  7580 D VRI[DetailActivity]@a4865e2: Not drawing due to not visible. Reason=!mAppVisible && !mForceDecorViewVisibility
+07-10 23:43:15.094  7580  7580 I VRI[DetailActivity]@a4865e2: stopped(true) old = false
+07-10 23:43:15.094  7580  7580 D VRI[DetailActivity]@a4865e2: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.DetailActivity set to true
+07-10 23:43:15.102  7580  7580 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda16@162035c
+07-10 23:43:15.103  7580  7580 I SurfaceView: 252287331 Detaching SV
+07-10 23:43:15.103  7580  7580 D SurfaceView: 252287331 updateSurface: has no frame
+07-10 23:43:15.103  7580  7580 I SV[252287331 DetailActivity]: onDetachedFromWindow: tryReleaseSurfaces()
+07-10 23:43:15.103  7580  7580 I SV[252287331 DetailActivity]: releaseSurfaces: viewRoot = VRI[DetailActivity]@a4865e2
+07-10 23:43:15.103  7580  7580 D VRI[DetailActivity]@a4865e2: applyTransactionOnDraw applyImmediately
+07-10 23:43:15.105  7580  7580 D ViewRootImpl: Skipping stats log for color mode
+07-10 23:43:15.105  7580  7580 I VRI[DetailActivity]@a4865e2: dispatchDetachedFromWindow
+07-10 23:43:15.109  7580  7580 D InputTransport: Input channel destroyed: '377d386', fd=132
+07-10 23:43:21.904  7580  7580 I ImeFocusController: onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:43:21.938  7580  7580 I ImeFocusController: onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+07-10 23:43:22.357  7580  7608 D SessionLifecycleClient: Sending lifecycle 2 to service
+07-10 23:43:22.358  7580  7580 I VRI[GalleryActivity]@777b664: stopped(true) old = false
+07-10 23:43:22.358  7580  7580 D VRI[GalleryActivity]@777b664: WindowStopped on com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity set to true
+07-10 23:43:22.358  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:43:22.362  7580  7645 D SessionLifecycleService: Activity backgrounding at 225291329
+07-10 23:43:22.403  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:43:22.412  7580  7580 I VRI[GalleryActivity]@777b664: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)4 dur=8 res=0x2 s={false 0x0} ch=false seqId=0
+07-10 23:43:22.412  7580  7580 D VRI[GalleryActivity]@777b664: Not drawing due to not visible. Reason=View.INVISIBLE
+07-10 23:43:22.413  7580  7580 D InputTransport: Input channel destroyed: 'ClientS', fd=147
+07-10 23:43:22.416  7580  7580 I VRI[GalleryActivity]@777b664: handleAppVisibility mAppVisible = true visible = false
+07-10 23:43:22.418  7580  7580 D BBA2    : setIsFg isFg = false; delayValue 3999ms
+07-10 23:43:24.221  7580  7580 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda16@1612cc9
+07-10 23:43:24.228  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:43:24.231  7580  7580 I VRI[GalleryActivity]@777b664: dispatchDetachedFromWindow
+07-10 23:43:24.248  7580  7580 D InputTransport: Input channel destroyed: '2c04337', fd=129
+07-10 23:43:37.693  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(2, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:43:37.697  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:43:37.705  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(2, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:43:37.939  7580  7587 I an.photostorage: Background concurrent mark compact GC freed 3003KB AllocSpace bytes, 4(208KB) LOS objects, 49% free, 15MB/31MB, paused 2.907ms,5.133ms total 204.005ms
+07-10 23:43:37.944  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:43:37.952  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:43:37.960  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:43:37.964  7580  7630 D HWUI    : CacheManager::trimMemory(20)
+07-10 23:43:37.985  7580  7588 D InputTransport: Input channel destroyed: 'ClientS', fd=137
+07-10 23:43:38.994  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(3, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:43:38.999  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:44:38.178  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:44:59.302  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:45:14.567  7580  7580 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.unregisterNetworkCallback(ConnectivityManager.java:5571)] [coil.network.RealNetworkObserver.shutdown(NetworkObserver.kt:92)] [coil.util.SystemCallbacks.shutdown(SystemCallbacks.kt:66)] [coil.util.SystemCallbacks.onConfigurationChanged(SystemCallbacks.kt:103)] [android.content.ComponentCallbacksController.lambda$dispatchConfigurationChanged$0(ComponentCallbacksController.java:91)] [android.content.ComponentCallbacksController$$ExternalSyntheticLambda2.accept(D8$$SyntheticClass:0)] [android.content.ComponentCallbacksController.forAllComponentCallbacks(ComponentCallbacksController.java:124)] [android.content.ComponentCallbacksController.dispatchConfigurationChanged(ComponentCallbacksController.java:91)] [android.app.Application.onConfigurationChanged(Application.java:298)] [android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:266)] [android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:240)] [android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:159)] [android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:134)] [android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:7691)] [android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)] [android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)] [android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)] [android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)] [android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)]
+07-10 23:45:14.569  7580  7580 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.unregisterNetworkCallback(ConnectivityManager.java:5571)] [coil.network.RealNetworkObserver.shutdown(NetworkObserver.kt:92)] [coil.util.SystemCallbacks.shutdown(SystemCallbacks.kt:66)] [coil.util.SystemCallbacks.onConfigurationChanged(SystemCallbacks.kt:103)] [android.content.ComponentCallbacksController.lambda$dispatchConfigurationChanged$0(ComponentCallbacksController.java:91)] [android.content.ComponentCallbacksController$$ExternalSyntheticLambda2.accept(D8$$SyntheticClass:0)] [android.content.ComponentCallbacksController.forAllComponentCallbacks(ComponentCallbacksController.java:124)] [android.content.ComponentCallbacksController.dispatchConfigurationChanged(ComponentCallbacksController.java:91)] [android.app.Application.onConfigurationChanged(Application.java:298)] [android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:266)] [android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:240)] [android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:159)] [android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:134)] [android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:7691)] [android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)] [android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)] [android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)] [android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)] [android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)]
+07-10 23:45:14.569  7580  7580 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.unregisterNetworkCallback(ConnectivityManager.java:5571)] [coil.network.RealNetworkObserver.shutdown(NetworkObserver.kt:92)] [coil.util.SystemCallbacks.shutdown(SystemCallbacks.kt:66)] [coil.util.SystemCallbacks.onConfigurationChanged(SystemCallbacks.kt:103)] [android.content.ComponentCallbacksController.lambda$dispatchConfigurationChanged$0(ComponentCallbacksController.java:91)] [android.content.ComponentCallbacksController$$ExternalSyntheticLambda2.accept(D8$$SyntheticClass:0)] [android.content.ComponentCallbacksController.forAllComponentCallbacks(ComponentCallbacksController.java:124)] [android.content.ComponentCallbacksController.dispatchConfigurationChanged(ComponentCallbacksController.java:91)] [android.app.Application.onConfigurationChanged(Application.java:298)] [android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:266)] [android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:240)] [android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:159)] [android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:134)] [android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:7691)] [android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)] [android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)] [android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)] [android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)] [android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)]
+07-10 23:45:14.570  7580  7580 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.unregisterNetworkCallback(ConnectivityManager.java:5571)] [coil.network.RealNetworkObserver.shutdown(NetworkObserver.kt:92)] [coil.util.SystemCallbacks.shutdown(SystemCallbacks.kt:66)] [coil.util.SystemCallbacks.onConfigurationChanged(SystemCallbacks.kt:103)] [android.content.ComponentCallbacksController.lambda$dispatchConfigurationChanged$0(ComponentCallbacksController.java:91)] [android.content.ComponentCallbacksController$$ExternalSyntheticLambda2.accept(D8$$SyntheticClass:0)] [android.content.ComponentCallbacksController.forAllComponentCallbacks(ComponentCallbacksController.java:124)] [android.content.ComponentCallbacksController.dispatchConfigurationChanged(ComponentCallbacksController.java:91)] [android.app.Application.onConfigurationChanged(Application.java:298)] [android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:266)] [android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:240)] [android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:159)] [android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:134)] [android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:7691)] [android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)] [android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)] [android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)] [android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)] [android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)]
+07-10 23:45:40.411  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(2, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:45:40.418  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:45:40.424  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(2, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:45:41.285  7580  7587 I an.photostorage: Background concurrent mark compact GC freed 9200KB AllocSpace bytes, 9(11MB) LOS objects, 49% free, 10MB/21MB, paused 5.346ms,41.602ms total 567.020ms
+07-10 23:45:43.952  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(3, null, Notification(channel=upload_events shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:45:43.957  7580  8466 I NotificationManager: com.hriyaan.photostorage: notify(1, null, Notification(channel=upload_service shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT color=0x00000000 groupKey=silent vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)) as user
+07-10 23:45:59.644  7580  7580 D BBA2    : setIsFg isFg = true
+07-10 23:45:59.646  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 23:45:59.725  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff141218 d=android.graphics.drawable.ColorDrawable@26f46bd
+07-10 23:45:59.736  7580  7580 D ActivityThread: com.hriyaan.photostorage will use render engine as VK
+07-10 23:45:59.807  7580  7580 I DecorView: setWindowBackground: isPopOver=false color=ff141218 d=android.graphics.drawable.ColorDrawable@9867828
+07-10 23:45:59.850  7580  7580 I ViewRootImpl: dVRR is disabled
+07-10 23:45:59.851  7580  7630 D NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::BpCustomFrequencyManager()
+07-10 23:45:59.853  7580  7609 D SessionLifecycleClient: Sending lifecycle 1 to service
+07-10 23:45:59.855  7580  7645 D SessionLifecycleService: Activity foregrounding at 225448824.
+07-10 23:45:59.856  7580  7580 D InputTransport: Input channel constructed: 'a4e98e ', fd=134
+07-10 23:45:59.857  7580  7580 I InsetsController: onStateChanged: host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity, from=android.view.ViewRootImpl.onInsetsStateChanged:3026, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2340), mDisplayCutout=DisplayCutout{insets=Rect(0, 100 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(470, 0 - 610, 100), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 H -24.88888888888889 V 35.55555555555556 H 24.88888888888889 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=110, center=Point(110, 110)}, RoundedCorner{position=TopRight, radius=110, center=Point(970, 110)}, RoundedCorner{position=BottomRight, radius=110, center=Point(970, 2230)}, RoundedCorner{position=BottomLeft, radius=110, center=Point(110, 2230)}]}  mRoundedCornerFrame=Rect(0, 0 - 1080, 2340), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(956, 0 - 1080, 100) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2340 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {c9cd0001 mType=navigationBars mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0004 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {c9cd0005 mType=mandatorySystemGestures mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0006 mType=tappableElement mFrame=[0,2205][1080,2340] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {c9cd0024 mType=systemGestures mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {3 mType=ime mFrame=[0,0][0,0] mVisible=false mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0000 mType=statusBars mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0005 mType=mandatorySystemGestures mFrame=[0,0][1080,134] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {5dbb0006 mType=tappableElement mFrame=[0,0][1080,100] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null} }
+07-10 23:45:59.858  7580  7580 I VRI[GalleryActivity]@cecd83b: synced displayState. AttachInfo displayState=2
+07-10 23:45:59.859  7580  7580 I VRI[GalleryActivity]@cecd83b: setView = com.android.internal.policy.DecorView@da8787d IsHRR=false mFlingFrameRateChange=0 TM=true
+07-10 23:45:59.863  7580  7630 D HWUI    : HWUI - treat SMPTE_170M as sRGB
+07-10 23:45:59.891  7580  7580 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GalleryActivity]@cecd83b mNativeObject= 0xb400007a454c8000 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3585 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 android.view.Choreographer.doCallbacks:1367 android.view.Choreographer.doFrame:1292 android.view.Choreographer$FrameDisplayEventReceiver.run:1870 
+07-10 23:45:59.891  7580  7580 I BLASTBufferQueue_Java: update, w= 1080 h= 2340 mName = VRI[GalleryActivity]@cecd83b mNativeObject= 0xb400007a454c8000 sc.mNativeObject= 0xb4000079b7f45d80 format= -1 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3590 android.view.ViewRootImpl.relayoutWindow:11685 android.view.ViewRootImpl.performTraversals:4804 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 
+07-10 23:45:59.892  7580  7580 I VRI[GalleryActivity]@cecd83b: Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)0 dur=8 res=0x3 s={true 0xb400007aaf38f900} ch=true seqId=0
+07-10 23:45:59.892  7580  7580 I VRI[GalleryActivity]@cecd83b: performConfigurationChange setNightDimText nightDimLevel=0
+07-10 23:45:59.893  7580  7580 D VRI[GalleryActivity]@cecd83b: mThreadedRenderer.initialize() mSurface={isValid=true 0xb400007aaf38f900} hwInitialized=true
+07-10 23:45:59.902  7580  7580 D VRI[GalleryActivity]@cecd83b: reportNextDraw android.view.ViewRootImpl.performTraversals:5443 android.view.ViewRootImpl.doTraversal:3924 android.view.ViewRootImpl$TraversalRunnable.run:12903 android.view.Choreographer$CallbackRecord.run:1901 android.view.Choreographer$CallbackRecord.run:1910 
+07-10 23:45:59.903  7580  7580 D VRI[GalleryActivity]@cecd83b: Setup new sync=wmsSync-VRI[GalleryActivity]@cecd83b#44
+07-10 23:45:59.903  7580  7580 I VRI[GalleryActivity]@cecd83b: Creating new active sync group VRI[GalleryActivity]@cecd83b#45
+07-10 23:45:59.903  7580  7580 D VRI[GalleryActivity]@cecd83b: registerCallbacksForSync syncBuffer=false
+07-10 23:45:59.920  7580  7648 D VRI[GalleryActivity]@cecd83b: Received frameDrawingCallback syncResult=0 frameNum=1.
+07-10 23:45:59.922  7580  7648 I VRI[GalleryActivity]@cecd83b: mWNT: t=0xb400007ab37e7280 mBlastBufferQueue=0xb400007a454c8000 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$12.onFrameDraw:15441 android.view.ThreadedRenderer$1.onFrameDraw:718 <bottom of call stack> 
+07-10 23:45:59.923  7580  7648 I VRI[GalleryActivity]@cecd83b: Setting up sync and frameCommitCallback
+07-10 23:45:59.942  7580  7630 I BLASTBufferQueue: [VRI[GalleryActivity]@cecd83b#18](f:0,a:0,s:0) onFrameAvailable the first frame is available
+07-10 23:45:59.942  7580  7630 I VRI[GalleryActivity]@cecd83b: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+07-10 23:45:59.943  7580  7630 D HWUI    : CFMS:: SetUp Pid : 7580    Tid : 7630
+07-10 23:45:59.943  7580  7580 D VRI[GalleryActivity]@cecd83b: reportDrawFinished seqId=0
+07-10 23:45:59.953  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:45:59.954  7580  7580 I InsetsSourceConsumer: applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.hriyaan.photostorage/com.hriyaan.photostorage.ui.GalleryActivity
+07-10 23:46:00.017  7580  7580 D VRI[GalleryActivity]@cecd83b: mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb400007aaf38f900}
+07-10 23:46:00.025  7580  7580 D InputMethodManagerUtils: startInputInner - Id : 0
+07-10 23:46:00.025  7580  7580 I InputMethodManager: startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+07-10 23:46:00.036  7580  7580 I InputMethodManager: handleMessage: setImeVisibility visible=false
+07-10 23:46:00.037  7580  7580 D InsetsController: hide(ime(), fromIme=false)
+07-10 23:46:00.037  7580  7580 I ImeTracker: com.hriyaan.photostorage:5248815b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+07-10 23:46:00.070  7580  7660 D InputTransport: Input channel constructed: 'ClientS', fd=155
+07-10 23:46:00.599  7580  8466 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4736)] [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4904)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5321)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5291)] [coil.network.RealNetworkObserver.<init>(NetworkObserver.kt:88)] [coil.network.NetworkObserverKt.NetworkObserver(NetworkObserver.kt:33)] [coil.util.SystemCallbacks.registerNetworkObserver(SystemCallbacks.kt:52)] [coil.util.SystemCallbacks.isOnline(SystemCallbacks.kt:34)] [coil.request.RequestService.updateOptionsOnWorkerThread(RequestService.kt:130)] [coil.intercept.EngineInterceptor.execute(EngineInterceptor.kt:116)] [coil.intercept.EngineInterceptor.access$execute(EngineInterceptor.kt:42)] [coil.intercept.EngineInterceptor$intercept$2.invokeSuspend(EngineInterceptor.kt:77)] [kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)] [kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)] [kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)] [kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)] [kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)] [kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)]
+07-10 23:46:00.608  7580 10202 D B2ThumbnailFetcher: fetch start | path=thumbnails/2026/07/11/20260710_234332.webp
+07-10 23:46:00.608  7580  7611 D B2ThumbnailFetcher: fetch start | path=thumbnails/2026/07/11/20260710_233306.webp
+07-10 23:46:00.611  7580  7611 D B2ThumbnailFetcher: fetch cache hit | path=thumbnails/2026/07/11/20260710_233306.webp cache=/data/user/0/com.hriyaan.photostorage/cache/thumbnails/d17a27c9973ff8929a0bfd58c8677bccb2a009db23708289ede7877047af991b
+07-10 23:46:00.611  7580 10202 D B2ThumbnailFetcher: fetch download | path=thumbnails/2026/07/11/20260710_234332.webp tmp=/data/user/0/com.hriyaan.photostorage/cache/thumbnails/692b38676993a0a104a5faf131bbd716f91c5bb679a45f7adc29a697a62b7393.tmp
+07-10 23:46:00.612  7580 10202 D S3Uploader: downloadObject | bucket=test0307 key=thumbnails/2026/07/11/20260710_234332.webp
+07-10 23:46:00.615  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.618  7580  7611 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.641  7580  7665 V MediaMetadataRetriever: constructor
+07-10 23:46:00.649  7580 10197 V MediaMetadataRetriever: constructor
+07-10 23:46:00.660  7580  7612 V MediaMetadataRetriever: constructor
+07-10 23:46:00.682  7580  8472 V MediaMetadataRetriever: constructor
+07-10 23:46:00.709  7580  7665 V MediaMetadataRetriever: setDataSource(159, 0, 576460752303423487)
+07-10 23:46:00.722  7580 10197 V MediaMetadataRetriever: setDataSource(168, 0, 576460752303423487)
+07-10 23:46:00.727  7580  7612 V MediaMetadataRetriever: setDataSource(188, 0, 576460752303423487)
+07-10 23:46:00.738  7580 10197 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:46:00.738  7580  7665 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:46:00.739  7580 10198 V MediaMetadataRetriever: constructor
+07-10 23:46:00.741  7580 10197 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:46:00.746  7580  7665 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:46:00.749  7580  8472 V MediaMetadataRetriever: setDataSource(183, 0, 576460752303423487)
+07-10 23:46:00.750  7580  7612 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:46:00.751  7580  7612 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:46:00.758  7580  8472 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:46:00.759  7580  8472 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:46:00.765  7580 16248 V MediaMetadataRetriever: constructor
+07-10 23:46:00.772  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.775  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.778  7580 16247 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.778  7580 10198 V MediaMetadataRetriever: setDataSource(194, 0, 576460752303423487)
+07-10 23:46:00.779  7580 16247 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.798  7580 16244 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.800  7580 16244 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.801  7580 16248 V MediaMetadataRetriever: setDataSource(197, 0, 576460752303423487)
+07-10 23:46:00.803  7580 10198 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:46:00.805  7580 10198 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:46:00.807  7580 16246 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.812  7580 16246 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.818  7580 16248 V MediaMetadataRetriever: setDataSource(fd) return(0)
+07-10 23:46:00.822  7580 16248 V MediaMetadataRetriever: getFrameAtTime: time(1000000 us) option(2) colorFormat(1) metaOnly(0)
+07-10 23:46:00.914  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.927  7580 16249 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.929  7580 16249 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.939  7580 16244 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.942  7580 16244 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.945  7580 16247 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.949  7580 16247 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:00.986  7580 10197 V MediaMetadataRetriever: destructor
+07-10 23:46:00.986  7580 10197 V MediaMetadataRetriever: disconnect
+07-10 23:46:00.995  7580  8466 D B2ThumbnailFetcher: fetch downloaded | path=thumbnails/2026/07/11/20260710_234332.webp size=3386
+07-10 23:46:01.031  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.033  7580  8466 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.064  7580 10197 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.067  7580 10197 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.128  7580  7665 V MediaMetadataRetriever: destructor
+07-10 23:46:01.128  7580  7665 V MediaMetadataRetriever: disconnect
+07-10 23:46:01.169  7580  7665 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.171  7580  7665 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.188  7580  7587 I an.photostorage: NativeAlloc concurrent mark compact GC freed 8760KB AllocSpace bytes, 29(4892KB) LOS objects, 49% free, 9764KB/19MB, paused 497us,11.499ms total 160.951ms
+07-10 23:46:01.265  7580  7612 V MediaMetadataRetriever: destructor
+07-10 23:46:01.265  7580  7612 V MediaMetadataRetriever: disconnect
+07-10 23:46:01.291  7580  7612 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.292  7580  7612 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.359  7580  8472 V MediaMetadataRetriever: destructor
+07-10 23:46:01.359  7580  8472 V MediaMetadataRetriever: disconnect
+07-10 23:46:01.388  7580  8472 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.390  7580  8472 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.476  7580 10198 V MediaMetadataRetriever: destructor
+07-10 23:46:01.476  7580 10198 V MediaMetadataRetriever: disconnect
+07-10 23:46:01.502  7580 10198 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.503  7580 10198 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.611  7580 16248 V MediaMetadataRetriever: destructor
+07-10 23:46:01.611  7580 16248 V MediaMetadataRetriever: disconnect
+07-10 23:46:01.636  7580 16248 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage
+07-10 23:46:01.637  7580 16248 I Kumiho-Kumiho: getPackageName: com.hriyaan.photostorage

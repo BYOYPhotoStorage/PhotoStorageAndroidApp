@@ -3,21 +3,13 @@ package com.hriyaan.photostorage.data
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import com.hriyaan.photostorage.cache.CloudAssetCacheDao
+import java.io.File
 
-class UploadDatabase(context: Context) {
+class UploadDatabase(context: Context, dbPath: File? = null) {
 
-    private val helper = Helper(context.applicationContext)
+    val helper: SQLiteOpenHelper = Helper(context.applicationContext, dbPath ?: context.getDatabasePath(DB_NAME))
 
     val dao: UploadDao by lazy { UploadDao(helper) }
-
-    val deletedPhotoDao: DeletedPhotoDao by lazy { DeletedPhotoDaoImpl(helper) }
-
-    val shareLinkDao: ShareLinkDao by lazy { ShareLinkDao(helper) }
-
-    val shareGalleryDao: ShareGalleryDao by lazy { ShareGalleryDao(helper) }
-
-    val cloudAssetCacheDao: CloudAssetCacheDao by lazy { CloudAssetCacheDao(helper) }
 
     val writableDatabase: SQLiteDatabase
         get() = helper.writableDatabase
@@ -26,7 +18,7 @@ class UploadDatabase(context: Context) {
         helper.close()
     }
 
-    private class Helper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB_VERSION) {
+    private class Helper(context: Context, dbPath: File) : SQLiteOpenHelper(context, dbPath.absolutePath, null, DB_VERSION) {
 
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL(
@@ -62,93 +54,15 @@ class UploadDatabase(context: Context) {
             db.execSQL("CREATE INDEX idx_date_taken ON $TABLE_UPLOADS($COL_DATE_TAKEN)")
             db.execSQL("CREATE INDEX idx_media_type ON $TABLE_UPLOADS($COL_MEDIA_TYPE)")
             db.execSQL("CREATE INDEX idx_pending_local_delete ON $TABLE_UPLOADS($COL_PENDING_LOCAL_DELETE)")
-
-            createDeletedPhotosTable(db)
-
-            db.execSQL(
-                """
-                CREATE TABLE $TABLE_SHARE_LINKS (
-                    $COL_SHARE_ID INTEGER PRIMARY KEY AUTOINCREMENT,
-                    $COL_SHARE_UPLOAD_ID INTEGER NOT NULL,
-                    $COL_SHARE_PHOTO_B2_PATH TEXT NOT NULL,
-                    $COL_SHARE_URL TEXT NOT NULL,
-                    $COL_SHARE_CREATED_AT INTEGER NOT NULL,
-                    $COL_SHARE_EXPIRES_AT INTEGER NOT NULL
-                )
-                """.trimIndent()
-            )
-            db.execSQL("CREATE INDEX idx_share_links_expires_at ON $TABLE_SHARE_LINKS($COL_SHARE_EXPIRES_AT)")
-            db.execSQL("CREATE INDEX idx_share_links_upload_id ON $TABLE_SHARE_LINKS($COL_SHARE_UPLOAD_ID)")
-
-            db.execSQL(
-                """
-                CREATE TABLE $TABLE_SHARE_GALLERIES (
-                    $COL_SHARE_GALLERY_ID INTEGER PRIMARY KEY AUTOINCREMENT,
-                    $COL_SHARE_GALLERY_HTML_B2_PATH TEXT NOT NULL,
-                    $COL_SHARE_GALLERY_URL TEXT NOT NULL,
-                    $COL_SHARE_GALLERY_ITEM_COUNT INTEGER NOT NULL,
-                    $COL_SHARE_GALLERY_CREATED_AT INTEGER NOT NULL,
-                    $COL_SHARE_GALLERY_EXPIRES_AT INTEGER NOT NULL
-                )
-                """.trimIndent()
-            )
-            db.execSQL("CREATE INDEX idx_share_galleries_expires_at ON $TABLE_SHARE_GALLERIES($COL_SHARE_GALLERY_EXPIRES_AT)")
-
-            createCloudAssetCacheTable(db)
-        }
-
-        private fun createCloudAssetCacheTable(db: SQLiteDatabase) {
-            db.execSQL(
-                """
-                CREATE TABLE $TABLE_CLOUD_ASSET_CACHE (
-                    $COL_CACHE_ID INTEGER PRIMARY KEY AUTOINCREMENT,
-                    $COL_CACHE_S3_KEY TEXT NOT NULL UNIQUE,
-                    $COL_CACHE_ASSET_TYPE TEXT NOT NULL,
-                    $COL_CACHE_LOCAL_PATH TEXT NOT NULL,
-                    $COL_CACHE_SIZE_BYTES INTEGER NOT NULL,
-                    $COL_CACHE_CREATED_AT INTEGER NOT NULL,
-                    $COL_CACHE_LAST_ACCESSED_AT INTEGER NOT NULL
-                )
-                """.trimIndent()
-            )
-            db.execSQL("CREATE INDEX idx_cloud_asset_cache_s3_key ON $TABLE_CLOUD_ASSET_CACHE($COL_CACHE_S3_KEY)")
-            db.execSQL("CREATE INDEX idx_cloud_asset_cache_created_at ON $TABLE_CLOUD_ASSET_CACHE($COL_CACHE_CREATED_AT)")
-            db.execSQL("CREATE INDEX idx_cloud_asset_cache_last_accessed_at ON $TABLE_CLOUD_ASSET_CACHE($COL_CACHE_LAST_ACCESSED_AT)")
-        }
-
-        private fun createDeletedPhotosTable(db: SQLiteDatabase) {
-            db.execSQL(
-                """
-                CREATE TABLE $TABLE_DELETED_PHOTOS (
-                    $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
-                    $COL_FILENAME TEXT NOT NULL,
-                    $COL_SIZE INTEGER NOT NULL,
-                    $COL_DATE_TAKEN INTEGER NOT NULL,
-                    $COL_MEDIA_TYPE TEXT NOT NULL,
-                    $COL_BUCKET_ID TEXT,
-                    $COL_DELETED_AT INTEGER NOT NULL
-                )
-                """.trimIndent()
-            )
-            db.execSQL("CREATE INDEX idx_deleted_photos_filename ON $TABLE_DELETED_PHOTOS($COL_FILENAME)")
-            db.execSQL("CREATE INDEX idx_deleted_photos_deleted_at ON $TABLE_DELETED_PHOTOS($COL_DELETED_AT)")
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            if (oldVersion == 6 && newVersion == 7) {
-                createCloudAssetCacheTable(db)
-                return
+            // Uploads-only shards do not carry metadata tables. If a legacy file with extra tables
+            // is opened here, leave those tables intact; IndexShardManager migrates them once.
+            if (oldVersion < 8) {
+                db.execSQL("DROP TABLE IF EXISTS $TABLE_UPLOADS")
+                onCreate(db)
             }
-            if (oldVersion == 7 && newVersion == 8) {
-                createDeletedPhotosTable(db)
-                return
-            }
-            db.execSQL("DROP TABLE IF EXISTS $TABLE_SHARE_LINKS")
-            db.execSQL("DROP TABLE IF EXISTS $TABLE_SHARE_GALLERIES")
-            db.execSQL("DROP TABLE IF EXISTS $TABLE_UPLOADS")
-            db.execSQL("DROP TABLE IF EXISTS $TABLE_CLOUD_ASSET_CACHE")
-            db.execSQL("DROP TABLE IF EXISTS $TABLE_DELETED_PHOTOS")
-            onCreate(db)
         }
     }
 

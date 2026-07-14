@@ -9,6 +9,7 @@ import com.hriyaan.photostorage.data.DeletedPhotoRecord
 import com.hriyaan.photostorage.data.FileLogger
 import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.data.UploadRecord
+import com.hriyaan.photostorage.index.IndexShardManager
 import java.util.concurrent.TimeUnit
 
 object RestoreDetectionHelper {
@@ -18,10 +19,12 @@ object RestoreDetectionHelper {
 
     fun checkRestored(
         context: Context,
-        uploadDao: UploadDao,
+        indexShardManager: IndexShardManager,
         deletedPhotoDao: DeletedPhotoDao,
         logger: FileLogger? = null
     ): Int {
+        indexShardManager.loadAllArchives()
+        val uploadDao = UploadDao(indexShardManager)
         val cutoff = System.currentTimeMillis() - LOOKBACK_MS
         deletedPhotoDao.deleteOlderThan(cutoff)
         val candidates = deletedPhotoDao.getRecent(cutoff)

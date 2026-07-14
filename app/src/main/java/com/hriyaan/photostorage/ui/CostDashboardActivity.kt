@@ -12,6 +12,7 @@ import com.hriyaan.photostorage.cost.B2Pricing
 import com.hriyaan.photostorage.cost.CostDashboardService
 import com.hriyaan.photostorage.cost.CostSnapshot
 import com.hriyaan.photostorage.cost.YearBreakdown
+import com.hriyaan.photostorage.data.UploadDao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.text.CharacterIterator
@@ -25,7 +26,8 @@ class CostDashboardActivity : AppCompatActivity() {
         title = getString(R.string.cost_dashboard_title)
 
         val app = application as PhotoBackupApp
-        val service = CostDashboardService(app.uploadDatabase.dao, app.prefsStore)
+        app.indexShardManager.loadAllArchives()
+        val service = CostDashboardService(UploadDao(app.indexShardManager), app.prefsStore)
         lifecycleScope.launch {
             val snap = service.computeSnapshot()
             render(snap)

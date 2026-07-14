@@ -6,12 +6,13 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.hriyaan.photostorage.b2.S3ClientFactory
 import com.hriyaan.photostorage.b2.S3Config
 import com.hriyaan.photostorage.b2.S3Uploader
+import com.hriyaan.photostorage.data.MetadataDatabase
 import com.hriyaan.photostorage.data.PrefsStore
 import com.hriyaan.photostorage.data.ShareLinkDao
-import com.hriyaan.photostorage.data.UploadDatabase
 import com.hriyaan.photostorage.gallery.DeletionEngine
 import com.hriyaan.photostorage.gallery.GalleryRepository
 import com.hriyaan.photostorage.gallery.MediaStoreDeleteLauncher
+import com.hriyaan.photostorage.index.IndexShardManager
 import com.hriyaan.photostorage.notification.UploadNotificationManager
 import com.hriyaan.photostorage.recovery.IndexRecoveryService
 import com.hriyaan.photostorage.share.ShareGalleryHtmlGenerator
@@ -27,7 +28,10 @@ class PhotoBackupApp : Application() {
     lateinit var prefsStore: PrefsStore
         private set
 
-    lateinit var uploadDatabase: UploadDatabase
+    lateinit var metadataDatabase: MetadataDatabase
+        private set
+
+    lateinit var indexShardManager: IndexShardManager
         private set
 
     lateinit var s3Uploader: S3Uploader
@@ -61,10 +65,14 @@ class PhotoBackupApp : Application() {
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
 
         prefsStore = PrefsStore(this)
-        uploadDatabase = UploadDatabase(this)
+        metadataDatabase = MetadataDatabase(this)
+        indexShardManager = IndexShardManager(this, prefsStore, metadataDatabase)
         UploadNotificationManager(this).ensureChannels()
 
-        galleryRepository = GalleryRepository(this, uploadDatabase.dao, prefsStore)
+        galleryRepository = GalleryRepository(this, indexShardManager, prefsStore)
+        indexShardManager.setInvalidationListener {
+            galleryRepository.invalidate()
+        }
 
         initializeCloudServices()
 
@@ -80,7 +88,7 @@ class PhotoBackupApp : Application() {
         val client = S3ClientFactory.create(creds, S3Config.forBucket(creds.bucketName))
         s3Uploader = S3Uploader(client, creds.bucketName)
         deletionEngine = DeletionEngine(
-            this, uploadDatabase.dao, s3Uploader, galleryRepository,
+            this, indexShardManager, s3Uploader, galleryRepository,
             MediaStoreDeleteLauncher { false }
         )
         thumbnailCacheFactory = ThumbnailCacheFactory(
@@ -92,14 +100,15 @@ class PhotoBackupApp : Application() {
             }
         )
         indexRecoveryService = IndexRecoveryService(
-            this, s3Uploader, uploadDatabase.dao, uploadDatabase, prefsStore
+            this, s3Uploader, indexShardManager, prefsStore
         )
-        shareLinkDao = uploadDatabase.shareLinkDao
-        shareLinkService = ShareLinkService(s3Uploader, shareLinkDao)
+        shareLinkDao = metadataDatabase.shareLinkDao
+        shareLinkService = ShareLinkService(this, s3Uploader, shareLinkDao, indexShardManager)
         shareGalleryService = ShareGalleryService(
+            this,
             s3Uploader,
-            uploadDatabase.shareGalleryDao,
-            uploadDatabase.dao,
+            metadataDatabase.shareGalleryDao,
+            indexShardManager,
             ShareGalleryHtmlGenerator(this)
         )
     }

@@ -1,0 +1,31 @@
+2026-07-10 22:58:54.357 [I] LocalDeletionSyncHelper: sync start | count=18
+2026-07-10 22:58:54.599 [I] LocalDeletionSyncHelper: sync complete | checked=18 cloudDeleted=0
+2026-07-10 22:58:54.600 [I] UploadForegroundService: localDeletionSync | checked=18 cloudDeleted=0
+2026-07-10 23:02:42.117 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783749534351
+2026-07-10 23:02:42.117 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:33:13.042 [I] LocalDeletionSyncHelper: sync start | count=18
+2026-07-10 23:33:13.590 [I] LocalDeletionSyncHelper: sync complete | checked=18 cloudDeleted=0
+2026-07-10 23:33:13.591 [I] UploadForegroundService: localDeletionSync | checked=18 cloudDeleted=0
+2026-07-10 23:33:46.893 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783751593030
+2026-07-10 23:33:46.894 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:43:09.881 [I] LocalDeletionSyncHelper: sync start | count=19
+2026-07-10 23:43:10.033 [I] LocalDeletionSyncHelper: sync complete | checked=19 cloudDeleted=0
+2026-07-10 23:43:10.034 [I] UploadForegroundService: localDeletionSync | checked=19 cloudDeleted=0
+2026-07-10 23:43:37.663 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783752189875
+2026-07-10 23:43:37.664 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:44:38.159 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783752189875
+2026-07-10 23:44:38.159 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:44:59.287 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783752189875
+2026-07-10 23:44:59.289 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:45:40.362 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783752189875
+2026-07-10 23:45:40.363 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:56:37.364 [I] LocalDeletionSyncHelper: sync start | count=21
+2026-07-10 23:56:37.668 [I] LocalDeletionSyncHelper: sync complete | checked=21 cloudDeleted=0 attempted=false
+2026-07-10 23:56:37.670 [I] UploadForegroundService: localDeletionSync | checked=21 cloudDeleted=0
+2026-07-10 23:56:59.920 [I] LocalDeletionSyncHelper: sync start | count=21
+2026-07-10 23:57:00.745 [I] LocalDeletionSyncHelper: sync cloud deleted | id=31
+2026-07-10 23:57:00.759 [I] LocalDeletionSyncHelper: sync throttled until | now=1783753019918
+2026-07-10 23:57:00.760 [I] LocalDeletionSyncHelper: sync complete | checked=21 cloudDeleted=1 attempted=true
+2026-07-10 23:57:00.760 [I] UploadForegroundService: localDeletionSync | checked=21 cloudDeleted=1
+2026-07-10 23:57:09.548 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783753019918
+2026-07-10 23:57:09.548 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0

@@ -20,7 +20,9 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.hriyaan.photostorage.PhotoBackupApp
 import com.hriyaan.photostorage.R
 import com.hriyaan.photostorage.b2.S3ClientFactory
@@ -36,6 +38,7 @@ import com.hriyaan.photostorage.gallery.DeletionEngine
 import com.hriyaan.photostorage.gallery.GalleryItem
 import com.hriyaan.photostorage.gallery.GalleryViewMode
 import com.hriyaan.photostorage.gallery.MediaStoreDeleteLauncher
+import com.hriyaan.photostorage.index.IndexShardManager
 import com.hriyaan.photostorage.recovery.IndexRecoveryActivity
 import com.hriyaan.photostorage.service.UploadForegroundService
 import com.hriyaan.photostorage.thumbnail.ThumbnailCacheFactory
@@ -53,8 +56,11 @@ class GalleryActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityGalleryBinding
     private lateinit var adapter: GalleryAdapter
+    private lateinit var footerAdapter: LoadingFooterAdapter
+    private lateinit var concatAdapter: ConcatAdapter
 
-    private val uploadDao by lazy { app.uploadDatabase.dao }
+    private val indexShardManager by lazy { app.indexShardManager }
+    private val uploadDao by lazy { UploadDao(indexShardManager) }
     private val prefsStore by lazy { app.prefsStore }
     private val galleryRepository by lazy { app.galleryRepository }
     private val app: PhotoBackupApp get() = application as PhotoBackupApp
@@ -189,15 +195,30 @@ class GalleryActivity : AppCompatActivity() {
 
         deletionEngine = DeletionEngine(
             applicationContext,
-            uploadDao,
+            indexShardManager,
             uploader,
             galleryRepository,
             mediaStoreDeleteLauncher
         )
 
+        indexShardManager.loadResidentArchives()
+
         adapter = GalleryAdapter(cacheFactory.get(), ::onTap, ::onLongPress)
-        binding.galleryRecyclerView.layoutManager = GridLayoutManager(this, 3)
-        binding.galleryRecyclerView.adapter = adapter
+        footerAdapter = LoadingFooterAdapter()
+        concatAdapter = ConcatAdapter(
+            ConcatAdapter.Config.Builder().setIsolateViewTypes(false).build(),
+            adapter,
+            footerAdapter
+        )
+        val gridLayoutManager = GridLayoutManager(this, 3)
+        gridLayoutManager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int): Int {
+                return if (concatAdapter.getItemViewType(position) == GalleryAdapter.VIEW_TYPE) 1 else 3
+            }
+        }
+        binding.galleryRecyclerView.layoutManager = gridLayoutManager
+        binding.galleryRecyclerView.adapter = concatAdapter
+        binding.galleryRecyclerView.addOnScrollListener(ArchiveScrollListener())
 
         binding.autoUploadSwitch.isChecked = prefsStore.isAutoUploadEnabled()
         binding.wifiOnlySwitch.isChecked = prefsStore.isWifiOnly()
@@ -538,8 +559,45 @@ class GalleryActivity : AppCompatActivity() {
         }
     }
 
+    private var isLoadingOlderArchive = false
+
+    private fun maybeLoadOlderArchive() {
+        if (isLoadingOlderArchive) return
+        if (currentMode == GalleryViewMode.LOCAL) return
+        val items = adapter.currentList
+        if (items.isEmpty()) return
+        val oldestDateTaken = items.minOf { it.dateTaken }
+        val nextArchive = indexShardManager.nextOlderArchive(oldestDateTaken) ?: return
+
+        isLoadingOlderArchive = true
+        footerAdapter.setVisible(true)
+        lifecycleScope.launch {
+            val loaded = withContext(Dispatchers.IO) {
+                indexShardManager.ensureArchiveLoaded(nextArchive.maxDateTaken)
+            }
+            footerAdapter.setVisible(false)
+            isLoadingOlderArchive = false
+            if (loaded) {
+                galleryRepository.invalidate()
+            }
+        }
+    }
+
+    inner class ArchiveScrollListener : RecyclerView.OnScrollListener() {
+        override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+            if (dy <= 0) return
+            val layoutManager = recyclerView.layoutManager as GridLayoutManager
+            val total = layoutManager.itemCount
+            val lastVisible = layoutManager.findLastVisibleItemPosition()
+            if (lastVisible >= total - LOAD_THRESHOLD_ITEMS) {
+                maybeLoadOlderArchive()
+            }
+        }
+    }
+
     companion object {
         private const val TAG = "GalleryActivity"
         private const val STATUS_REFRESH_INTERVAL_MS = 5000L
+        private const val LOAD_THRESHOLD_ITEMS = 9
     }
 }

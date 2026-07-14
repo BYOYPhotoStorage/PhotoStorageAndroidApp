@@ -22,7 +22,9 @@ class InitialBackfillWorker(
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val app = applicationContext as PhotoBackupApp
         val prefs = app.prefsStore
-        val dao = app.uploadDatabase.dao
+        val indexShardManager = app.indexShardManager
+        indexShardManager.loadAllArchives()
+        val dao = UploadDao(indexShardManager)
         val scanner = MediaStoreScanner(applicationContext)
         val logger = FileLogger.getInstance(applicationContext)
 

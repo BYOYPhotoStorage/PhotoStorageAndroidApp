@@ -34,7 +34,8 @@ class LocalDeleteWorker(
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val app = applicationContext as PhotoBackupApp
         val prefs = app.prefsStore
-        val dao = app.uploadDatabase.dao
+        val indexShardManager = app.indexShardManager
+        val dao = UploadDao(indexShardManager)
         val now = System.currentTimeMillis()
 
         prefs.setLastLocalDeleteRunAt(now)
@@ -49,6 +50,7 @@ class LocalDeleteWorker(
         if (candidates.isEmpty()) return@withContext Result.success()
 
         dao.markPendingLocalDelete(candidates.map { it.id })
+        IndexSyncDebouncer.trigger(applicationContext)
 
         showDailyNotification(candidates.size, candidates.sumOf { it.size })
 
@@ -61,10 +63,10 @@ class LocalDeleteWorker(
         dao: UploadDao,
         now: Long
     ): List<UploadRecord> = when (strategy) {
-        "immediate" -> dao.getEligibleForLocalDelete(olderThanUploadedAt = now)
+        "immediate" -> dao.getEligibleForLocalDelete(olderThanDateTaken = now)
         "after_days" -> {
             val cutoff = now - prefs.getLocalDeleteDays() * 86_400_000L
-            dao.getEligibleForLocalDelete(olderThanUploadedAt = cutoff)
+            dao.getEligibleForLocalDelete(olderThanDateTaken = cutoff)
         }
         "after_count" -> {
             val anchor = prefs.getLastLocalDeleteRunAt() ?: 0L

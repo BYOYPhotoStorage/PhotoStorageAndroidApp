@@ -480,6 +480,90 @@
             android:text="@string/settings_index_restore"
             android:textColor="?android:attr/colorAccent" />
 
+        <LinearLayout
+            android:id="@+id/row_index_active_target"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_index_active_target"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/edit_index_active_target"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLength="5" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/row_index_archive_limit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_index_archive_limit"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/edit_index_archive_limit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLength="5" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/row_index_rotation_threshold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_index_rotation_threshold"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/edit_index_rotation_threshold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLength="6" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/row_index_min_photos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_index_min_photos"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/edit_index_min_photos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLength="4" />
+        </LinearLayout>
+
         <!-- Section: Active share links -->
         <TextView
             android:layout_width="match_parent"
