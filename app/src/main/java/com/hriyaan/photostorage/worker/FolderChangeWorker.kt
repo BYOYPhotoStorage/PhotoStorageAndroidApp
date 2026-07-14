@@ -29,7 +29,9 @@ class FolderChangeWorker(
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val app = applicationContext as PhotoBackupApp
         val prefs = app.prefsStore
-        val dao = app.uploadDatabase.dao
+        val indexShardManager = app.indexShardManager
+        indexShardManager.loadAllArchives()
+        val dao = UploadDao(indexShardManager)
         val scanner = MediaStoreScanner(applicationContext)
         val duplicateDetector = DuplicateDetector(applicationContext, dao)
         val logger = FileLogger.getInstance(applicationContext)
@@ -106,6 +108,7 @@ class FolderChangeWorker(
 
         logger.i(TAG, "backfill enqueued | count=$enqueued")
         if (enqueued > 0) {
+            IndexSyncDebouncer.trigger(applicationContext)
             app.galleryRepository.invalidate()
             val creds = prefs.getCredentials()
             if (creds != null) {
@@ -114,7 +117,7 @@ class FolderChangeWorker(
                 val s3Uploader = S3Uploader(client, creds.bucketName)
                 val worker = UploadWorker(
                     applicationContext,
-                    dao,
+                    app.indexShardManager,
                     s3Uploader,
                     ThumbnailGen(applicationContext),
                     UploadNotificationManager(applicationContext)
@@ -167,6 +170,8 @@ class FolderChangeWorker(
 
         logger.i(TAG, "removeCloudCopies done | deleted=$deleted failed=$failed")
         if (deleted > 0) {
+            IndexSyncDebouncer.trigger(applicationContext)
+            ArchiveShardSyncScheduler.scheduleNow(applicationContext)
             app.galleryRepository.invalidate()
         }
     }

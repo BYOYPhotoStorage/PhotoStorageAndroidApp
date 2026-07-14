@@ -56,8 +56,7 @@ class IndexRecoveryActivity : AppCompatActivity() {
         recoveryService = IndexRecoveryService(
             applicationContext,
             uploader,
-            app.uploadDatabase.dao,
-            app.uploadDatabase,
+            app.indexShardManager,
             prefsStore
         )
 

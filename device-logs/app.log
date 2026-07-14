@@ -1,0 +1,70 @@
+2026-07-08 00:49:29.394 [I] FileLogger: Diagnostics started
+2026-07-08 00:49:29.397 [I] FirstBackupActivity: onCreate | savedInstanceState=false
+2026-07-08 00:49:29.413 [I] FirstBackupActivity: renderStep | step=ENABLE
+2026-07-08 00:49:29.417 [I] FirstBackupActivity: onStart | step=ENABLE
+2026-07-08 00:49:33.541 [I] FirstBackupActivity: photoPermissionLauncher result | granted=true
+2026-07-08 00:49:33.628 [I] FirstBackupActivity: folders loaded | count=4
+2026-07-08 00:49:33.629 [I] FirstBackupActivity: advanceTo | next=SCOPE
+2026-07-08 00:49:33.632 [I] FirstBackupActivity: renderStep | step=SCOPE
+2026-07-08 00:49:35.750 [I] FirstBackupActivity: advanceTo | next=FOLDERS
+2026-07-08 00:49:35.754 [I] FirstBackupActivity: renderStep | step=FOLDERS
+2026-07-08 00:49:38.081 [I] FirstBackupActivity: advanceTo | next=VIDEOS
+2026-07-08 00:49:38.084 [I] FirstBackupActivity: renderStep | step=VIDEOS
+2026-07-08 00:49:39.935 [I] FirstBackupActivity: renderVideos finish clicked | videosChoice=true
+2026-07-08 00:49:40.066 [I] FirstBackupActivity: videoPermissionLauncher result | granted=true videosChoice=true isFinishing=false
+2026-07-08 00:49:40.069 [I] FirstBackupActivity: advanceTo | next=DONE
+2026-07-08 00:49:40.071 [I] FirstBackupActivity: renderStep | step=DONE
+2026-07-08 00:49:40.073 [I] FirstBackupActivity: commitAndFinish start | autoUploadChoice=true scopeChoice=ALL videosChoice=true
+2026-07-08 00:49:40.091 [I] FirstBackupActivity: commitAndFinish prefs written | enabled=true since=0 videos=true buckets=4 allFolders=true
+2026-07-08 00:49:40.094 [I] UploadForegroundService: start requested
+2026-07-08 00:49:40.101 [I] FirstBackupActivity: commitAndFinish UploadForegroundService.start requested
+2026-07-08 00:49:40.103 [I] FirstBackupActivity: commitAndFinish navigating to MainActivity
+2026-07-08 00:49:40.121 [I] UploadForegroundService: onCreate | thread=main
+2026-07-08 00:49:40.125 [I] UploadForegroundService: onCreate | autoUpload=true lastScan=0 pending=0
+2026-07-08 00:49:40.207 [I] UploadForegroundService: uploadWorker initialized | bucket=test0307
+2026-07-08 00:49:40.235 [I] UploadForegroundService: startForeground called
+2026-07-08 00:49:40.238 [I] UploadForegroundService: imageObserver registered
+2026-07-08 00:49:40.242 [I] UploadForegroundService: videoObserver registered
+2026-07-08 00:49:40.243 [I] UploadForegroundService: lastScan is 0, running full handleMediaChange
+2026-07-08 00:49:40.246 [I] UploadForegroundService: onStartCommand | action=null startId=1
+2026-07-08 00:49:40.249 [I] UploadForegroundService: handleMediaChange start | lastScan=0 sinceArg=null bucketCount=0 firstBackupSince=0
+2026-07-08 00:49:40.250 [D] MediaStoreScanner: scanImages | since=null dateColumn=date_added bucketCount=0 buckets=
+2026-07-08 00:49:40.270 [D] MediaStoreScanner: scanImages result | count=9
+2026-07-08 00:49:40.275 [D] MediaStoreScanner: scanVideos | since=null dateColumn=date_added bucketCount=0
+2026-07-08 00:49:40.285 [D] MediaStoreScanner: scanVideos result | count=3
+2026-07-08 00:49:40.294 [I] UploadForegroundService: scan complete | items=12
+2026-07-08 00:49:40.345 [D] DuplicateDetector: isDuplicate=false | filename=Screenshot_20260708_000553_Photo Backup.jpg size=810346
+2026-07-08 00:49:40.354 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_005__A6A7841.jpeg size=7204982
+2026-07-08 00:49:40.357 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_004__A6A7835.jpeg size=8163968
+2026-07-08 00:49:40.359 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_002__A6A7844.jpeg size=6151118
+2026-07-08 00:49:40.361 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260705_214455.jpg size=3766467
+2026-07-08 00:49:40.362 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=companion_ui.png size=83232
+2026-07-08 00:49:40.365 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260703_093534.jpg size=1460299
+2026-07-08 00:49:40.365 [I] UploadForegroundService: start requested
+2026-07-08 00:49:40.366 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260703_093529.jpg size=3870723
+2026-07-08 00:49:40.368 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260703_093526.jpg size=4318521
+2026-07-08 00:49:40.372 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_003_IMG_7907.MOV size=28980373
+2026-07-08 00:49:40.374 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_001_1620522229.mp4 size=71065964
+2026-07-08 00:49:40.376 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260703_093601.mp4 size=32751801
+2026-07-08 00:49:40.378 [I] UploadForegroundService: handleMediaChange end | enqueued=1 duplicates=11 outOfScope=0 newLastScan=1783494354023
+2026-07-08 00:49:40.380 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-08 00:49:40.385 [D] UploadModeGate: decide=UploadNow | mode=immediate wifiOnly=false unmetered=true
+2026-07-08 00:49:40.389 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-08 00:49:40.393 [I] UploadWorker: processQueue queue | pending=1 retryable=0 total=1 afterBucketFilter=1 skipped=0
+2026-07-08 00:49:40.405 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-08 00:49:40.411 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-08 00:49:40.419 [I] UploadWorker: processRecord start [1/1] | id=12 filename=Screenshot_20260708_000553_Photo Backup.jpg type=photo status=pending retry=0
+2026-07-08 00:49:40.444 [D] UploadWorker: processPhotoRecord upload | id=12 key=photos/2026/07/08/Screenshot_20260708_000553_Photo Backup.jpg size=810346
+2026-07-08 00:49:40.445 [D] GalleryRepository: queryAllMediaStorePhotos result | count=12
+2026-07-08 00:49:40.483 [I] UploadForegroundService: onStartCommand | action=null startId=2
+2026-07-08 00:49:40.754 [D] GalleryRepository: loadMerged | uploaded=11 media=12 synced=11 cloudOnly=0 localOnly=1 firstBackupSince=0
+2026-07-08 00:49:40.756 [D] GalleryRepository: loadAndCache end | mode=MERGED count=12
+2026-07-08 00:49:41.096 [I] FirstBackupActivity: onStop | step=DONE isFinishing=true
+2026-07-08 00:49:41.109 [I] FirstBackupActivity: onDestroy | step=DONE isFinishing=true
+2026-07-08 00:49:41.455 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-08 00:49:41.459 [I] UploadWorker: processRecord success [1/1] | id=12 filename=Screenshot_20260708_000553_Photo Backup.jpg
+2026-07-08 00:49:41.465 [I] UploadWorker: processQueue end | success=1 permanentFail=0
+2026-07-08 00:49:41.481 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-08 00:49:41.512 [D] GalleryRepository: queryAllMediaStorePhotos result | count=12
+2026-07-08 00:49:41.723 [D] GalleryRepository: loadMerged | uploaded=12 media=12 synced=12 cloudOnly=0 localOnly=0 firstBackupSince=0
+2026-07-08 00:49:41.730 [D] GalleryRepository: loadAndCache end | mode=MERGED count=12

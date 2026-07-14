@@ -9,6 +9,7 @@ import com.hriyaan.photostorage.data.FileLogger
 import com.hriyaan.photostorage.data.PrefsStore
 import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.gallery.ThumbnailSourceResolver
+import com.hriyaan.photostorage.index.IndexShardManager
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -21,14 +22,15 @@ object LocalDeletionSyncHelper {
     suspend fun sync(
         context: Context,
         prefs: PrefsStore,
-        dao: UploadDao,
+        indexShardManager: IndexShardManager,
         deletedPhotoDao: DeletedPhotoDao,
         s3Uploader: S3Uploader
     ): SyncStats {
         val logger = FileLogger.getInstance(context)
+        indexShardManager.loadAllArchives()
         return sync(
             prefs = prefs,
-            dao = dao,
+            dao = UploadDao(indexShardManager),
             deletedPhotoDao = deletedPhotoDao,
             cloudObjectDeleter = CloudObjectDeleter { path -> s3Uploader.deleteObjectPermanently(path) },
             isLocalUriAvailable = { uriString ->

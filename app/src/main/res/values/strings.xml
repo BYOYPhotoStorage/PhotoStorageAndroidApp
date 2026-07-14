@@ -197,11 +197,11 @@
     <string name="settings_storage_strategy_immediate">Immediately after upload</string>
     <string name="settings_storage_strategy_after_days">After X days</string>
     <string name="settings_storage_strategy_after_count">After N new photos</string>
-    <string name="settings_storage_days">Days after upload</string>
+    <string name="settings_storage_days">Days after photo was taken</string>
     <string name="settings_storage_count">New photos before deletion</string>
     <string name="settings_storage_review_now">Review pending deletions now</string>
     <string name="settings_sync_local_deletions">Sync local deletions to cloud</string>
-    <string name="settings_free_up_age_days">Free up photos uploaded more than X days ago</string>
+    <string name="settings_free_up_age_days">Free up photos taken more than X days ago</string>
     <string name="settings_free_up_storage_now">Free up device storage now</string>
     <string name="settings_free_up_storage_none">No backed-up photos to free up</string>
 
@@ -211,6 +211,10 @@
     <string name="settings_index_never">Last backed up: never</string>
     <string name="settings_index_back_up_now">Back up index now</string>
     <string name="settings_index_restore">Restore index from cloud</string>
+    <string name="settings_index_active_target">Active shard target</string>
+    <string name="settings_index_archive_limit">Archive shard limit</string>
+    <string name="settings_index_rotation_threshold">Rotation threshold</string>
+    <string name="settings_index_min_photos">Min photos before sync</string>
 
     <string name="settings_section_sharing">Active share links</string>
     <string name="settings_sharing_active_count">%1$d active</string>

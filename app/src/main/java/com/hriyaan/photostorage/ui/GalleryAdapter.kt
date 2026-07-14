@@ -84,7 +84,10 @@ class GalleryAdapter(
         }
     }
 
+    override fun getItemViewType(position: Int): Int = VIEW_TYPE
+
     companion object {
+        const val VIEW_TYPE = 1
         private val DIFF = object : DiffUtil.ItemCallback<GalleryItem>() {
             override fun areItemsTheSame(oldItem: GalleryItem, newItem: GalleryItem): Boolean =
                 oldItem.id == newItem.id

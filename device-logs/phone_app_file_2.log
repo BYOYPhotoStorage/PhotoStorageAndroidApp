@@ -1,0 +1,327 @@
+2026-07-08 00:49:29.394 [I] FileLogger: Diagnostics started
+2026-07-08 00:49:29.397 [I] FirstBackupActivity: onCreate | savedInstanceState=false
+2026-07-08 00:49:29.413 [I] FirstBackupActivity: renderStep | step=ENABLE
+2026-07-08 00:49:29.417 [I] FirstBackupActivity: onStart | step=ENABLE
+2026-07-08 00:49:33.541 [I] FirstBackupActivity: photoPermissionLauncher result | granted=true
+2026-07-08 00:49:33.628 [I] FirstBackupActivity: folders loaded | count=4
+2026-07-08 00:49:33.629 [I] FirstBackupActivity: advanceTo | next=SCOPE
+2026-07-08 00:49:33.632 [I] FirstBackupActivity: renderStep | step=SCOPE
+2026-07-08 00:49:35.750 [I] FirstBackupActivity: advanceTo | next=FOLDERS
+2026-07-08 00:49:35.754 [I] FirstBackupActivity: renderStep | step=FOLDERS
+2026-07-08 00:49:38.081 [I] FirstBackupActivity: advanceTo | next=VIDEOS
+2026-07-08 00:49:38.084 [I] FirstBackupActivity: renderStep | step=VIDEOS
+2026-07-08 00:49:39.935 [I] FirstBackupActivity: renderVideos finish clicked | videosChoice=true
+2026-07-08 00:49:40.066 [I] FirstBackupActivity: videoPermissionLauncher result | granted=true videosChoice=true isFinishing=false
+2026-07-08 00:49:40.069 [I] FirstBackupActivity: advanceTo | next=DONE
+2026-07-08 00:49:40.071 [I] FirstBackupActivity: renderStep | step=DONE
+2026-07-08 00:49:40.073 [I] FirstBackupActivity: commitAndFinish start | autoUploadChoice=true scopeChoice=ALL videosChoice=true
+2026-07-08 00:49:40.091 [I] FirstBackupActivity: commitAndFinish prefs written | enabled=true since=0 videos=true buckets=4 allFolders=true
+2026-07-08 00:49:40.094 [I] UploadForegroundService: start requested
+2026-07-08 00:49:40.101 [I] FirstBackupActivity: commitAndFinish UploadForegroundService.start requested
+2026-07-08 00:49:40.103 [I] FirstBackupActivity: commitAndFinish navigating to MainActivity
+2026-07-08 00:49:40.121 [I] UploadForegroundService: onCreate | thread=main
+2026-07-08 00:49:40.125 [I] UploadForegroundService: onCreate | autoUpload=true lastScan=0 pending=0
+2026-07-08 00:49:40.207 [I] UploadForegroundService: uploadWorker initialized | bucket=test0307
+2026-07-08 00:49:40.235 [I] UploadForegroundService: startForeground called
+2026-07-08 00:49:40.238 [I] UploadForegroundService: imageObserver registered
+2026-07-08 00:49:40.242 [I] UploadForegroundService: videoObserver registered
+2026-07-08 00:49:40.243 [I] UploadForegroundService: lastScan is 0, running full handleMediaChange
+2026-07-08 00:49:40.246 [I] UploadForegroundService: onStartCommand | action=null startId=1
+2026-07-08 00:49:40.249 [I] UploadForegroundService: handleMediaChange start | lastScan=0 sinceArg=null bucketCount=0 firstBackupSince=0
+2026-07-08 00:49:40.250 [D] MediaStoreScanner: scanImages | since=null dateColumn=date_added bucketCount=0 buckets=
+2026-07-08 00:49:40.270 [D] MediaStoreScanner: scanImages result | count=9
+2026-07-08 00:49:40.275 [D] MediaStoreScanner: scanVideos | since=null dateColumn=date_added bucketCount=0
+2026-07-08 00:49:40.285 [D] MediaStoreScanner: scanVideos result | count=3
+2026-07-08 00:49:40.294 [I] UploadForegroundService: scan complete | items=12
+2026-07-08 00:49:40.345 [D] DuplicateDetector: isDuplicate=false | filename=Screenshot_20260708_000553_Photo Backup.jpg size=810346
+2026-07-08 00:49:40.354 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_005__A6A7841.jpeg size=7204982
+2026-07-08 00:49:40.357 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_004__A6A7835.jpeg size=8163968
+2026-07-08 00:49:40.359 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_002__A6A7844.jpeg size=6151118
+2026-07-08 00:49:40.361 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260705_214455.jpg size=3766467
+2026-07-08 00:49:40.362 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=companion_ui.png size=83232
+2026-07-08 00:49:40.365 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260703_093534.jpg size=1460299
+2026-07-08 00:49:40.365 [I] UploadForegroundService: start requested
+2026-07-08 00:49:40.366 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260703_093529.jpg size=3870723
+2026-07-08 00:49:40.368 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260703_093526.jpg size=4318521
+2026-07-08 00:49:40.372 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_003_IMG_7907.MOV size=28980373
+2026-07-08 00:49:40.374 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=ps_test_fwd9ua_001_1620522229.mp4 size=71065964
+2026-07-08 00:49:40.376 [D] DuplicateDetector: isDuplicate=true | reason=filename_size_date filename=20260703_093601.mp4 size=32751801
+2026-07-08 00:49:40.378 [I] UploadForegroundService: handleMediaChange end | enqueued=1 duplicates=11 outOfScope=0 newLastScan=1783494354023
+2026-07-08 00:49:40.380 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-08 00:49:40.385 [D] UploadModeGate: decide=UploadNow | mode=immediate wifiOnly=false unmetered=true
+2026-07-08 00:49:40.389 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-08 00:49:40.393 [I] UploadWorker: processQueue queue | pending=1 retryable=0 total=1 afterBucketFilter=1 skipped=0
+2026-07-08 00:49:40.405 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-08 00:49:40.411 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-08 00:49:40.419 [I] UploadWorker: processRecord start [1/1] | id=12 filename=Screenshot_20260708_000553_Photo Backup.jpg type=photo status=pending retry=0
+2026-07-08 00:49:40.444 [D] UploadWorker: processPhotoRecord upload | id=12 key=photos/2026/07/08/Screenshot_20260708_000553_Photo Backup.jpg size=810346
+2026-07-08 00:49:40.445 [D] GalleryRepository: queryAllMediaStorePhotos result | count=12
+2026-07-08 00:49:40.483 [I] UploadForegroundService: onStartCommand | action=null startId=2
+2026-07-08 00:49:40.754 [D] GalleryRepository: loadMerged | uploaded=11 media=12 synced=11 cloudOnly=0 localOnly=1 firstBackupSince=0
+2026-07-08 00:49:40.756 [D] GalleryRepository: loadAndCache end | mode=MERGED count=12
+2026-07-08 00:49:41.096 [I] FirstBackupActivity: onStop | step=DONE isFinishing=true
+2026-07-08 00:49:41.109 [I] FirstBackupActivity: onDestroy | step=DONE isFinishing=true
+2026-07-08 00:49:41.455 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-08 00:49:41.459 [I] UploadWorker: processRecord success [1/1] | id=12 filename=Screenshot_20260708_000553_Photo Backup.jpg
+2026-07-08 00:49:41.465 [I] UploadWorker: processQueue end | success=1 permanentFail=0
+2026-07-08 00:49:41.481 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-08 00:49:41.512 [D] GalleryRepository: queryAllMediaStorePhotos result | count=12
+2026-07-08 00:49:41.723 [D] GalleryRepository: loadMerged | uploaded=12 media=12 synced=12 cloudOnly=0 localOnly=0 firstBackupSince=0
+2026-07-08 00:49:41.730 [D] GalleryRepository: loadAndCache end | mode=MERGED count=12
+2026-07-08 23:54:47.172 [I] UploadForegroundService: start requested
+2026-07-08 23:54:47.238 [I] UploadForegroundService: onCreate | thread=main
+2026-07-08 23:54:47.248 [I] UploadForegroundService: onCreate | autoUpload=true lastScan=1783572444000 pending=0
+2026-07-08 23:54:47.319 [I] UploadForegroundService: uploadWorker initialized | bucket=test0307
+2026-07-08 23:54:47.327 [I] UploadForegroundService: startForeground called
+2026-07-08 23:54:47.330 [I] UploadForegroundService: imageObserver registered
+2026-07-08 23:54:47.334 [I] UploadForegroundService: videoObserver registered
+2026-07-08 23:54:47.336 [I] UploadForegroundService: onStartCommand | action=null startId=1
+2026-07-10 02:34:15.905 [I] NightlyScanWorker: doWork start | since=1783572444000 bucketCount=0 firstBackupSince=0
+2026-07-10 02:34:15.914 [I] MediaStoreScanner: scanImages | since=1783572444000 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 02:34:15.994 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-10 02:34:16.002 [I] MediaStoreScanner: scanVideos | since=1783572444000 dateColumn=date_added bucketCount=0
+2026-07-10 02:34:16.015 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 02:34:16.022 [I] NightlyScanWorker: scan complete | items=0
+2026-07-10 02:34:16.041 [I] NightlyScanWorker: enqueue complete | enqueued=0 duplicates=0 outOfScope=0
+2026-07-10 02:34:16.050 [I] NightlyScanWorker: doWork success
+2026-07-10 04:01:14.955 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 04:01:14.964 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 04:01:17.124 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 04:01:17.125 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 04:01:20.171 [I] UploadForegroundService: handleMediaChange start | lastScan=1783676056022 sinceArg=1783676056022 bucketCount=0 firstBackupSince=0
+2026-07-10 04:01:20.176 [I] MediaStoreScanner: scanImages | since=1783676056022 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 04:01:20.211 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-10 04:01:20.218 [I] MediaStoreScanner: scanVideos | since=1783676056022 dateColumn=date_added bucketCount=0
+2026-07-10 04:01:20.228 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 04:01:20.231 [I] UploadForegroundService: scan complete | items=0
+2026-07-10 04:01:20.236 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783676056022
+2026-07-10 04:01:20.236 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 04:01:20.250 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 04:01:20.255 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 22:56:59.017 [I] UploadForegroundService: start requested
+2026-07-10 22:56:59.140 [I] UploadForegroundService: onCreate | thread=main
+2026-07-10 22:56:59.147 [I] UploadForegroundService: onCreate | autoUpload=true lastScan=1783681280231 pending=0
+2026-07-10 22:56:59.222 [I] UploadForegroundService: uploadWorker initialized | bucket=test0307
+2026-07-10 22:56:59.232 [I] UploadForegroundService: startForeground called
+2026-07-10 22:56:59.235 [I] UploadForegroundService: imageObserver registered
+2026-07-10 22:56:59.239 [I] UploadForegroundService: videoObserver registered
+2026-07-10 22:56:59.241 [I] UploadForegroundService: onStartCommand | action=null startId=1
+2026-07-10 22:57:18.912 [I] UploadForegroundService: start requested
+2026-07-10 22:57:18.998 [I] UploadForegroundService: onCreate | thread=main
+2026-07-10 22:57:19.006 [I] UploadForegroundService: onCreate | autoUpload=true lastScan=1783681280231 pending=0
+2026-07-10 22:57:19.079 [I] UploadForegroundService: uploadWorker initialized | bucket=test0307
+2026-07-10 22:57:19.086 [I] UploadForegroundService: startForeground called
+2026-07-10 22:57:19.088 [I] UploadForegroundService: imageObserver registered
+2026-07-10 22:57:19.092 [I] UploadForegroundService: videoObserver registered
+2026-07-10 22:57:19.093 [I] UploadForegroundService: onStartCommand | action=null startId=1
+2026-07-10 22:57:26.353 [I] UploadForegroundService: start requested
+2026-07-10 22:57:26.551 [I] UploadForegroundService: onStartCommand | action=null startId=2
+2026-07-10 22:57:26.784 [I] FolderChangeWorker: doWork start | added=0 removed=0
+2026-07-10 22:57:26.786 [I] FolderChangeWorker: doWork success
+2026-07-10 22:58:51.207 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 22:58:54.268 [I] UploadForegroundService: handleMediaChange start | lastScan=1783681280231 sinceArg=1783681280231 bucketCount=0 firstBackupSince=0
+2026-07-10 22:58:54.273 [I] MediaStoreScanner: scanImages | since=1783681280231 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 22:58:54.306 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-10 22:58:54.321 [I] MediaStoreScanner: scanVideos | since=1783681280231 dateColumn=date_added bucketCount=0
+2026-07-10 22:58:54.334 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 22:58:54.340 [I] UploadForegroundService: scan complete | items=0
+2026-07-10 22:58:54.348 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783681280231
+2026-07-10 22:58:54.357 [I] LocalDeletionSyncHelper: sync start | count=18
+2026-07-10 22:58:54.599 [I] LocalDeletionSyncHelper: sync complete | checked=18 cloudDeleted=0
+2026-07-10 22:58:54.600 [I] UploadForegroundService: localDeletionSync | checked=18 cloudDeleted=0
+2026-07-10 22:58:54.601 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 22:58:54.617 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 22:58:54.619 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 22:59:04.923 [I] UploadForegroundService: start requested
+2026-07-10 22:59:04.952 [I] UploadForegroundService: onStartCommand | action=null startId=3
+2026-07-10 22:59:17.770 [I] UploadForegroundService: start requested
+2026-07-10 22:59:17.958 [I] UploadForegroundService: onStartCommand | action=null startId=4
+2026-07-10 22:59:18.174 [I] FolderChangeWorker: doWork start | added=0 removed=0
+2026-07-10 22:59:18.178 [I] FolderChangeWorker: doWork success
+2026-07-10 23:02:38.918 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:02:38.931 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:02:38.933 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:02:42.016 [I] UploadForegroundService: handleMediaChange start | lastScan=1783749534341 sinceArg=1783749534341 bucketCount=0 firstBackupSince=0
+2026-07-10 23:02:42.029 [I] MediaStoreScanner: scanImages | since=1783749534341 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:02:42.065 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-10 23:02:42.084 [I] MediaStoreScanner: scanVideos | since=1783749534341 dateColumn=date_added bucketCount=0
+2026-07-10 23:02:42.094 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:02:42.099 [I] UploadForegroundService: scan complete | items=0
+2026-07-10 23:02:42.114 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783749534341
+2026-07-10 23:02:42.117 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783749534351
+2026-07-10 23:02:42.117 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:02:42.118 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:02:42.128 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:02:42.134 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 23:03:09.976 [I] UploadForegroundService: start requested
+2026-07-10 23:03:10.014 [I] UploadForegroundService: onStartCommand | action=null startId=5
+2026-07-10 23:33:09.468 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:33:09.535 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:33:12.687 [I] UploadForegroundService: handleMediaChange start | lastScan=1783749762100 sinceArg=1783749762100 bucketCount=0 firstBackupSince=0
+2026-07-10 23:33:12.700 [I] MediaStoreScanner: scanImages | since=1783749762100 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:33:12.763 [I] MediaStoreScanner: scanImages result | count=1
+2026-07-10 23:33:12.788 [I] MediaStoreScanner: scanVideos | since=1783749762100 dateColumn=date_added bucketCount=0
+2026-07-10 23:33:12.805 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:33:12.811 [I] UploadForegroundService: scan complete | items=1
+2026-07-10 23:33:13.009 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260710_233306.jpg size=3961528 type=PHOTO bucket=-1739773001
+2026-07-10 23:33:13.028 [I] UploadForegroundService: handleMediaChange end | enqueued=1 duplicates=0 outOfScope=0 newLastScan=1783751587236
+2026-07-10 23:33:13.042 [I] LocalDeletionSyncHelper: sync start | count=18
+2026-07-10 23:33:13.590 [I] LocalDeletionSyncHelper: sync complete | checked=18 cloudDeleted=0
+2026-07-10 23:33:13.591 [I] UploadForegroundService: localDeletionSync | checked=18 cloudDeleted=0
+2026-07-10 23:33:13.592 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:33:13.599 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:33:13.602 [I] UploadWorker: processQueue queue | pending=1 retryable=0 total=1 afterBucketFilter=1 skipped=0
+2026-07-10 23:33:13.644 [I] UploadWorker: processRecord start [1/1] | id=30 filename=20260710_233306.jpg type=photo status=pending retry=0
+2026-07-10 23:33:15.849 [I] UploadWorker: processRecord success [1/1] | id=30 filename=20260710_233306.jpg
+2026-07-10 23:33:15.852 [I] UploadWorker: processQueue end | success=1 permanentFail=0
+2026-07-10 23:33:43.833 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:33:46.849 [I] UploadForegroundService: handleMediaChange start | lastScan=1783751587236 sinceArg=1783751587236 bucketCount=0 firstBackupSince=0
+2026-07-10 23:33:46.850 [I] MediaStoreScanner: scanImages | since=1783751587236 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:33:46.860 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-10 23:33:46.866 [I] MediaStoreScanner: scanVideos | since=1783751587236 dateColumn=date_added bucketCount=0
+2026-07-10 23:33:46.871 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:33:46.873 [I] UploadForegroundService: scan complete | items=0
+2026-07-10 23:33:46.880 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783751587236
+2026-07-10 23:33:46.893 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783751593030
+2026-07-10 23:33:46.894 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:33:46.895 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:33:46.931 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:33:46.938 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 23:43:06.819 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:43:09.844 [I] UploadForegroundService: handleMediaChange start | lastScan=1783751626874 sinceArg=1783751626874 bucketCount=0 firstBackupSince=0
+2026-07-10 23:43:09.846 [I] MediaStoreScanner: scanImages | since=1783751626874 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:43:09.855 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-10 23:43:09.859 [I] MediaStoreScanner: scanVideos | since=1783751626874 dateColumn=date_added bucketCount=0
+2026-07-10 23:43:09.867 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:43:09.871 [I] UploadForegroundService: scan complete | items=0
+2026-07-10 23:43:09.874 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783751626874
+2026-07-10 23:43:09.881 [I] LocalDeletionSyncHelper: sync start | count=19
+2026-07-10 23:43:10.033 [I] LocalDeletionSyncHelper: sync complete | checked=19 cloudDeleted=0
+2026-07-10 23:43:10.034 [I] UploadForegroundService: localDeletionSync | checked=19 cloudDeleted=0
+2026-07-10 23:43:10.034 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:43:10.038 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:43:10.040 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 23:43:34.413 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:43:34.492 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:43:37.553 [I] UploadForegroundService: handleMediaChange start | lastScan=1783752189871 sinceArg=1783752189871 bucketCount=0 firstBackupSince=0
+2026-07-10 23:43:37.560 [I] MediaStoreScanner: scanImages | since=1783752189871 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:43:37.578 [I] MediaStoreScanner: scanImages result | count=1
+2026-07-10 23:43:37.585 [I] MediaStoreScanner: scanVideos | since=1783752189871 dateColumn=date_added bucketCount=0
+2026-07-10 23:43:37.589 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:43:37.591 [I] UploadForegroundService: scan complete | items=1
+2026-07-10 23:43:37.651 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260710_234332.jpg size=3952209 type=PHOTO bucket=-1739773001
+2026-07-10 23:43:37.660 [I] UploadForegroundService: handleMediaChange end | enqueued=1 duplicates=0 outOfScope=0 newLastScan=1783752213094
+2026-07-10 23:43:37.663 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783752189875
+2026-07-10 23:43:37.664 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:43:37.664 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:43:37.673 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:43:37.676 [I] UploadWorker: processQueue queue | pending=1 retryable=0 total=1 afterBucketFilter=1 skipped=0
+2026-07-10 23:43:37.707 [I] UploadWorker: processRecord start [1/1] | id=31 filename=20260710_234332.jpg type=photo status=pending retry=0
+2026-07-10 23:43:38.993 [I] UploadWorker: processRecord success [1/1] | id=31 filename=20260710_234332.jpg
+2026-07-10 23:43:38.993 [I] UploadWorker: processQueue end | success=1 permanentFail=0
+2026-07-10 23:44:34.969 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:44:38.082 [I] UploadForegroundService: handleMediaChange start | lastScan=1783752213094 sinceArg=1783752213094 bucketCount=0 firstBackupSince=0
+2026-07-10 23:44:38.098 [I] MediaStoreScanner: scanImages | since=1783752213094 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:44:38.123 [I] MediaStoreScanner: scanImages result | count=1
+2026-07-10 23:44:38.131 [I] MediaStoreScanner: scanVideos | since=1783752213094 dateColumn=date_added bucketCount=0
+2026-07-10 23:44:38.138 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:44:38.141 [I] UploadForegroundService: scan complete | items=1
+2026-07-10 23:44:38.147 [I] UploadForegroundService: handleMediaChange skip duplicate | filename=20260710_234332.jpg reason=filename_size_date
+2026-07-10 23:44:38.156 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=1 outOfScope=0 newLastScan=1783752213094
+2026-07-10 23:44:38.159 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783752189875
+2026-07-10 23:44:38.159 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:44:38.159 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:44:38.167 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:44:38.170 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 23:44:56.234 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:44:59.248 [I] UploadForegroundService: handleMediaChange start | lastScan=1783752213094 sinceArg=1783752213094 bucketCount=0 firstBackupSince=0
+2026-07-10 23:44:59.249 [I] MediaStoreScanner: scanImages | since=1783752213094 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:44:59.261 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-10 23:44:59.267 [I] MediaStoreScanner: scanVideos | since=1783752213094 dateColumn=date_added bucketCount=0
+2026-07-10 23:44:59.275 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:44:59.280 [I] UploadForegroundService: scan complete | items=0
+2026-07-10 23:44:59.283 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783752213094
+2026-07-10 23:44:59.287 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783752189875
+2026-07-10 23:44:59.289 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:44:59.291 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:44:59.296 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:44:59.300 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 23:45:36.811 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:45:36.864 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:45:40.051 [I] UploadForegroundService: handleMediaChange start | lastScan=1783752299281 sinceArg=1783752299281 bucketCount=0 firstBackupSince=0
+2026-07-10 23:45:40.070 [I] MediaStoreScanner: scanImages | since=1783752299281 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:45:40.107 [I] MediaStoreScanner: scanImages result | count=1
+2026-07-10 23:45:40.120 [I] MediaStoreScanner: scanVideos | since=1783752299281 dateColumn=date_added bucketCount=0
+2026-07-10 23:45:40.133 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:45:40.149 [I] UploadForegroundService: scan complete | items=1
+2026-07-10 23:45:40.298 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260710_234535.jpg size=4208710 type=PHOTO bucket=-1739773001
+2026-07-10 23:45:40.357 [I] UploadForegroundService: handleMediaChange end | enqueued=1 duplicates=0 outOfScope=0 newLastScan=1783752335237
+2026-07-10 23:45:40.362 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783752189875
+2026-07-10 23:45:40.363 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:45:40.364 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:45:40.394 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:45:40.397 [I] UploadWorker: processQueue queue | pending=1 retryable=0 total=1 afterBucketFilter=1 skipped=0
+2026-07-10 23:45:40.431 [I] UploadWorker: processRecord start [1/1] | id=32 filename=20260710_234535.jpg type=photo status=pending retry=0
+2026-07-10 23:45:43.950 [I] UploadWorker: processRecord success [1/1] | id=32 filename=20260710_234535.jpg
+2026-07-10 23:45:43.951 [I] UploadWorker: processQueue end | success=1 permanentFail=0
+2026-07-10 23:45:59.831 [I] UploadForegroundService: start requested
+2026-07-10 23:45:59.860 [I] UploadForegroundService: onStartCommand | action=null startId=6
+2026-07-10 23:56:00.429 [I] UploadForegroundService: start requested
+2026-07-10 23:56:00.552 [I] UploadForegroundService: onCreate | thread=main
+2026-07-10 23:56:00.559 [I] UploadForegroundService: onCreate | autoUpload=true lastScan=1783752335237 pending=0
+2026-07-10 23:56:00.632 [I] UploadForegroundService: uploadWorker initialized | bucket=test0307
+2026-07-10 23:56:00.642 [I] UploadForegroundService: startForeground called
+2026-07-10 23:56:00.645 [I] UploadForegroundService: imageObserver registered
+2026-07-10 23:56:00.648 [I] UploadForegroundService: videoObserver registered
+2026-07-10 23:56:00.650 [I] UploadForegroundService: onStartCommand | action=null startId=1
+2026-07-10 23:56:34.304 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:56:34.307 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:56:37.323 [I] UploadForegroundService: handleMediaChange start | lastScan=1783752335237 sinceArg=1783752335237 bucketCount=0 firstBackupSince=0
+2026-07-10 23:56:37.326 [I] MediaStoreScanner: scanImages | since=1783752335237 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:56:37.334 [I] MediaStoreScanner: scanImages result | count=1
+2026-07-10 23:56:37.341 [I] MediaStoreScanner: scanVideos | since=1783752335237 dateColumn=date_added bucketCount=0
+2026-07-10 23:56:37.346 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:56:37.350 [I] UploadForegroundService: scan complete | items=1
+2026-07-10 23:56:37.354 [I] UploadForegroundService: handleMediaChange skip duplicate | filename=20260710_234535.jpg reason=filename_size_date
+2026-07-10 23:56:37.357 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=1 outOfScope=0 newLastScan=1783752335237
+2026-07-10 23:56:37.364 [I] LocalDeletionSyncHelper: sync start | count=21
+2026-07-10 23:56:37.668 [I] LocalDeletionSyncHelper: sync complete | checked=21 cloudDeleted=0 attempted=false
+2026-07-10 23:56:37.670 [I] UploadForegroundService: localDeletionSync | checked=21 cloudDeleted=0
+2026-07-10 23:56:37.672 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:56:37.687 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:56:37.695 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 23:56:56.868 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:56:59.876 [I] UploadForegroundService: handleMediaChange start | lastScan=1783752335237 sinceArg=1783752335237 bucketCount=0 firstBackupSince=0
+2026-07-10 23:56:59.877 [I] MediaStoreScanner: scanImages | since=1783752335237 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:56:59.891 [I] MediaStoreScanner: scanImages result | count=1
+2026-07-10 23:56:59.899 [I] MediaStoreScanner: scanVideos | since=1783752335237 dateColumn=date_added bucketCount=0
+2026-07-10 23:56:59.904 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:56:59.911 [I] UploadForegroundService: scan complete | items=1
+2026-07-10 23:56:59.913 [I] UploadForegroundService: handleMediaChange skip duplicate | filename=20260710_234535.jpg reason=filename_size_date
+2026-07-10 23:56:59.914 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=1 outOfScope=0 newLastScan=1783752335237
+2026-07-10 23:56:59.920 [I] LocalDeletionSyncHelper: sync start | count=21
+2026-07-10 23:57:00.745 [I] LocalDeletionSyncHelper: sync cloud deleted | id=31
+2026-07-10 23:57:00.759 [I] LocalDeletionSyncHelper: sync throttled until | now=1783753019918
+2026-07-10 23:57:00.760 [I] LocalDeletionSyncHelper: sync complete | checked=21 cloudDeleted=1 attempted=true
+2026-07-10 23:57:00.760 [I] UploadForegroundService: localDeletionSync | checked=21 cloudDeleted=1
+2026-07-10 23:57:00.761 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:57:00.764 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:57:00.766 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 23:57:06.493 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:57:06.496 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-10 23:57:09.505 [I] UploadForegroundService: handleMediaChange start | lastScan=1783752335237 sinceArg=1783752335237 bucketCount=0 firstBackupSince=0
+2026-07-10 23:57:09.507 [I] MediaStoreScanner: scanImages | since=1783752335237 dateColumn=date_added bucketCount=0 buckets=
+2026-07-10 23:57:09.519 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-10 23:57:09.524 [I] MediaStoreScanner: scanVideos | since=1783752335237 dateColumn=date_added bucketCount=0
+2026-07-10 23:57:09.538 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-10 23:57:09.542 [I] UploadForegroundService: scan complete | items=0
+2026-07-10 23:57:09.545 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783752335237
+2026-07-10 23:57:09.548 [I] LocalDeletionSyncHelper: sync throttled | lastSyncAt=1783753019918
+2026-07-10 23:57:09.548 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-10 23:57:09.549 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-10 23:57:09.556 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-10 23:57:09.559 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-10 23:57:30.058 [I] UploadForegroundService: start requested
+2026-07-10 23:57:30.080 [I] UploadForegroundService: onStartCommand | action=null startId=2
+2026-07-11 00:00:18.486 [I] UploadForegroundService: start requested
+2026-07-11 00:00:18.520 [I] UploadForegroundService: onStartCommand | action=null startId=3

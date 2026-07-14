@@ -5,6 +5,8 @@ import android.net.Uri
 import com.hriyaan.photostorage.b2.S3Uploader
 import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.data.UploadRecord
+import com.hriyaan.photostorage.index.IndexShardManager
+import com.hriyaan.photostorage.worker.IndexSyncDebouncer
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -28,15 +30,20 @@ data class BatchDeletionResult(
 
 class DeletionEngine(
     @Suppress("unused") private val context: Context,
-    private val uploadDao: UploadDao,
+    indexShardManager: IndexShardManager,
     private val s3Uploader: S3Uploader,
     private val galleryRepository: GalleryRepository,
     private val mediaStoreDeleteLauncher: MediaStoreDeleteLauncher
 ) {
 
+    private val uploadDao = UploadDao(indexShardManager)
+
     suspend fun delete(item: GalleryItem, mode: GalleryViewMode): DeletionResult {
         val result = deleteOne(item, mode, batchApproved = null)
-        if (result.changedState) galleryRepository.invalidate()
+        if (result.changedState) {
+            galleryRepository.invalidate()
+            IndexSyncDebouncer.trigger(context)
+        }
         return result
     }
 
@@ -65,6 +72,7 @@ class DeletionEngine(
         }
 
         galleryRepository.invalidate()
+        IndexSyncDebouncer.trigger(context)
 
         val parts = mutableListOf<String>()
         if (succeeded > 0) parts += "$succeeded deleted"
