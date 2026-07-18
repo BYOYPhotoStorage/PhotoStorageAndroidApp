@@ -291,10 +291,19 @@ class FirstBackupActivity : AppCompatActivity() {
         } else {
             val container = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
             }
 
             val recyclerView = RecyclerView(this).apply {
                 layoutManager = LinearLayoutManager(this@FirstBackupActivity)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    0,
+                    1f
+                )
                 adapter = FolderAdapter(
                     allFolders,
                     selectedFolderIds,

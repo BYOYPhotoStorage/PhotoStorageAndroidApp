@@ -8,15 +8,34 @@ import com.hriyaan.photostorage.worker.LocalDeletionPrefs
 
 class PrefsStore(context: Context) : LocalDeletionPrefs {
 
-    private val prefs: SharedPreferences = EncryptedSharedPreferences.create(
-        context.applicationContext,
-        PREFS_FILE,
-        MasterKey.Builder(context.applicationContext)
+    private val prefs: SharedPreferences = createEncryptedPreferences(context.applicationContext)
+
+    private fun createMasterKey(context: Context): MasterKey {
+        return MasterKey.Builder(context)
             .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build(),
-        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-    )
+            .build()
+    }
+
+    private fun createEncryptedPreferences(context: Context): SharedPreferences {
+        return try {
+            EncryptedSharedPreferences.create(
+                context,
+                PREFS_FILE,
+                createMasterKey(context),
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+            )
+        } catch (e: Exception) {
+            context.deleteSharedPreferences(PREFS_FILE)
+            EncryptedSharedPreferences.create(
+                context,
+                PREFS_FILE,
+                createMasterKey(context),
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+            )
+        }
+    }
 
     fun saveCredentials(creds: B2Credentials) {
         prefs.edit()
