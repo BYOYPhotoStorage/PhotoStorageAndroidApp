@@ -12,7 +12,7 @@ Separately, users want a safe way to free up device storage after photos have be
    When enabled, any local deletion of an uploaded photo is also propagated to the cloud: the cloud object, thumbnail, and local SQLite row are immediately and permanently deleted.
 
 2. **Manual "free up device storage" (always available).**  
-   A Settings button lets the user delete **only the local copies** of uploaded photos that are still on the device. The user can choose to include only photos uploaded more than Y days ago (to keep recent photos available for sorting/review). Cloud copies always persist.
+   A Settings button lets the user delete **only the local copies** of uploaded photos that are still on the device. The user can choose to include only photos taken more than Y days ago (to keep recent photos available for sorting/review). Cloud copies always persist.
 
 - Feature B default age filter (`free_up_storage_age_days`): **30 days**.
 
@@ -34,7 +34,7 @@ Add a new section in `SettingsActivity` under **Storage management**.
 | Setting | Type | Default | PrefsStore key |
 |---|---|---|---|
 | Sync local deletions to cloud | Switch | Off | `sync_local_deletions_enabled` |
-| Free up photos uploaded more than X days ago | EditText (int) | 30 | `free_up_storage_age_days` |
+| Free up photos taken more than X days ago | EditText (int) | 30 | `free_up_storage_age_days` |
 | Free up device storage now | Button | — | — |
 
 Int values for Feature B coerced to `0..365`. `0` means "all uploaded photos".
@@ -91,7 +91,7 @@ Settings button flow:
    - `cloudDeletedAt IS NULL`
    - `localPresent = true`
    - `pendingLocalDelete = false`
-   - If `free_up_storage_age_days > 0`: `uploadedAt <= now - days * 86_400_000L`
+   - If `free_up_storage_age_days > 0`: `dateTaken <= now - days * 86_400_000L`
 3. If none, show toast and finish.
 4. Mark returned records as `pendingLocalDelete = true`.
 5. Start `LocalDeleteReviewActivity` with `Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP`.
@@ -102,6 +102,8 @@ Settings button flow:
    - On confirm, deletes local `Uri`s via `MediaStore.createDeleteRequest`.
    - On approval, sets `localPresent = false` and clears `pendingLocalDelete`.
    - Cloud copies remain.
+
+**Note:** the age filter uses `dateTaken` (when the photo was taken), not `uploadedAt`. This keeps deletion/free-up behavior consistent with the sharded index, which partitions records by `dateTaken`.
 
 No DB schema change is needed for this feature because it reuses `pendingLocalDelete`.
 
@@ -124,10 +126,14 @@ fun getLocalPresentUploaded(): List<UploadRecord>
 
 New method for Feature B:
 ```kotlin
-fun getUploadedLocalPresentBefore(uploadedAt: Long): List<UploadRecord>
+fun getUploadedLocalPresentBefore(dateTaken: Long): List<UploadRecord>
 ```
 
-Both return uploaded rows (`status = 'uploaded'`, `cloudDeletedAt IS NULL`) with `localPresent = true` and `pendingLocalDelete = false`.
+Both return uploaded rows (`status = 'uploaded'`, `cloudDeletedAt IS NULL`) with `localPresent = true` and `pendingLocalDelete = false`, ordered by `dateTaken ASC`.
+
+**Note:** all age-based local-delete queries must use `dateTaken` instead of `uploadedAt`. This includes `getEligibleForLocalDelete`, `getOldestUploaded`, and `countUploadsSince` if it is used for the after-count strategy. The `date_taken` column already exists, is `NOT NULL`, and is indexed, so no schema migration is required.
+
+Also update user-facing strings in `strings.xml` and `LocalDeleteReviewActivity` so labels and details refer to when the photo was **taken**, not when it was uploaded.
 
 ## Files to create
 
@@ -173,7 +179,7 @@ Both return uploaded rows (`status = 'uploaded'`, `cloudDeletedAt IS NULL`) with
 - `FreeUpStorageHelperTest`:
   - When no local-present uploaded records, returns failure/empty and does not launch review.
   - When age filter is 0, includes all local-present uploaded records.
-  - When age filter is 30, includes only records with `uploadedAt <= cutoff`.
+  - When age filter is 30, includes only records with `dateTaken <= cutoff`.
   - Excludes records already marked `pendingLocalDelete` by the auto-delete worker.
   - Marks included records as `pendingLocalDelete`.
   - Computes and exposes the total size of the records that will be freed.
@@ -187,11 +193,11 @@ Both return uploaded rows (`status = 'uploaded'`, `cloudDeletedAt IS NULL`) with
    - Wait for the foreground service/MediaStore observer to fire (or trigger `NightlyScanScheduler.runNow`).
    - Verify the cloud object no longer exists in B2, the thumbnail is gone, and the item is gone from the app's cloud gallery.
    - Verify the SQLite row is hard-deleted.
-   - Repeat with a photo uploaded 20 days ago and confirm it is also deleted from cloud.
+   - Repeat with a photo taken 20 days ago and confirm it is also deleted from cloud.
 
 2. **Feature B:**
    - Have 70 recent uploaded photos and 50 old uploaded photos on the device.
-   - Set "Free up photos uploaded more than X days ago" to 30.
+   - Set "Free up photos taken more than X days ago" to 30.
    - Tap **Free up device storage now**.
    - Verify the review screen shows only the 50 old photos.
    - Confirm.

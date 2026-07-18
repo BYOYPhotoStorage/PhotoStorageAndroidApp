@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "e433f6a2f2bbf78a",
+        "id": "abca509323a143a2",
         "type": "tabs",
         "children": [
           {
-            "id": "90901cdc4dfd2e53",
+            "id": "caae473be7da3821",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "specs/upload-architecture-analysis.md",
+                "file": "specs/local-deletion-sync-and-cache-eviction-spec.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "upload-architecture-analysis"
+              "title": "local-deletion-sync-and-cache-eviction-spec"
             }
           }
         ]
@@ -183,10 +183,23 @@
       "bases:Create new base": false
     }
   },
-  "active": "90901cdc4dfd2e53",
+  "active": "cc9e2276f1e17278",
   "lastOpenFiles": [
+    "app/build/intermediates/lint_return_value/debug/lintReportDebug/return-value-debug.txt",
+    "app/build/reports/lint-results-debug.xml",
+    "app/build/intermediates/lint_partial_results/debug/lintAnalyzeDebug/out/lint-partial.xml",
+    "app/build/intermediates/lint_partial_results/debug/lintAnalyzeDebug/out/lint-provisional.xml",
+    "app/build/intermediates/lint_partial_results/debug/lintAnalyzeDebug/out/lint-definite.xml",
+    "app/build/outputs/apk/release/output-metadata.json",
+    "app/build/outputs/apk/release/baselineProfiles/1/app-release-unsigned.dm",
+    "app/build/outputs/apk/release/baselineProfiles/0/app-release-unsigned.dm",
+    "app/build/outputs/apk/release/baselineProfiles/1",
+    "app/build/outputs/apk/release/baselineProfiles/0",
+    "app/build/outputs/apk/release/baselineProfiles",
+    "CLAUDE.md",
+    "specs/local-deletion-sync-and-cache-eviction-spec.md",
+    "specs/upload-architecture-analysis.md",
     "wiki/sources/commit-log.md",
-    "wiki/sources/commit-log.md.tmp.20595.2c3a13bd2a55",
     "wiki/entities/MediaStoreScanner.md",
     "wiki/entities/PhotoBackupApp.md",
     "wiki/entities/DeletionEngine.md",
@@ -207,19 +220,6 @@
     "wiki/concepts/video-support.md",
     "wiki/concepts/share-links.md",
     "wiki/concepts/database-schema.md",
-    "wiki/concepts/deletion-semantics.md",
-    "wiki/concepts/gallery-views.md",
-    "wiki/concepts/upload-architecture.md",
-    "wiki/libraries.md",
-    "wiki/synthesis.md",
-    "wiki/sources",
-    "wiki/entities",
-    "wiki/concepts",
-    "wiki",
-    "app/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes/META-INF/app.kotlin_module",
-    "app/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes/com/hriyaan/photostorage/ui/ShareLinkDialogKt$findItemById$1.class",
-    "app/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes/com/hriyaan/photostorage/ui/ShareLinkDialogKt.class",
-    "app/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes/com/hriyaan/photostorage/ui/ShareLinkDialog$Companion.class",
-    "app/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes/com/hriyaan/photostorage/ui/ShareLinkDialog$onCreateGalleryLink$1.class"
+    "wiki/concepts/deletion-semantics.md"
   ]
 }

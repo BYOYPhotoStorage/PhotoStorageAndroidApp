@@ -16,6 +16,7 @@ import java.util.concurrent.TimeUnit
 object IndexSyncScheduler {
     private const val PERIODIC_NAME = "index_sync_nightly"
     private const val ONE_SHOT_NAME = "index_sync_now"
+    private const val DEBOUNCE_MS = 10_000L
 
     fun schedule(context: Context) {
         val initialDelayMs = msUntilNext(localHour = 3, localMinute = 0)
@@ -41,6 +42,18 @@ object IndexSyncScheduler {
 
     fun runNow(context: Context) {
         val request = OneTimeWorkRequestBuilder<IndexSyncWorker>()
+            .setConstraints(buildConstraints(context))
+            .build()
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            ONE_SHOT_NAME,
+            ExistingWorkPolicy.REPLACE,
+            request
+        )
+    }
+
+    fun scheduleDebounced(context: Context) {
+        val request = OneTimeWorkRequestBuilder<IndexSyncWorker>()
+            .setInitialDelay(DEBOUNCE_MS, TimeUnit.MILLISECONDS)
             .setConstraints(buildConstraints(context))
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork(

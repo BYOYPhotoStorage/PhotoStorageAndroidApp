@@ -18,118 +18,139 @@ import com.hriyaan.photostorage.data.FileLogger
 import com.hriyaan.photostorage.data.PrefsStore
 import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.data.UploadRecord
+import com.hriyaan.photostorage.index.IndexShardManager
 import com.hriyaan.photostorage.media.Transcoder
 import com.hriyaan.photostorage.notification.NotificationChannels
 import com.hriyaan.photostorage.notification.UploadNotificationManager
 import com.hriyaan.photostorage.thumbnail.ThumbnailGen
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.io.File
 import java.io.IOException
+import java.net.ConnectException
+import java.net.NoRouteToHostException
+import java.net.PortUnreachableException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 import java.util.Calendar
 import kotlin.math.pow
 
 @SuppressLint("MissingPermission", "NotificationPermission")
 class UploadWorker(
     private val context: Context,
-    private val uploadDao: UploadDao,
+    private val indexShardManager: IndexShardManager,
     private val s3Uploader: S3Uploader,
     private val thumbnailGen: ThumbnailGen,
     private val notificationManager: UploadNotificationManager
 ) {
 
     private val prefsStore = PrefsStore(context)
+    private val uploadDao = UploadDao(indexShardManager)
     private val galleryRepository = (context.applicationContext as PhotoBackupApp).galleryRepository
 
     suspend fun processQueue() {
-        val logger = FileLogger.getInstance(context)
-        val now = System.currentTimeMillis()
-        val mode = prefsStore.getUploadMode()
-        val gate = UploadModeGate(context, prefsStore)
-        val decision = if (mode == UploadModeGate.MODE_SCHEDULED && isInNightlyWindow(now)) {
-            UploadModeGate.Decision.UploadNow
-        } else {
-            gate.decide(now)
-        }
-
-        logger.i(TAG, "processQueue start | mode=$mode decision=${decision.javaClass.simpleName}")
-
-        if (decision is UploadModeGate.Decision.Defer) {
-            val pendingCount = uploadDao.getPendingQueue().size + uploadDao.getFailedRetryable().size
-            logger.i(TAG, "processQueue deferred | reason=${decision.reason} pending=$pendingCount")
-            showDeferredNotification(decision.reason, pendingCount)
-            return
-        }
-
-        val selectedBuckets = prefsStore.getEffectiveBucketIds()
-        val pending = uploadDao.getPendingQueue()
-        val retryable = uploadDao.getFailedRetryable()
-        val allQueue = (pending + retryable).sortedBy { it.createdAt }
-
-        val queue = if (selectedBuckets.isEmpty()) {
-            allQueue
-        } else {
-            allQueue.filter { it.bucketId in selectedBuckets }
-        }
-        val skipped = allQueue.size - queue.size
-
-        logger.i(TAG, "processQueue queue | pending=${pending.size} retryable=${retryable.size} total=${allQueue.size} afterBucketFilter=${queue.size} skipped=$skipped")
-
-        if (queue.isEmpty()) {
-            notificationManager.cancelProgressNotification()
-            val notification = notificationManager.buildForegroundNotification(0)
-            NotificationManagerCompat.from(context)
-                .notify(UploadNotificationManager.ID_FOREGROUND, notification)
-            return
-        }
-
-        val total = queue.size
-        var successCount = 0
-        var permanentFailureCount = 0
-
-        notificationManager.showProgressNotification(0, total)
-
-        for ((index, record) in queue.withIndex()) {
-            val current = index + 1
-            val remaining = total - current + 1
-            val foregroundNotification = notificationManager.buildForegroundNotification(remaining)
-            NotificationManagerCompat.from(context)
-                .notify(UploadNotificationManager.ID_FOREGROUND, foregroundNotification)
-            notificationManager.showProgressNotification(current, total)
-
-            logger.i(TAG, "processRecord start [$current/$total] | id=${record.id} filename=${record.filename} type=${record.mediaType} status=${record.status} retry=${record.retryCount}")
-            uploadDao.updateStatus(record.id, UploadDao.STATUS_UPLOADING)
-            galleryRepository.invalidate()
-
-            val wasAlreadyPermanent = record.status == UploadDao.STATUS_PERMANENTLY_FAILED
-            val willBecomePermanent = record.retryCount >= 4
-
-            val result = processSingle(record)
-            if (result.isSuccess) {
-                successCount++
-                logger.i(TAG, "processRecord success [$current/$total] | id=${record.id} filename=${record.filename}")
+        processQueueMutex.withLock {
+            val logger = FileLogger.getInstance(context)
+            val now = System.currentTimeMillis()
+            val mode = prefsStore.getUploadMode()
+            val gate = UploadModeGate(context, prefsStore)
+            val decision = if (mode == UploadModeGate.MODE_SCHEDULED && isInNightlyWindow(now)) {
+                UploadModeGate.Decision.UploadNow
             } else {
-                val ex = result.exceptionOrNull()
-                val errorCode = (ex as? S3Exception)?.sdkErrorMetadata?.errorCode
-                val isAuthFailure = ex is S3Exception && errorCode in AUTH_ERROR_CODES
-                logger.e(TAG, "processRecord failed [$current/$total] | id=${record.id} filename=${record.filename} error=${ex?.javaClass?.simpleName} code=$errorCode msg=${ex?.message}")
-                if (!wasAlreadyPermanent && (isAuthFailure || willBecomePermanent)) {
-                    permanentFailureCount++
+                gate.decide(now)
+            }
+
+            logger.i(TAG, "processQueue start | mode=$mode decision=${decision.javaClass.simpleName}")
+
+            if (decision is UploadModeGate.Decision.Defer) {
+                val pendingCount = uploadDao.getPendingQueue().size + uploadDao.getFailedRetryable().size
+                logger.i(TAG, "processQueue deferred | reason=${decision.reason} pending=$pendingCount")
+                showDeferredNotification(decision.reason, pendingCount)
+                return@withLock
+            }
+
+            val selectedBuckets = prefsStore.getEffectiveBucketIds()
+            val pending = uploadDao.getPendingQueue()
+            val retryable = uploadDao.getFailedRetryable()
+            val allQueue = (pending + retryable).sortedBy { it.createdAt }
+
+            val queue = if (selectedBuckets.isEmpty()) {
+                allQueue
+            } else {
+                allQueue.filter { it.bucketId in selectedBuckets }
+            }
+            val skipped = allQueue.size - queue.size
+
+            logger.i(TAG, "processQueue queue | pending=${pending.size} retryable=${retryable.size} total=${allQueue.size} afterBucketFilter=${queue.size} skipped=$skipped")
+
+            if (queue.isEmpty()) {
+                notificationManager.cancelProgressNotification()
+                val notification = notificationManager.buildForegroundNotification(0)
+                NotificationManagerCompat.from(context)
+                    .notify(UploadNotificationManager.ID_FOREGROUND, notification)
+                return@withLock
+            }
+
+            val total = queue.size
+            var successCount = 0
+            var permanentFailureCount = 0
+
+            notificationManager.showProgressNotification(0, total)
+
+            for ((index, record) in queue.withIndex()) {
+                val current = index + 1
+                val remaining = total - current + 1
+                val foregroundNotification = notificationManager.buildForegroundNotification(remaining)
+                NotificationManagerCompat.from(context)
+                    .notify(UploadNotificationManager.ID_FOREGROUND, foregroundNotification)
+                notificationManager.showProgressNotification(current, total)
+
+                logger.i(TAG, "processRecord start [$current/$total] | id=${record.id} filename=${record.filename} type=${record.mediaType} status=${record.status} retry=${record.retryCount}")
+                uploadDao.updateStatus(record.id, UploadDao.STATUS_UPLOADING)
+                galleryRepository.invalidate()
+
+                val wasAlreadyPermanent = record.status == UploadDao.STATUS_PERMANENTLY_FAILED
+                val willBecomePermanent = record.retryCount >= 4
+
+                val result = processSingle(record)
+                if (result.isSuccess) {
+                    successCount++
+                    logger.i(TAG, "processRecord success [$current/$total] | id=${record.id} filename=${record.filename}")
+                } else {
+                    val ex = result.exceptionOrNull()
+                    val errorCode = (ex as? S3Exception)?.sdkErrorMetadata?.errorCode
+                    val isAuthFailure = ex is S3Exception && errorCode in AUTH_ERROR_CODES
+                    logger.e(TAG, "processRecord failed [$current/$total] | id=${record.id} filename=${record.filename} error=${ex?.javaClass?.simpleName} code=$errorCode msg=${ex?.message}")
+                    if (!wasAlreadyPermanent && (isAuthFailure || willBecomePermanent)) {
+                        permanentFailureCount++
+                    }
                 }
             }
-        }
 
-        logger.i(TAG, "processQueue end | success=$successCount permanentFail=$permanentFailureCount")
-        if (successCount > 0) {
-            notificationManager.showCompletionNotification(successCount)
-        }
-        if (permanentFailureCount > 0) {
-            notificationManager.showPermanentFailureNotification(permanentFailureCount)
-        }
-        notificationManager.cancelProgressNotification()
+            logger.i(TAG, "processQueue end | success=$successCount permanentFail=$permanentFailureCount")
+            if (successCount > 0) {
+                notificationManager.showCompletionNotification(successCount)
+            }
+            if (permanentFailureCount > 0) {
+                notificationManager.showPermanentFailureNotification(permanentFailureCount)
+            }
+            notificationManager.cancelProgressNotification()
 
-        val remainingPending = uploadDao.getPendingQueue().size + uploadDao.getFailedRetryable().size
-        val finalNotification = notificationManager.buildForegroundNotification(remainingPending)
-        NotificationManagerCompat.from(context)
-            .notify(UploadNotificationManager.ID_FOREGROUND, finalNotification)
+            val remainingPending = uploadDao.getPendingQueue().size + uploadDao.getFailedRetryable().size
+            val finalNotification = notificationManager.buildForegroundNotification(remainingPending)
+            NotificationManagerCompat.from(context)
+                .notify(UploadNotificationManager.ID_FOREGROUND, finalNotification)
+
+            IndexSyncDebouncer.trigger(context)
+
+            if (!prefsStore.isInitialBacklogCompleted() && remainingPending == 0) {
+                prefsStore.setInitialBacklogCompleted(true)
+                indexShardManager.rotateIfNeeded()
+                ArchiveShardSyncScheduler.scheduleNow(context)
+            } else if (prefsStore.isInitialBacklogCompleted()) {
+                indexShardManager.rotateIfNeeded()
+            }
+        }
     }
 
     suspend fun processSingle(record: UploadRecord): Result<Unit> {
@@ -145,7 +166,7 @@ class UploadWorker(
             Uri.parse(record.localUri)
         } catch (e: Exception) {
             logger.e(TAG, "processPhotoRecord invalid URI | id=${record.id} uri=${record.localUri}")
-            markFailed(record)
+            markFailed(record, e)
             return Result.failure(e)
         }
 
@@ -153,16 +174,16 @@ class UploadWorker(
             context.contentResolver.openInputStream(uri)
         } catch (e: SecurityException) {
             logger.e(TAG, "processPhotoRecord security denied | id=${record.id} uri=$uri")
-            markFailed(record)
+            markFailed(record, e)
             return Result.failure(e)
         } catch (e: Exception) {
             logger.e(TAG, "processPhotoRecord open failed | id=${record.id} uri=$uri error=${e.message}")
-            markFailed(record)
+            markFailed(record, e)
             return Result.failure(e)
         } ?: run {
             val e = IllegalStateException("Could not open input stream for $uri")
             logger.e(TAG, "processPhotoRecord no stream | id=${record.id} uri=$uri")
-            markFailed(record)
+            markFailed(record, e)
             return Result.failure(e)
         }
 
@@ -170,7 +191,7 @@ class UploadWorker(
             inputStream.use { it.readBytes() }
         } catch (e: Exception) {
             logger.e(TAG, "processPhotoRecord read failed | id=${record.id} uri=$uri error=${e.message}")
-            markFailed(record)
+            markFailed(record, e)
             return Result.failure(e)
         }
 
@@ -202,7 +223,7 @@ class UploadWorker(
             handleS3Exception(record, e)
         } catch (e: Exception) {
             logger.e(TAG, "processPhotoRecord upload failed | id=${record.id} key=$photoKey error=${e.message}")
-            markFailed(record)
+            markFailed(record, e)
             Result.failure(e)
         }
     }
@@ -213,7 +234,7 @@ class UploadWorker(
             Uri.parse(record.localUri)
         } catch (e: Exception) {
             logger.e(TAG, "processVideoRecord invalid URI | id=${record.id} uri=${record.localUri}")
-            markFailed(record)
+            markFailed(record, e)
             return Result.failure(e)
         }
 
@@ -294,7 +315,7 @@ class UploadWorker(
             handleS3Exception(record, e)
         } catch (e: Exception) {
             logger.e(TAG, "processVideoRecord failed | id=${record.id} key=$uploadedKey error=${e.message}")
-            markFailed(record)
+            markFailed(record, e)
             Result.failure(e)
         } finally {
             runCatching { transcodedFile?.delete() }
@@ -313,7 +334,7 @@ class UploadWorker(
             Result.failure(e)
         } else {
             logger.w(TAG, "handleS3Exception retryable | id=${record.id} code=$errorCode retry=${record.retryCount + 1}")
-            markFailed(record)
+            markFailed(record, e)
             Result.failure(e)
         }
     }
@@ -372,8 +393,19 @@ class UploadWorker(
             .notify(UploadNotificationManager.ID_FOREGROUND, notification)
     }
 
-    private fun markFailed(record: UploadRecord) {
+    private fun markFailed(record: UploadRecord, error: Throwable? = null) {
         val logger = FileLogger.getInstance(context)
+        if (isNetworkUnavailableError(error)) {
+            logger.w(TAG, "markFailed | id=${record.id} filename=${record.filename} network unavailable, preserving retryCount=${record.retryCount}")
+            val nextRetry = System.currentTimeMillis() + NETWORK_ERROR_RETRY_DELAY_MS
+            uploadDao.updateRetry(record.id, record.retryCount, nextRetry)
+            uploadDao.updateStatus(record.id, UploadDao.STATUS_FAILED)
+            galleryRepository.invalidate()
+            if (prefsStore.getUploadMode() != UploadModeGate.MODE_SCHEDULED) {
+                UploadRetryScheduler.schedule(context)
+            }
+            return
+        }
         val newRetryCount = record.retryCount + 1
         if (newRetryCount >= 5) {
             logger.w(TAG, "markFailed | id=${record.id} filename=${record.filename} retryCount=$newRetryCount -> permanently_failed")
@@ -386,10 +418,30 @@ class UploadWorker(
             uploadDao.updateStatus(record.id, UploadDao.STATUS_FAILED)
         }
         galleryRepository.invalidate()
+        if (prefsStore.getUploadMode() != UploadModeGate.MODE_SCHEDULED) {
+            UploadRetryScheduler.schedule(context)
+        }
+    }
+
+    private fun isNetworkUnavailableError(error: Throwable?): Boolean {
+        var current = error
+        while (current != null) {
+            when (current) {
+                is UnknownHostException,
+                is SocketTimeoutException,
+                is ConnectException,
+                is NoRouteToHostException,
+                is PortUnreachableException -> return true
+            }
+            current = current.cause
+        }
+        return false
     }
 
     companion object {
+        private val processQueueMutex = Mutex()
         private const val TAG = "UploadWorker"
+        private const val NETWORK_ERROR_RETRY_DELAY_MS = 30_000L
 
         private const val QUALITY_ORIGINAL = "original"
         private const val QUALITY_COMPRESSED = "compressed"

@@ -1,0 +1,26 @@
+07-10 22:59:05.103  7580  7580 I VRI[GalleryActivity]@3b5d619: Creating new active sync group VRI[GalleryActivity]@3b5d619#21
+07-10 22:59:05.122  7580  7650 I VRI[GalleryActivity]@3b5d619: Setting up sync and frameCommitCallback
+07-10 22:59:16.569  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: Creating new active sync group VRI[PopupWindow:c204ff4]@d9da992#23
+07-10 22:59:16.572  7580  7648 I VRI[PopupWindow:c204ff4]@d9da992: Setting up sync and frameCommitCallback
+07-10 22:59:16.579  7580  7580 I VRI[PopupWindow:c204ff4]@d9da992: Creating new active sync group VRI[PopupWindow:c204ff4]@d9da992#25
+07-10 22:59:16.580  7580  7650 I VRI[PopupWindow:c204ff4]@d9da992: Setting up sync and frameCommitCallback
+07-10 22:59:17.942  7580  7580 I VRI[SettingsActivity]@d2bbefb: Creating new active sync group VRI[SettingsActivity]@d2bbefb#27
+07-10 22:59:17.952  7580  7650 I VRI[SettingsActivity]@d2bbefb: Setting up sync and frameCommitCallback
+07-10 22:59:24.332  7580  7580 I VRI[SettingsActivity]@f33a850: Creating new active sync group VRI[SettingsActivity]@f33a850#29
+07-10 22:59:24.336  7580  7648 I VRI[SettingsActivity]@f33a850: Setting up sync and frameCommitCallback
+07-10 23:03:10.228  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#31
+07-10 23:03:10.250  7580  7648 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:33:29.412  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#33
+07-10 23:33:29.446  7580  7650 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:33:48.862  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#35
+07-10 23:33:48.879  7580  7648 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:33:48.909  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#37
+07-10 23:33:48.910  7580  7650 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:41:30.724  7580  7580 I VRI[DetailActivity]@a4865e2: Creating new active sync group VRI[DetailActivity]@a4865e2#39
+07-10 23:41:30.727  7580  7648 I VRI[DetailActivity]@a4865e2: Setting up sync and frameCommitCallback
+07-10 23:43:13.622  7580  7580 I VRI[DetailActivity]@a4865e2: Creating new active sync group VRI[DetailActivity]@a4865e2#41
+07-10 23:43:13.626  7580  7648 I VRI[DetailActivity]@a4865e2: Setting up sync and frameCommitCallback
+07-10 23:43:14.598  7580  7580 I VRI[GalleryActivity]@777b664: Creating new active sync group VRI[GalleryActivity]@777b664#43
+07-10 23:43:14.617  7580  7650 I VRI[GalleryActivity]@777b664: Setting up sync and frameCommitCallback
+07-10 23:45:59.903  7580  7580 I VRI[GalleryActivity]@cecd83b: Creating new active sync group VRI[GalleryActivity]@cecd83b#45
+07-10 23:45:59.923  7580  7648 I VRI[GalleryActivity]@cecd83b: Setting up sync and frameCommitCallback

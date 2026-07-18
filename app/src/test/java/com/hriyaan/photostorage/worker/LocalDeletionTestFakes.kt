@@ -55,8 +55,8 @@ class FakeLocalDeletionDao : LocalDeletionDao {
     override fun hardDelete(id: Long): Int =
         if (records.removeAll { it.id == id }) 1 else 0
 
-    override fun getUploadedLocalPresentBefore(uploadedAt: Long): List<UploadRecord> =
-        getLocalPresentUploaded().filter { it.uploadedAt != null && it.uploadedAt <= uploadedAt }
+    override fun getUploadedLocalPresentBefore(dateTaken: Long): List<UploadRecord> =
+        getLocalPresentUploaded().filter { it.dateTaken <= dateTaken }
 
     override fun markPendingLocalDelete(ids: List<Long>): Int {
         var affected = 0
@@ -69,6 +69,11 @@ class FakeLocalDeletionDao : LocalDeletionDao {
         }
         return affected
     }
+
+    override fun getPendingLocalDelete(): List<UploadRecord> =
+        records.filter {
+            it.status == UploadDao.STATUS_UPLOADED && it.pendingLocalDelete
+        }
 }
 
 class FakeCloudObjectDeleter : CloudObjectDeleter {

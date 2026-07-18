@@ -22,13 +22,15 @@ class NightlyScanWorker(context: Context, params: WorkerParameters) : CoroutineW
 
     override suspend fun doWork(): Result {
         val app = applicationContext as PhotoBackupApp
-        val uploadDao = app.uploadDatabase.dao
+        val indexShardManager = app.indexShardManager
+        indexShardManager.loadAllArchives()
+        val uploadDao = UploadDao(indexShardManager)
         val prefsStore = app.prefsStore
         val scanner = MediaStoreScanner(applicationContext)
         val duplicateDetector = DuplicateDetector(applicationContext, uploadDao)
         val logger = FileLogger.getInstance(applicationContext)
 
-        val deletedPhotoDao = app.uploadDatabase.deletedPhotoDao
+        val deletedPhotoDao = app.metadataDatabase.deletedPhotoDao
 
         val s3Uploader = prefsStore.getCredentials()?.let { creds ->
             try {
@@ -89,11 +91,12 @@ class NightlyScanWorker(context: Context, params: WorkerParameters) : CoroutineW
         logger.i(TAG, "enqueue complete | enqueued=$enqueuedCount duplicates=$duplicateCount outOfScope=$outOfScope")
 
         if (enqueuedCount > 0) {
+            IndexSyncDebouncer.trigger(applicationContext)
             val uploader = s3Uploader
             if (uploader != null) {
                 val worker = UploadWorker(
                     applicationContext,
-                    uploadDao,
+                    indexShardManager,
                     uploader,
                     ThumbnailGen(applicationContext),
                     UploadNotificationManager(applicationContext)
@@ -108,21 +111,26 @@ class NightlyScanWorker(context: Context, params: WorkerParameters) : CoroutineW
         val uploader = s3Uploader
         if (uploader != null) {
             try {
-                val stats = LocalDeletionSyncHelper.sync(applicationContext, prefsStore, uploadDao, deletedPhotoDao, uploader)
+                val stats = LocalDeletionSyncHelper.sync(applicationContext, prefsStore, indexShardManager, deletedPhotoDao, uploader)
                 logger.i(TAG, "localDeletionSync | checked=${stats.checked} cloudDeleted=${stats.cloudDeleted}")
+                if (stats.cloudDeleted > 0) {
+                    IndexSyncDebouncer.trigger(applicationContext)
+                    MetadataSyncDebouncer.trigger(applicationContext)
+                }
             } catch (e: Exception) {
                 logger.e(TAG, "localDeletionSync failed", e)
             }
         }
 
-        val restoredCount = RestoreDetectionHelper.checkRestored(applicationContext, uploadDao, deletedPhotoDao, logger)
+        val restoredCount = RestoreDetectionHelper.checkRestored(applicationContext, indexShardManager, deletedPhotoDao, logger)
         if (restoredCount > 0) {
             logger.i(TAG, "restored photos | count=$restoredCount")
+            IndexSyncDebouncer.trigger(applicationContext)
             val uploader = s3Uploader
             if (uploader != null) {
                 val worker = UploadWorker(
                     applicationContext,
-                    uploadDao,
+                    indexShardManager,
                     uploader,
                     ThumbnailGen(applicationContext),
                     UploadNotificationManager(applicationContext)

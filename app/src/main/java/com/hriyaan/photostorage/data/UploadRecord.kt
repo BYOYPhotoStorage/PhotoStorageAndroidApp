@@ -20,5 +20,6 @@ data class UploadRecord(
     val originalPathB2: String? = null,
     val pendingLocalDelete: Boolean = false,
     val compressed: Boolean = false,
-    val bucketId: String? = null
+    val bucketId: String? = null,
+    val shardName: String? = null
 )

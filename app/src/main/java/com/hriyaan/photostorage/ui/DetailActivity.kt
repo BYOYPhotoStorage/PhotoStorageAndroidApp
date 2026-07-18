@@ -70,7 +70,7 @@ class DetailActivity : AppCompatActivity() {
         val cacheManager = CloudAssetCacheManager(
             context = this,
             s3Uploader = uploader,
-            dao = app.uploadDatabase.cloudAssetCacheDao,
+            dao = app.metadataDatabase.cloudAssetCacheDao,
             config = CloudAssetCacheConfig(
                 maxSizeBytes = prefsStore.getCloudAssetCacheSizeMb() * 1024L * 1024L
             ),

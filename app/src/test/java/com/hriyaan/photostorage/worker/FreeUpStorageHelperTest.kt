@@ -31,8 +31,8 @@ class FreeUpStorageHelperTest {
         val now = System.currentTimeMillis()
         val prefs = FakeLocalDeletionPrefs().apply { ageDays = 0 }
         val dao = FakeLocalDeletionDao().apply {
-            insert(uploadedRecord(uploadedAt = now - 1_000L))
-            insert(uploadedRecord(uploadedAt = now - 10_000_000_000L))
+            insert(uploadedRecord(dateTaken = now - 1_000L))
+            insert(uploadedRecord(dateTaken = now - 10_000_000_000L))
         }
         var reviewStarted = false
 
@@ -54,8 +54,8 @@ class FreeUpStorageHelperTest {
         val now = System.currentTimeMillis()
         val prefs = FakeLocalDeletionPrefs().apply { ageDays = 30 }
         val dao = FakeLocalDeletionDao().apply {
-            insert(uploadedRecord(uploadedAt = now - 31L * 86_400_000L))
-            insert(uploadedRecord(uploadedAt = now - 29L * 86_400_000L))
+            insert(uploadedRecord(dateTaken = now - 31L * 86_400_000L))
+            insert(uploadedRecord(dateTaken = now - 29L * 86_400_000L))
         }
         var reviewStarted = false
 
@@ -73,12 +73,12 @@ class FreeUpStorageHelperTest {
     }
 
     @Test
-    fun `launchReview excludes records already pending local delete`() = runBlocking {
+    fun `launchReview shows existing pending local delete records`() = runBlocking {
         val now = System.currentTimeMillis()
         val prefs = FakeLocalDeletionPrefs().apply { ageDays = 0 }
         val dao = FakeLocalDeletionDao().apply {
-            insert(uploadedRecord(uploadedAt = now - 1_000L))
-            insert(uploadedRecord(uploadedAt = now - 2_000L, pendingLocalDelete = true))
+            insert(uploadedRecord(dateTaken = now - 1_000L))
+            insert(uploadedRecord(dateTaken = now - 2_000L, pendingLocalDelete = true))
         }
         var reviewStarted = false
 
@@ -91,7 +91,8 @@ class FreeUpStorageHelperTest {
 
         assertTrue(result.isSuccess)
         assertEquals(1, result.getOrNull())
-        assertEquals(2, dao.all().count { it.pendingLocalDelete })
+        assertEquals(true, reviewStarted)
+        assertEquals(1, dao.all().count { it.pendingLocalDelete })
     }
 
     @Test
@@ -99,8 +100,8 @@ class FreeUpStorageHelperTest {
         val now = System.currentTimeMillis()
         val prefs = FakeLocalDeletionPrefs().apply { ageDays = 0 }
         val dao = FakeLocalDeletionDao().apply {
-            insert(uploadedRecord(uploadedAt = now - 1_000L))
-            insert(uploadedRecord(uploadedAt = now - 2_000L))
+            insert(uploadedRecord(dateTaken = now - 1_000L))
+            insert(uploadedRecord(dateTaken = now - 2_000L))
         }
 
         FreeUpStorageHelper.launchReview(
@@ -118,8 +119,8 @@ class FreeUpStorageHelperTest {
         val now = System.currentTimeMillis()
         val prefs = FakeLocalDeletionPrefs().apply { ageDays = 0 }
         val dao = FakeLocalDeletionDao().apply {
-            insert(uploadedRecord(uploadedAt = now - 1_000L, size = 1_000L))
-            insert(uploadedRecord(uploadedAt = now - 2_000L, size = 2_500L))
+            insert(uploadedRecord(dateTaken = now - 1_000L, size = 1_000L))
+            insert(uploadedRecord(dateTaken = now - 2_000L, size = 2_500L))
         }
 
         FreeUpStorageHelper.launchReview(
@@ -138,7 +139,7 @@ class FreeUpStorageHelperTest {
         val now = System.currentTimeMillis()
         val prefs = FakeLocalDeletionPrefs().apply { ageDays = 0 }
         val dao = FakeLocalDeletionDao().apply {
-            insert(uploadedRecord(uploadedAt = now - 1_000L))
+            insert(uploadedRecord(dateTaken = now - 1_000L))
         }
         var startCount = 0
 
@@ -153,18 +154,18 @@ class FreeUpStorageHelperTest {
     }
 
     private fun uploadedRecord(
-        uploadedAt: Long,
+        dateTaken: Long,
         size: Long = 1_000_000L,
         pendingLocalDelete: Boolean = false
     ): UploadRecord = UploadRecord(
         localUri = "content://test",
         filename = "test.jpg",
         size = size,
-        dateTaken = System.currentTimeMillis(),
+        dateTaken = dateTaken,
         photoB2Path = null,
         thumbnailB2Path = null,
         status = UploadDao.STATUS_UPLOADED,
-        uploadedAt = uploadedAt,
+        uploadedAt = System.currentTimeMillis(),
         pendingLocalDelete = pendingLocalDelete
     )
 }

@@ -9,6 +9,7 @@ import android.provider.Settings
 import android.text.format.DateUtils
 import android.util.Log
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.CompoundButton
 import android.widget.EditText
@@ -17,6 +18,7 @@ import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import kotlin.math.max
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -29,6 +31,7 @@ import com.hriyaan.photostorage.data.FileLogger
 import com.hriyaan.photostorage.data.MediaStoreQuery
 import com.hriyaan.photostorage.data.PhotoFolder
 import com.hriyaan.photostorage.data.PrefsStore
+import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.recovery.IndexRecoveryActivity
 import com.hriyaan.photostorage.service.UploadForegroundService
 import com.hriyaan.photostorage.util.FolderChangeHelper
@@ -94,6 +97,10 @@ class SettingsActivity : AppCompatActivity() {
         updateBackupFoldersValue()
         findViewById<Switch>(R.id.switch_sync_local_deletions).isChecked = prefs.isSyncLocalDeletionsEnabled()
         findViewById<EditText>(R.id.edit_free_up_age_days).setText(prefs.getFreeUpStorageAgeDays().toString())
+        findViewById<EditText>(R.id.edit_index_active_target).setText(prefs.getIndexShardActiveTarget().toString())
+        findViewById<EditText>(R.id.edit_index_archive_limit).setText(prefs.getIndexShardArchiveLimit().toString())
+        findViewById<EditText>(R.id.edit_index_rotation_threshold).setText(prefs.getIndexShardRotationThreshold().toString())
+        findViewById<EditText>(R.id.edit_index_min_photos).setText(prefs.getIndexSyncMinPhotos().toString())
         updateDeleteStrategyValue()
         updateVideoQualityValue()
         updateVideoResolutionValue()
@@ -262,7 +269,7 @@ class SettingsActivity : AppCompatActivity() {
             } else 0
             val removeCount = if (changes.removed.isNotEmpty()) {
                 withContext(Dispatchers.IO) {
-                    app.uploadDatabase.dao.countUploadedByBucketIds(changes.removed)
+                    UploadDao(app.indexShardManager).countUploadedByBucketIds(changes.removed)
                 }
             } else 0
 
@@ -300,7 +307,7 @@ class SettingsActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             withContext(Dispatchers.IO) {
-                app.uploadDatabase.dao.clearPendingQueue()
+                UploadDao(app.indexShardManager).clearPendingQueue()
             }
             app.galleryRepository.invalidate()
             refreshAll()
@@ -495,7 +502,7 @@ class SettingsActivity : AppCompatActivity() {
             if (!prefs.isAutoUploadEnabled()) return@setOnClickListener
             lifecycleScope.launch {
                 val result = withContext(Dispatchers.IO) {
-                    FreeUpStorageHelper.launchReview(this@SettingsActivity, prefs, app.uploadDatabase.dao)
+                    FreeUpStorageHelper.launchReview(this@SettingsActivity, prefs, app.indexShardManager)
                 }
                 result.fold(
                     onSuccess = { count ->
@@ -596,6 +603,42 @@ class SettingsActivity : AppCompatActivity() {
                 Intent(this, IndexRecoveryActivity::class.java)
                     .putExtra(IndexRecoveryActivity.EXTRA_FORCE_RESTORE_PROMPT, true)
             )
+        }
+
+        bindShardEdit(R.id.edit_index_active_target, 30, 50_000) {
+            prefs.setIndexShardActiveTarget(it)
+            prefs.setIndexShardRotationThreshold(prefs.getIndexShardRotationThreshold())
+            findViewById<EditText>(R.id.edit_index_rotation_threshold)
+                .setText(prefs.getIndexShardRotationThreshold().toString())
+        }
+        bindShardEdit(R.id.edit_index_archive_limit, 45, 50_000) {
+            prefs.setIndexShardArchiveLimit(it)
+        }
+        bindShardEdit(R.id.edit_index_rotation_threshold, max(50, prefs.getIndexShardActiveTarget() + 1), 100_000) {
+            prefs.setIndexShardRotationThreshold(it)
+        }
+        bindShardEdit(R.id.edit_index_min_photos, 1, 1_000) {
+            prefs.setIndexSyncMinPhotos(it)
+        }
+    }
+
+    private fun bindShardEdit(viewId: Int, min: Int, max: Int, onSave: (Int) -> Unit) {
+        val edit = findViewById<EditText>(viewId)
+        val saveAndDisplay = {
+            val value = edit.text.toString().toIntOrNull()?.coerceIn(min, max) ?: min
+            onSave(value)
+            edit.setText(value.toString())
+        }
+        edit.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) saveAndDisplay()
+        }
+        edit.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                saveAndDisplay()
+                true
+            } else {
+                false
+            }
         }
     }
 

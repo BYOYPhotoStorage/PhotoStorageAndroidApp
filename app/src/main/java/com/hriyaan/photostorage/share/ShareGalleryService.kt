@@ -7,16 +7,21 @@ import com.hriyaan.photostorage.data.ShareGalleryDao
 import com.hriyaan.photostorage.data.ShareGalleryRecord
 import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.gallery.GalleryItem
+import com.hriyaan.photostorage.index.IndexShardManager
+import com.hriyaan.photostorage.worker.MetadataSyncDebouncer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
 class ShareGalleryService(
+    private val context: android.content.Context,
     private val s3Uploader: S3Uploader,
     private val shareGalleryDao: ShareGalleryDao,
-    private val uploadDao: UploadDao,
+    private val indexShardManager: IndexShardManager,
     private val htmlGenerator: ShareGalleryHtmlGenerator
 ) {
+
+    private val uploadDao = UploadDao(indexShardManager)
 
     suspend fun createGalleryLink(items: List<GalleryItem>, ttl: ShareLinkTtl): Result<ShareGalleryRecord> =
         withContext(Dispatchers.IO) {
@@ -33,9 +38,16 @@ class ShareGalleryService(
                     is GalleryItem.LocalOnly -> continue
                 }
 
-                val photoPath = record.photoB2Path ?: continue
-                val thumbnailPath = record.thumbnailB2Path ?: continue
-                val mediaType = record.mediaType
+                val loadedRecord = if (record.shardName == null || record.shardName == "active.sqlite") {
+                    record
+                } else {
+                    indexShardManager.ensureArchiveLoaded(record.dateTaken)
+                    uploadDao.getById(record.id) ?: record
+                }
+
+                val photoPath = loadedRecord.photoB2Path ?: continue
+                val thumbnailPath = loadedRecord.thumbnailB2Path ?: continue
+                val mediaType = loadedRecord.mediaType
 
                 val fullUrl = s3Uploader.presignGetUrl(photoPath, ttl.seconds).getOrElse {
                     return@withContext Result.failure(it)
@@ -45,7 +57,7 @@ class ShareGalleryService(
                 }
 
                 shareItems += GalleryShareItem(
-                    filename = record.filename,
+                    filename = loadedRecord.filename,
                     mediaType = mediaType,
                     thumbnailUrl = thumbUrl,
                     fullUrl = fullUrl
@@ -83,6 +95,7 @@ class ShareGalleryService(
             )
 
             val newId = shareGalleryDao.insert(record)
+            MetadataSyncDebouncer.trigger(context)
             Result.success(record.copy(id = newId))
         }
 

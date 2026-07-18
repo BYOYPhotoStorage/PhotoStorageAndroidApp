@@ -9,6 +9,7 @@ import com.hriyaan.photostorage.data.MediaStorePhoto
 import com.hriyaan.photostorage.data.PrefsStore
 import com.hriyaan.photostorage.data.UploadDao
 import com.hriyaan.photostorage.data.UploadRecord
+import com.hriyaan.photostorage.index.IndexShardManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -18,9 +19,11 @@ import kotlinx.coroutines.withContext
 
 class GalleryRepository(
     private val context: Context,
-    private val uploadDao: UploadDao,
+    indexShardManager: IndexShardManager,
     private val prefsStore: PrefsStore
 ) {
+
+    private val uploadDao = UploadDao(indexShardManager)
 
     private val invalidations = MutableSharedFlow<Unit>(
         replay = 0,

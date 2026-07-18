@@ -24,10 +24,23 @@ import com.hriyaan.photostorage.data.UploadDatabase.Companion.COL_STATUS
 import com.hriyaan.photostorage.data.UploadDatabase.Companion.COL_THUMBNAIL_B2_PATH
 import com.hriyaan.photostorage.data.UploadDatabase.Companion.COL_UPLOADED_AT
 import com.hriyaan.photostorage.data.UploadDatabase.Companion.TABLE_UPLOADS
-
+import com.hriyaan.photostorage.index.IndexShardManager
+import com.hriyaan.photostorage.index.ShardQueryEngine
 import com.hriyaan.photostorage.worker.LocalDeletionDao
 
 class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : LocalDeletionDao {
+
+    var shardName: String? = null
+
+    constructor(indexShardManager: IndexShardManager) : this(indexShardManager.activeShard()) {
+        this.indexShardManager = indexShardManager
+    }
+
+    private var indexShardManager: IndexShardManager? = null
+
+    private fun isShardAware(): Boolean = indexShardManager != null
+
+    private fun shards(): List<SQLiteOpenHelper> = indexShardManager!!.allLoadedShards()
 
     companion object {
         const val STATUS_PENDING = "pending"
@@ -44,6 +57,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     override fun insert(record: UploadRecord): Long {
+        if (isShardAware()) return indexShardManager!!.insert(record)
         val values = ContentValues().apply {
             put(COL_LOCAL_URI, record.localUri)
             put(COL_FILENAME, record.filename)
@@ -69,6 +83,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun updateStatus(id: Long, status: String, uploadedAt: Long? = null): Int {
+        if (isShardAware()) return indexShardManager!!.updateStatus(id, status, uploadedAt)
         val values = ContentValues().apply {
             put(COL_STATUS, status)
             uploadedAt?.let { put(COL_UPLOADED_AT, it) }
@@ -87,6 +102,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
         thumbnailPath: String,
         uploadedAt: Long
     ): Int {
+        if (isShardAware()) return indexShardManager!!.setUploadedPaths(id, photoPath, thumbnailPath, uploadedAt)
         val values = ContentValues().apply {
             put(COL_PHOTO_B2_PATH, photoPath)
             put(COL_THUMBNAIL_B2_PATH, thumbnailPath)
@@ -109,6 +125,9 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
         compressed: Boolean,
         originalPathB2: String? = null
     ): Int {
+        if (isShardAware()) {
+            return indexShardManager!!.setUploadedVideoPaths(id, videoPath, thumbnailPath, uploadedAt, compressed, originalPathB2)
+        }
         val values = ContentValues().apply {
             put(COL_PHOTO_B2_PATH, videoPath)
             put(COL_THUMBNAIL_B2_PATH, thumbnailPath)
@@ -127,6 +146,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun findByFilenameAndSize(filename: String, size: Long): UploadRecord? {
+        if (isShardAware()) return ShardQueryEngine.queryByFilenameAndSize(shards(), filename, size)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -141,7 +161,24 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
         }
     }
 
+    fun getById(id: Long): UploadRecord? {
+        if (isShardAware()) return ShardQueryEngine.queryById(shards(), id)
+        helper.readableDatabase.query(
+            TABLE_UPLOADS,
+            null,
+            "$COL_ID = ?",
+            arrayOf(id.toString()),
+            null,
+            null,
+            null,
+            "1"
+        ).use { c ->
+            return if (c.moveToFirst()) c.toRecord() else null
+        }
+    }
+
     fun getAll(): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryAllUploadRecords(shards())
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -158,6 +195,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getPendingQueue(): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryPendingQueue(shards())
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -174,6 +212,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getFailedRetryable(now: Long = System.currentTimeMillis()): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryFailedRetryable(shards(), now)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -189,7 +228,28 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
         }
     }
 
+    fun countPending(): Int {
+        if (isShardAware()) return ShardQueryEngine.queryCountPending(shards())
+        helper.readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM $TABLE_UPLOADS WHERE $COL_STATUS = ?",
+            arrayOf(STATUS_PENDING)
+        ).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
+    fun countFailedRetryable(now: Long = System.currentTimeMillis()): Int {
+        if (isShardAware()) return ShardQueryEngine.queryCountFailedRetryable(shards(), now)
+        helper.readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM $TABLE_UPLOADS WHERE $COL_STATUS = ? AND $COL_RETRY_COUNT < ? AND $COL_NEXT_RETRY_AT <= ?",
+            arrayOf(STATUS_FAILED, MAX_RETRIES.toString(), now.toString())
+        ).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
     fun updateRetry(id: Long, retryCount: Int, nextRetryAt: Long?): Int {
+        if (isShardAware()) return indexShardManager!!.updateRetry(id, retryCount, nextRetryAt)
         val values = ContentValues().apply {
             put(COL_RETRY_COUNT, retryCount)
             if (nextRetryAt != null) put(COL_NEXT_RETRY_AT, nextRetryAt)
@@ -204,6 +264,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun findBySha256(sha256: String): UploadRecord? {
+        if (isShardAware()) return ShardQueryEngine.queryBySha256(shards(), sha256)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -219,6 +280,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun updateSha256(id: Long, sha256: String): Int {
+        if (isShardAware()) return indexShardManager!!.updateSha256(id, sha256)
         val values = ContentValues().apply {
             put(COL_SHA256, sha256)
         }
@@ -231,6 +293,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getCloudView(): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryCloudView(shards())
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -247,6 +310,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getCloudViewBefore(dateTaken: Long): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryCloudViewBefore(shards(), dateTaken)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -263,6 +327,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getLatestUploadedAt(): Long? {
+        if (isShardAware()) return ShardQueryEngine.queryLatestUploadedAt(shards())
         helper.readableDatabase.rawQuery(
             "SELECT MAX($COL_UPLOADED_AT) FROM $TABLE_UPLOADS WHERE $COL_STATUS = ?",
             arrayOf(STATUS_UPLOADED)
@@ -272,6 +337,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun countUploadedByBucketIds(bucketIds: Set<String>): Int {
+        if (isShardAware()) return ShardQueryEngine.queryCountUploadedByBucketIds(shards(), bucketIds)
         if (bucketIds.isEmpty()) return 0
         val placeholders = bucketIds.joinToString(",") { "?" }
         helper.readableDatabase.rawQuery(
@@ -283,6 +349,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getUploadedByBucketIds(bucketIds: Set<String>): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryUploadedByBucketIds(shards(), bucketIds)
         if (bucketIds.isEmpty()) return emptyList()
         val placeholders = bucketIds.joinToString(",") { "?" }
         helper.readableDatabase.query(
@@ -301,6 +368,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun setLocalPresent(id: Long, present: Boolean): Int {
+        if (isShardAware()) return indexShardManager!!.setLocalPresent(id, present)
         val values = ContentValues().apply {
             put(COL_LOCAL_PRESENT, if (present) 1 else 0)
         }
@@ -313,6 +381,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun setLocalPresentAndUri(id: Long, present: Boolean, uri: String): Int {
+        if (isShardAware()) return indexShardManager!!.setLocalPresentAndUri(id, present, uri)
         val values = ContentValues().apply {
             put(COL_LOCAL_PRESENT, if (present) 1 else 0)
             put(COL_LOCAL_URI, uri)
@@ -326,6 +395,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun softDeleteCloud(id: Long, now: Long): Int {
+        if (isShardAware()) return indexShardManager!!.softDeleteCloud(id, now)
         val values = ContentValues().apply {
             put(COL_STATUS, STATUS_CLOUD_DELETED)
             put(COL_CLOUD_DELETED_AT, now)
@@ -339,6 +409,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getSoftDeletedOlderThan(cutoff: Long): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.querySoftDeletedOlderThan(shards(), cutoff)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -355,6 +426,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     override fun hardDelete(id: Long): Int {
+        if (isShardAware()) return indexShardManager!!.hardDelete(id)
         return helper.writableDatabase.delete(
             TABLE_UPLOADS,
             "$COL_ID = ?",
@@ -363,6 +435,10 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun replaceAll(records: List<UploadRecord>) {
+        if (isShardAware()) {
+            indexShardManager!!.replaceAllActive(records)
+            return
+        }
         val db = helper.writableDatabase
         db.beginTransaction()
         try {
@@ -399,6 +475,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun clearPendingQueue(): Int {
+        if (isShardAware()) return indexShardManager!!.clearPendingQueue()
         return helper.writableDatabase.delete(
             TABLE_UPLOADS,
             "$COL_STATUS = ?",
@@ -407,6 +484,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getByMediaType(mediaType: String): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryByMediaType(shards(), mediaType)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -423,6 +501,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun countByMediaType(mediaType: String): Int {
+        if (isShardAware()) return ShardQueryEngine.queryCountByMediaType(shards(), mediaType)
         helper.readableDatabase.rawQuery(
             "SELECT COUNT(*) FROM $TABLE_UPLOADS WHERE $COL_MEDIA_TYPE = ? AND $COL_STATUS = ?",
             arrayOf(mediaType, STATUS_UPLOADED)
@@ -432,6 +511,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun sumSizeByMediaType(mediaType: String): Long {
+        if (isShardAware()) return ShardQueryEngine.querySumSizeByMediaType(shards(), mediaType)
         helper.readableDatabase.rawQuery(
             "SELECT COALESCE(SUM($COL_SIZE), 0) FROM $TABLE_UPLOADS WHERE $COL_MEDIA_TYPE = ? AND $COL_STATUS = ?",
             arrayOf(mediaType, STATUS_UPLOADED)
@@ -441,6 +521,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     override fun markPendingLocalDelete(ids: List<Long>): Int {
+        if (isShardAware()) return indexShardManager!!.markPendingLocalDelete(ids)
         if (ids.isEmpty()) return 0
         val db = helper.writableDatabase
         var affected = 0
@@ -462,7 +543,8 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
         return affected
     }
 
-    fun getPendingLocalDelete(): List<UploadRecord> {
+    override fun getPendingLocalDelete(): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryPendingLocalDelete(shards())
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -478,15 +560,16 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
         }
     }
 
-    fun getEligibleForLocalDelete(olderThanUploadedAt: Long): List<UploadRecord> {
+    fun getEligibleForLocalDelete(olderThanDateTaken: Long): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryEligibleForLocalDelete(shards(), olderThanDateTaken)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
-            "$COL_STATUS = ? AND $COL_UPLOADED_AT <= ? AND $COL_PENDING_LOCAL_DELETE = 0 AND $COL_LOCAL_PRESENT = 1",
-            arrayOf(STATUS_UPLOADED, olderThanUploadedAt.toString()),
+            "$COL_STATUS = ? AND $COL_DATE_TAKEN <= ? AND $COL_PENDING_LOCAL_DELETE = 0 AND $COL_LOCAL_PRESENT = 1",
+            arrayOf(STATUS_UPLOADED, olderThanDateTaken.toString()),
             null,
             null,
-            "$COL_UPLOADED_AT ASC"
+            "$COL_DATE_TAKEN ASC"
         ).use { c ->
             val out = ArrayList<UploadRecord>(c.count)
             while (c.moveToNext()) out += c.toRecord()
@@ -495,6 +578,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     override fun getLocalPresentUploaded(): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryLocalPresentUploaded(shards())
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -510,15 +594,16 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
         }
     }
 
-    override fun getUploadedLocalPresentBefore(uploadedAt: Long): List<UploadRecord> {
+    override fun getUploadedLocalPresentBefore(dateTaken: Long): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryUploadedLocalPresentBefore(shards(), dateTaken)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
-            "$COL_STATUS = ? AND $COL_CLOUD_DELETED_AT IS NULL AND $COL_LOCAL_PRESENT = 1 AND $COL_PENDING_LOCAL_DELETE = 0 AND $COL_UPLOADED_AT IS NOT NULL AND $COL_UPLOADED_AT <= ?",
-            arrayOf(STATUS_UPLOADED, uploadedAt.toString()),
+            "$COL_STATUS = ? AND $COL_CLOUD_DELETED_AT IS NULL AND $COL_LOCAL_PRESENT = 1 AND $COL_PENDING_LOCAL_DELETE = 0 AND $COL_UPLOADED_AT IS NOT NULL AND $COL_DATE_TAKEN <= ?",
+            arrayOf(STATUS_UPLOADED, dateTaken.toString()),
             null,
             null,
-            "$COL_UPLOADED_AT ASC"
+            "$COL_DATE_TAKEN ASC"
         ).use { c ->
             val out = ArrayList<UploadRecord>(c.count)
             while (c.moveToNext()) out += c.toRecord()
@@ -527,6 +612,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun getOldestUploaded(limit: Int): List<UploadRecord> {
+        if (isShardAware()) return ShardQueryEngine.queryOldestUploaded(shards(), limit)
         helper.readableDatabase.query(
             TABLE_UPLOADS,
             null,
@@ -534,7 +620,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
             arrayOf(STATUS_UPLOADED),
             null,
             null,
-            "$COL_UPLOADED_AT ASC",
+            "$COL_DATE_TAKEN ASC",
             limit.toString()
         ).use { c ->
             val out = ArrayList<UploadRecord>(c.count)
@@ -544,6 +630,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun clearPendingLocalDelete(id: Long): Int {
+        if (isShardAware()) return indexShardManager!!.clearPendingLocalDelete(id)
         val values = ContentValues().apply {
             put(COL_PENDING_LOCAL_DELETE, 0)
         }
@@ -556,6 +643,7 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
     }
 
     fun countUploadsSince(timestamp: Long): Int {
+        if (isShardAware()) return ShardQueryEngine.queryCountUploadsSince(shards(), timestamp)
         helper.readableDatabase.rawQuery(
             "SELECT COUNT(*) FROM $TABLE_UPLOADS WHERE $COL_UPLOADED_AT > ?",
             arrayOf(timestamp.toString())
@@ -584,7 +672,8 @@ class UploadDao internal constructor(private val helper: SQLiteOpenHelper) : Loc
         originalPathB2 = getStringOrNull(COL_ORIGINAL_PATH_B2),
         pendingLocalDelete = getInt(getColumnIndexOrThrow(COL_PENDING_LOCAL_DELETE)) == 1,
         compressed = getInt(getColumnIndexOrThrow(COL_COMPRESSED)) == 1,
-        bucketId = getStringOrNull(COL_BUCKET_ID)
+        bucketId = getStringOrNull(COL_BUCKET_ID),
+        shardName = shardName
     )
 
     private fun Cursor.getStringOrNull(column: String): String? {

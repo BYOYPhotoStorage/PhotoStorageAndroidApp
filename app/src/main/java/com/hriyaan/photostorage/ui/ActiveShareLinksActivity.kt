@@ -39,7 +39,7 @@ class ActiveShareLinksActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val links = withContext(Dispatchers.IO) { app.shareLinkService.activeLinks() }
             val now = System.currentTimeMillis()
-            val dao = app.uploadDatabase.dao
+            val dao = UploadDao(app.indexShardManager)
             val filenames = withContext(Dispatchers.IO) {
                 links.associate { link ->
                     val record = dao.getAll().firstOrNull { it.id == link.uploadId }

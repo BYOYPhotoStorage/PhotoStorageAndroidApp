@@ -1,0 +1,897 @@
+2026-07-11 02:28:33.583 [I] NightlyScanWorker: doWork start | since=null bucketCount=0 firstBackupSince=0
+2026-07-11 02:28:33.587 [I] FileLogger: Diagnostics started
+2026-07-11 02:28:33.588 [I] MediaStoreScanner: scanImages | since=null dateColumn=date_added bucketCount=0 buckets=
+2026-07-11 02:28:33.589 [I] FirstBackupActivity: onCreate | savedInstanceState=false
+2026-07-11 02:28:33.607 [I] FirstBackupActivity: renderStep | step=ENABLE
+2026-07-11 02:28:33.610 [I] FirstBackupActivity: onStart | step=ENABLE
+2026-07-11 02:28:33.650 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-11 02:28:33.674 [D] MediaStoreScanner: scanVideos skipped | videosEnabled=false
+2026-07-11 02:28:33.676 [I] NightlyScanWorker: scan complete | items=0
+2026-07-11 02:28:33.679 [I] NightlyScanWorker: enqueue complete | enqueued=0 duplicates=0 outOfScope=0
+2026-07-11 02:28:33.689 [I] LocalDeletionSyncHelper: sync skipped | disabled
+2026-07-11 02:28:33.690 [I] NightlyScanWorker: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-11 02:28:33.691 [I] NightlyScanWorker: doWork success
+2026-07-11 02:28:40.758 [I] FirstBackupActivity: photoPermissionLauncher result | granted=true
+2026-07-11 02:28:40.815 [I] FirstBackupActivity: folders loaded | count=4
+2026-07-11 02:28:40.816 [I] FirstBackupActivity: advanceTo | next=SCOPE
+2026-07-11 02:28:40.817 [I] FirstBackupActivity: renderStep | step=SCOPE
+2026-07-11 02:28:45.388 [I] FirstBackupActivity: advanceTo | next=FOLDERS
+2026-07-11 02:28:45.389 [I] FirstBackupActivity: renderStep | step=FOLDERS
+2026-07-11 02:28:49.428 [I] FirstBackupActivity: advanceTo | next=VIDEOS
+2026-07-11 02:28:49.429 [I] FirstBackupActivity: renderStep | step=VIDEOS
+2026-07-11 02:28:53.543 [I] FirstBackupActivity: renderVideos finish clicked | videosChoice=true
+2026-07-11 02:28:53.664 [I] FirstBackupActivity: videoPermissionLauncher result | granted=true videosChoice=true isFinishing=false
+2026-07-11 02:28:53.665 [I] FirstBackupActivity: advanceTo | next=DONE
+2026-07-11 02:28:53.665 [I] FirstBackupActivity: renderStep | step=DONE
+2026-07-11 02:28:53.666 [I] FirstBackupActivity: commitAndFinish start | autoUploadChoice=true scopeChoice=ALL videosChoice=true
+2026-07-11 02:28:53.680 [I] FirstBackupActivity: commitAndFinish prefs written | enabled=true since=0 videos=true buckets=4 allFolders=true
+2026-07-11 02:28:53.682 [I] UploadForegroundService: start requested
+2026-07-11 02:28:53.690 [I] FirstBackupActivity: commitAndFinish UploadForegroundService.start requested
+2026-07-11 02:28:53.690 [I] FirstBackupActivity: commitAndFinish navigating to MainActivity
+2026-07-11 02:28:53.709 [I] UploadForegroundService: onCreate | thread=main
+2026-07-11 02:28:53.713 [I] UploadForegroundService: onCreate | autoUpload=true lastScan=0 pending=0
+2026-07-11 02:28:53.801 [I] UploadForegroundService: uploadWorker initialized | bucket=test0307
+2026-07-11 02:28:53.815 [I] UploadForegroundService: startForeground called
+2026-07-11 02:28:53.817 [I] UploadForegroundService: imageObserver registered
+2026-07-11 02:28:53.819 [I] UploadForegroundService: videoObserver registered
+2026-07-11 02:28:53.820 [I] UploadForegroundService: lastScan is 0, running full handleMediaChange
+2026-07-11 02:28:53.822 [I] UploadForegroundService: onStartCommand | action=null startId=1
+2026-07-11 02:28:53.832 [I] UploadForegroundService: handleMediaChange start | lastScan=0 sinceArg=null bucketCount=0 firstBackupSince=0
+2026-07-11 02:28:53.834 [I] MediaStoreScanner: scanImages | since=null dateColumn=date_added bucketCount=0 buckets=
+2026-07-11 02:28:53.857 [I] MediaStoreScanner: scanImages result | count=23
+2026-07-11 02:28:53.860 [I] MediaStoreScanner: scanVideos | since=null dateColumn=date_added bucketCount=0
+2026-07-11 02:28:53.873 [I] MediaStoreScanner: scanVideos result | count=16 skippedZeroSize=0 
+2026-07-11 02:28:53.877 [I] UploadForegroundService: scan complete | items=39
+2026-07-11 02:28:53.944 [I] UploadForegroundService: start requested
+2026-07-11 02:28:53.954 [D] DuplicateDetector: isDuplicate=false | filename=20260711_021627.jpg size=4309702
+2026-07-11 02:28:53.964 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:28:53.965 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260711_021627.jpg size=4309702 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:53.973 [I] UploadForegroundService: onStartCommand | action=null startId=2
+2026-07-11 02:28:53.976 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:28:54.049 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:28:54.060 [D] GalleryRepository: loadMerged | uploaded=0 media=39 synced=0 cloudOnly=0 localOnly=39 firstBackupSince=0
+2026-07-11 02:28:54.062 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:28:54.067 [D] DuplicateDetector: isDuplicate=false | filename=20260711_021620.jpg size=4232076
+2026-07-11 02:28:54.071 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260711_021620.jpg size=4232076 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.122 [D] DuplicateDetector: isDuplicate=false | filename=20260711_012725.jpg size=3760262
+2026-07-11 02:28:54.124 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260711_012725.jpg size=3760262 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.162 [D] DuplicateDetector: isDuplicate=false | filename=20260711_012718.jpg size=4520965
+2026-07-11 02:28:54.166 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260711_012718.jpg size=4520965 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.217 [D] DuplicateDetector: isDuplicate=false | filename=20260710_234535.jpg size=4208710
+2026-07-11 02:28:54.220 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260710_234535.jpg size=4208710 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.267 [D] DuplicateDetector: isDuplicate=false | filename=20260710_234332.jpg size=3952209
+2026-07-11 02:28:54.271 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260710_234332.jpg size=3952209 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.319 [D] DuplicateDetector: isDuplicate=false | filename=20260710_233306.jpg size=3961528
+2026-07-11 02:28:54.323 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260710_233306.jpg size=3961528 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.416 [D] DuplicateDetector: isDuplicate=false | filename=20260708_213155.jpg size=4569243
+2026-07-11 02:28:54.420 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_213155.jpg size=4569243 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.507 [D] DuplicateDetector: isDuplicate=false | filename=20260708_213153.jpg size=4595698
+2026-07-11 02:28:54.514 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_213153.jpg size=4595698 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.638 [D] DuplicateDetector: isDuplicate=false | filename=20260708_213137.jpg size=2016623
+2026-07-11 02:28:54.642 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_213137.jpg size=2016623 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.722 [I] FirstBackupActivity: onStop | step=DONE isFinishing=true
+2026-07-11 02:28:54.724 [I] FirstBackupActivity: onDestroy | step=DONE isFinishing=true
+2026-07-11 02:28:54.742 [D] DuplicateDetector: isDuplicate=false | filename=20260708_213136.jpg size=2061468
+2026-07-11 02:28:54.750 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_213136.jpg size=2061468 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.793 [D] DuplicateDetector: isDuplicate=false | filename=20260708_213126.jpg size=2086163
+2026-07-11 02:28:54.796 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_213126.jpg size=2086163 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.889 [D] DuplicateDetector: isDuplicate=false | filename=20260708_213040.jpg size=4622226
+2026-07-11 02:28:54.892 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_213040.jpg size=4622226 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:54.970 [D] DuplicateDetector: isDuplicate=false | filename=20260708_210312.jpg size=4548828
+2026-07-11 02:28:54.977 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_210312.jpg size=4548828 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:55.019 [D] DuplicateDetector: isDuplicate=false | filename=Screenshot_20260708_000553_Photo Backup.jpg size=810346
+2026-07-11 02:28:55.026 [I] UploadForegroundService: handleMediaChange enqueue | filename=Screenshot_20260708_000553_Photo Backup.jpg size=810346 type=PHOTO bucket=-1313584517
+2026-07-11 02:28:55.106 [D] DuplicateDetector: isDuplicate=false | filename=ps_test_fwd9ua_005__A6A7841.jpeg size=7204982
+2026-07-11 02:28:55.110 [I] UploadForegroundService: handleMediaChange enqueue | filename=ps_test_fwd9ua_005__A6A7841.jpeg size=7204982 type=PHOTO bucket=1025149448
+2026-07-11 02:28:55.213 [D] DuplicateDetector: isDuplicate=false | filename=ps_test_fwd9ua_004__A6A7835.jpeg size=8163968
+2026-07-11 02:28:55.219 [I] UploadForegroundService: handleMediaChange enqueue | filename=ps_test_fwd9ua_004__A6A7835.jpeg size=8163968 type=PHOTO bucket=1025149448
+2026-07-11 02:28:55.305 [D] DuplicateDetector: isDuplicate=false | filename=ps_test_fwd9ua_002__A6A7844.jpeg size=6151118
+2026-07-11 02:28:55.311 [I] UploadForegroundService: handleMediaChange enqueue | filename=ps_test_fwd9ua_002__A6A7844.jpeg size=6151118 type=PHOTO bucket=1025149448
+2026-07-11 02:28:55.382 [D] DuplicateDetector: isDuplicate=false | filename=20260705_214455.jpg size=3766467
+2026-07-11 02:28:55.389 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260705_214455.jpg size=3766467 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:55.411 [D] DuplicateDetector: isDuplicate=false | filename=companion_ui.png size=83232
+2026-07-11 02:28:55.425 [I] UploadForegroundService: handleMediaChange enqueue | filename=companion_ui.png size=83232 type=PHOTO bucket=1389444597
+2026-07-11 02:28:55.468 [D] DuplicateDetector: isDuplicate=false | filename=20260703_093534.jpg size=1460299
+2026-07-11 02:28:55.474 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260703_093534.jpg size=1460299 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:55.529 [D] DuplicateDetector: isDuplicate=false | filename=20260703_093529.jpg size=3870723
+2026-07-11 02:28:55.535 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260703_093529.jpg size=3870723 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:55.594 [D] DuplicateDetector: isDuplicate=false | filename=20260703_093526.jpg size=4318521
+2026-07-11 02:28:55.598 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260703_093526.jpg size=4318521 type=PHOTO bucket=-1739773001
+2026-07-11 02:28:55.857 [D] DuplicateDetector: isDuplicate=false | filename=20260708_214706.mp4 size=38525311
+2026-07-11 02:28:55.859 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_214706.mp4 size=38525311 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:56.262 [D] DuplicateDetector: isDuplicate=false | filename=20260708_214622.mp4 size=82868967
+2026-07-11 02:28:56.265 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_214622.mp4 size=82868967 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:56.402 [D] DuplicateDetector: isDuplicate=false | filename=20260708_214405.mp4 size=29173386
+2026-07-11 02:28:56.405 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_214405.mp4 size=29173386 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:56.495 [D] DuplicateDetector: isDuplicate=false | filename=20260708_213207.mp4 size=18194731
+2026-07-11 02:28:56.498 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_213207.mp4 size=18194731 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:56.524 [D] DuplicateDetector: isDuplicate=false | filename=20260708_213202.mp4 size=3107876
+2026-07-11 02:28:56.526 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_213202.mp4 size=3107876 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:57.216 [D] DuplicateDetector: isDuplicate=false | filename=20260708_212633.mp4 size=162354167
+2026-07-11 02:28:57.219 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_212633.mp4 size=162354167 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:57.785 [D] DuplicateDetector: isDuplicate=false | filename=20260708_212051.mp4 size=132188140
+2026-07-11 02:28:57.788 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_212051.mp4 size=132188140 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:58.114 [D] DuplicateDetector: isDuplicate=false | filename=20260708_211837.mp4 size=76112292
+2026-07-11 02:28:58.117 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_211837.mp4 size=76112292 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:58.446 [D] DuplicateDetector: isDuplicate=false | filename=20260708_211631.mp4 size=73429585
+2026-07-11 02:28:58.449 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_211631.mp4 size=73429585 type=VIDEO bucket=-1739773001
+2026-07-11 02:28:58.569 [D] DuplicateDetector: isDuplicate=false | filename=20260708_211606.mp4 size=24695946
+2026-07-11 02:28:58.571 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_211606.mp4 size=24695946 type=VIDEO bucket=-1739773001
+2026-07-11 02:29:02.235 [D] DuplicateDetector: isDuplicate=false | filename=20260708_210810.mp4 size=875107415
+2026-07-11 02:29:02.238 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_210810.mp4 size=875107415 type=VIDEO bucket=-1739773001
+2026-07-11 02:29:05.239 [D] DuplicateDetector: isDuplicate=false | filename=20260708_205133.mp4 size=725344484
+2026-07-11 02:29:05.243 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_205133.mp4 size=725344484 type=VIDEO bucket=-1739773001
+2026-07-11 02:29:05.306 [D] DuplicateDetector: isDuplicate=false | filename=20260708_205124.mp4 size=8248414
+2026-07-11 02:29:05.308 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260708_205124.mp4 size=8248414 type=VIDEO bucket=-1739773001
+2026-07-11 02:29:05.498 [D] DuplicateDetector: isDuplicate=false | filename=ps_test_fwd9ua_003_IMG_7907.MOV size=28980373
+2026-07-11 02:29:05.502 [I] UploadForegroundService: handleMediaChange enqueue | filename=ps_test_fwd9ua_003_IMG_7907.MOV size=28980373 type=VIDEO bucket=-1907760966
+2026-07-11 02:29:06.183 [D] DuplicateDetector: isDuplicate=false | filename=ps_test_fwd9ua_001_1620522229.mp4 size=71065964
+2026-07-11 02:29:06.190 [I] UploadForegroundService: handleMediaChange enqueue | filename=ps_test_fwd9ua_001_1620522229.mp4 size=71065964 type=VIDEO bucket=-1907760966
+2026-07-11 02:29:06.486 [D] DuplicateDetector: isDuplicate=false | filename=20260703_093601.mp4 size=32751801
+2026-07-11 02:29:06.489 [I] UploadForegroundService: handleMediaChange enqueue | filename=20260703_093601.mp4 size=32751801 type=VIDEO bucket=-1739773001
+2026-07-11 02:29:06.505 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:06.527 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:06.554 [I] UploadForegroundService: handleMediaChange end | enqueued=39 duplicates=0 outOfScope=0 newLastScan=1783761388118
+2026-07-11 02:29:06.569 [I] LocalDeletionSyncHelper: sync skipped | disabled
+2026-07-11 02:29:06.572 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-11 02:29:06.575 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:06.576 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-11 02:29:06.585 [D] GalleryRepository: loadMerged | uploaded=0 media=39 synced=0 cloudOnly=0 localOnly=39 firstBackupSince=0
+2026-07-11 02:29:06.599 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:06.607 [D] UploadModeGate: decide=UploadNow | mode=immediate wifiOnly=false unmetered=true
+2026-07-11 02:29:06.608 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-11 02:29:06.613 [I] UploadWorker: processQueue queue | pending=39 retryable=0 total=39 afterBucketFilter=39 skipped=0
+2026-07-11 02:29:06.637 [I] UploadWorker: processRecord start [1/39] | id=1 filename=20260711_021627.jpg type=photo status=pending retry=0
+2026-07-11 02:29:06.648 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:06.669 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:06.695 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:06.710 [D] GalleryRepository: loadMerged | uploaded=0 media=39 synced=0 cloudOnly=0 localOnly=39 firstBackupSince=0
+2026-07-11 02:29:06.718 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:06.755 [D] UploadWorker: processPhotoRecord upload | id=1 key=photos/2026/07/11/20260711_021627.jpg size=4309702
+2026-07-11 02:29:07.832 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:07.835 [I] UploadWorker: processRecord success [1/39] | id=1 filename=20260711_021627.jpg
+2026-07-11 02:29:07.837 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:07.842 [I] UploadWorker: processRecord start [2/39] | id=2 filename=20260711_021620.jpg type=photo status=pending retry=0
+2026-07-11 02:29:07.852 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:07.869 [D] GalleryRepository: loadMerged | uploaded=1 media=39 synced=1 cloudOnly=0 localOnly=38 firstBackupSince=0
+2026-07-11 02:29:07.870 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:07.872 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:07.877 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:07.901 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:07.902 [D] UploadWorker: processPhotoRecord upload | id=2 key=photos/2026/07/11/20260711_021620.jpg size=4232076
+2026-07-11 02:29:07.936 [D] GalleryRepository: loadMerged | uploaded=1 media=39 synced=1 cloudOnly=0 localOnly=38 firstBackupSince=0
+2026-07-11 02:29:07.938 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:08.714 [I] UploadWorker: processRecord success [2/39] | id=2 filename=20260711_021620.jpg
+2026-07-11 02:29:08.716 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:08.721 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:08.722 [I] UploadWorker: processRecord start [3/39] | id=3 filename=20260711_012725.jpg type=photo status=pending retry=0
+2026-07-11 02:29:08.734 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:08.758 [D] UploadWorker: processPhotoRecord upload | id=3 key=photos/2026/07/11/20260711_012725.jpg size=3760262
+2026-07-11 02:29:08.763 [D] GalleryRepository: loadMerged | uploaded=2 media=39 synced=2 cloudOnly=0 localOnly=37 firstBackupSince=0
+2026-07-11 02:29:08.765 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:08.767 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:08.772 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:08.783 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:08.804 [D] GalleryRepository: loadMerged | uploaded=2 media=39 synced=2 cloudOnly=0 localOnly=37 firstBackupSince=0
+2026-07-11 02:29:08.806 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:09.748 [I] UploadWorker: processRecord success [3/39] | id=3 filename=20260711_012725.jpg
+2026-07-11 02:29:09.750 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:09.754 [I] UploadWorker: processRecord start [4/39] | id=4 filename=20260711_012718.jpg type=photo status=pending retry=0
+2026-07-11 02:29:09.755 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:09.778 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:09.815 [D] UploadWorker: processPhotoRecord upload | id=4 key=photos/2026/07/11/20260711_012718.jpg size=4520965
+2026-07-11 02:29:09.847 [D] GalleryRepository: loadMerged | uploaded=3 media=39 synced=3 cloudOnly=0 localOnly=36 firstBackupSince=0
+2026-07-11 02:29:09.852 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:09.854 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:09.858 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:09.883 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:09.946 [D] GalleryRepository: loadMerged | uploaded=3 media=39 synced=3 cloudOnly=0 localOnly=36 firstBackupSince=0
+2026-07-11 02:29:09.948 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:10.667 [I] UploadWorker: processRecord success [4/39] | id=4 filename=20260711_012718.jpg
+2026-07-11 02:29:10.669 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:10.674 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:10.678 [I] UploadWorker: processRecord start [5/39] | id=5 filename=20260710_234535.jpg type=photo status=pending retry=0
+2026-07-11 02:29:10.695 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:10.733 [D] UploadWorker: processPhotoRecord upload | id=5 key=photos/2026/07/11/20260710_234535.jpg size=4208710
+2026-07-11 02:29:10.741 [D] GalleryRepository: loadMerged | uploaded=4 media=39 synced=4 cloudOnly=0 localOnly=35 firstBackupSince=0
+2026-07-11 02:29:10.742 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:10.744 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:10.748 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:10.760 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:10.816 [D] GalleryRepository: loadMerged | uploaded=4 media=39 synced=4 cloudOnly=0 localOnly=35 firstBackupSince=0
+2026-07-11 02:29:10.818 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:12.133 [I] UploadWorker: processRecord success [5/39] | id=5 filename=20260710_234535.jpg
+2026-07-11 02:29:12.135 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:12.142 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:12.144 [I] UploadWorker: processRecord start [6/39] | id=6 filename=20260710_234332.jpg type=photo status=pending retry=0
+2026-07-11 02:29:12.160 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:12.188 [D] UploadWorker: processPhotoRecord upload | id=6 key=photos/2026/07/11/20260710_234332.jpg size=3952209
+2026-07-11 02:29:12.222 [D] GalleryRepository: loadMerged | uploaded=5 media=39 synced=5 cloudOnly=0 localOnly=34 firstBackupSince=0
+2026-07-11 02:29:12.223 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:12.226 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:12.231 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:12.243 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:12.315 [D] GalleryRepository: loadMerged | uploaded=5 media=39 synced=5 cloudOnly=0 localOnly=34 firstBackupSince=0
+2026-07-11 02:29:12.316 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:13.856 [I] UploadWorker: processRecord success [6/39] | id=6 filename=20260710_234332.jpg
+2026-07-11 02:29:13.859 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:13.869 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:13.871 [I] UploadWorker: processRecord start [7/39] | id=7 filename=20260710_233306.jpg type=photo status=pending retry=0
+2026-07-11 02:29:13.910 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:13.926 [D] UploadWorker: processPhotoRecord upload | id=7 key=photos/2026/07/11/20260710_233306.jpg size=3961528
+2026-07-11 02:29:13.989 [D] GalleryRepository: loadMerged | uploaded=6 media=39 synced=6 cloudOnly=0 localOnly=33 firstBackupSince=0
+2026-07-11 02:29:13.991 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:13.993 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:13.998 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:14.010 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:14.097 [D] GalleryRepository: loadMerged | uploaded=6 media=39 synced=6 cloudOnly=0 localOnly=33 firstBackupSince=0
+2026-07-11 02:29:14.099 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:14.802 [I] UploadWorker: processRecord success [7/39] | id=7 filename=20260710_233306.jpg
+2026-07-11 02:29:14.804 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:14.812 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:14.815 [I] UploadWorker: processRecord start [8/39] | id=8 filename=20260708_213155.jpg type=photo status=pending retry=0
+2026-07-11 02:29:14.830 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:14.859 [D] UploadWorker: processPhotoRecord upload | id=8 key=photos/2026/07/09/20260708_213155.jpg size=4569243
+2026-07-11 02:29:14.922 [D] GalleryRepository: loadMerged | uploaded=7 media=39 synced=7 cloudOnly=0 localOnly=32 firstBackupSince=0
+2026-07-11 02:29:14.923 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:14.925 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:14.931 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:14.958 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:15.078 [D] GalleryRepository: loadMerged | uploaded=7 media=39 synced=7 cloudOnly=0 localOnly=32 firstBackupSince=0
+2026-07-11 02:29:15.080 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:15.296 [I] UploadWorker: processRecord success [8/39] | id=8 filename=20260708_213155.jpg
+2026-07-11 02:29:15.300 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:15.306 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:15.312 [I] UploadWorker: processRecord start [9/39] | id=9 filename=20260708_213153.jpg type=photo status=pending retry=0
+2026-07-11 02:29:15.318 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:15.350 [D] UploadWorker: processPhotoRecord upload | id=9 key=photos/2026/07/09/20260708_213153.jpg size=4595698
+2026-07-11 02:29:15.574 [D] GalleryRepository: loadMerged | uploaded=8 media=39 synced=8 cloudOnly=0 localOnly=31 firstBackupSince=0
+2026-07-11 02:29:15.576 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:15.578 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:15.585 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:15.606 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:15.725 [D] GalleryRepository: loadMerged | uploaded=8 media=39 synced=8 cloudOnly=0 localOnly=31 firstBackupSince=0
+2026-07-11 02:29:15.733 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:16.355 [I] UploadWorker: processRecord success [9/39] | id=9 filename=20260708_213153.jpg
+2026-07-11 02:29:16.357 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:16.366 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:16.368 [I] UploadWorker: processRecord start [10/39] | id=10 filename=20260708_213137.jpg type=photo status=pending retry=0
+2026-07-11 02:29:16.387 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:16.401 [D] UploadWorker: processPhotoRecord upload | id=10 key=photos/2026/07/09/20260708_213137.jpg size=2016623
+2026-07-11 02:29:16.498 [D] GalleryRepository: loadMerged | uploaded=9 media=39 synced=9 cloudOnly=0 localOnly=30 firstBackupSince=0
+2026-07-11 02:29:16.499 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:16.501 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:16.505 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:16.517 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:16.715 [D] GalleryRepository: loadMerged | uploaded=9 media=39 synced=9 cloudOnly=0 localOnly=30 firstBackupSince=0
+2026-07-11 02:29:16.716 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:17.020 [I] UploadWorker: processRecord success [10/39] | id=10 filename=20260708_213137.jpg
+2026-07-11 02:29:17.021 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:17.025 [I] UploadWorker: processRecord start [11/39] | id=11 filename=20260708_213136.jpg type=photo status=pending retry=0
+2026-07-11 02:29:17.026 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:17.050 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:17.076 [D] UploadWorker: processPhotoRecord upload | id=11 key=photos/2026/07/09/20260708_213136.jpg size=2061468
+2026-07-11 02:29:17.224 [D] GalleryRepository: loadMerged | uploaded=10 media=39 synced=10 cloudOnly=0 localOnly=29 firstBackupSince=0
+2026-07-11 02:29:17.226 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:17.228 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:17.233 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:17.255 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:17.405 [D] GalleryRepository: loadMerged | uploaded=10 media=39 synced=10 cloudOnly=0 localOnly=29 firstBackupSince=0
+2026-07-11 02:29:17.407 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:18.086 [I] UploadWorker: processRecord success [11/39] | id=11 filename=20260708_213136.jpg
+2026-07-11 02:29:18.088 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:18.096 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:18.097 [I] UploadWorker: processRecord start [12/39] | id=12 filename=20260708_213126.jpg type=photo status=pending retry=0
+2026-07-11 02:29:18.119 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:18.133 [D] UploadWorker: processPhotoRecord upload | id=12 key=photos/2026/07/09/20260708_213126.jpg size=2086163
+2026-07-11 02:29:18.251 [D] GalleryRepository: loadMerged | uploaded=11 media=39 synced=11 cloudOnly=0 localOnly=28 firstBackupSince=0
+2026-07-11 02:29:18.253 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:18.255 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:18.259 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:18.271 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:18.459 [D] GalleryRepository: loadMerged | uploaded=11 media=39 synced=11 cloudOnly=0 localOnly=28 firstBackupSince=0
+2026-07-11 02:29:18.460 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:18.804 [I] UploadWorker: processRecord success [12/39] | id=12 filename=20260708_213126.jpg
+2026-07-11 02:29:18.805 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:18.811 [I] UploadWorker: processRecord start [13/39] | id=13 filename=20260708_213040.jpg type=photo status=pending retry=0
+2026-07-11 02:29:18.814 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:18.834 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:18.859 [D] UploadWorker: processPhotoRecord upload | id=13 key=photos/2026/07/09/20260708_213040.jpg size=4622226
+2026-07-11 02:29:19.109 [D] GalleryRepository: loadMerged | uploaded=12 media=39 synced=12 cloudOnly=0 localOnly=27 firstBackupSince=0
+2026-07-11 02:29:19.113 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:19.115 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:19.122 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:19.137 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:19.279 [D] GalleryRepository: loadMerged | uploaded=12 media=39 synced=12 cloudOnly=0 localOnly=27 firstBackupSince=0
+2026-07-11 02:29:19.281 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:19.795 [I] UploadWorker: processRecord success [13/39] | id=13 filename=20260708_213040.jpg
+2026-07-11 02:29:19.796 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:19.802 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:19.804 [I] UploadWorker: processRecord start [14/39] | id=14 filename=20260708_210312.jpg type=photo status=pending retry=0
+2026-07-11 02:29:19.817 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:19.837 [D] UploadWorker: processPhotoRecord upload | id=14 key=photos/2026/07/09/20260708_210312.jpg size=4548828
+2026-07-11 02:29:20.035 [D] GalleryRepository: loadMerged | uploaded=13 media=39 synced=13 cloudOnly=0 localOnly=26 firstBackupSince=0
+2026-07-11 02:29:20.037 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:20.039 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:20.047 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:20.062 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:20.213 [D] GalleryRepository: loadMerged | uploaded=13 media=39 synced=13 cloudOnly=0 localOnly=26 firstBackupSince=0
+2026-07-11 02:29:20.214 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:20.668 [I] UploadWorker: processRecord success [14/39] | id=14 filename=20260708_210312.jpg
+2026-07-11 02:29:20.670 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:20.676 [I] UploadWorker: processRecord start [15/39] | id=15 filename=Screenshot_20260708_000553_Photo Backup.jpg type=photo status=pending retry=0
+2026-07-11 02:29:20.679 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:20.694 [D] UploadWorker: processPhotoRecord upload | id=15 key=photos/2026/07/08/Screenshot_20260708_000553_Photo Backup.jpg size=810346
+2026-07-11 02:29:20.698 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:20.844 [D] GalleryRepository: loadMerged | uploaded=14 media=39 synced=14 cloudOnly=0 localOnly=25 firstBackupSince=0
+2026-07-11 02:29:20.846 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:20.847 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:20.852 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:20.864 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:20.944 [I] UploadWorker: processRecord success [15/39] | id=15 filename=Screenshot_20260708_000553_Photo Backup.jpg
+2026-07-11 02:29:20.952 [I] UploadWorker: processRecord start [16/39] | id=16 filename=ps_test_fwd9ua_005__A6A7841.jpeg type=photo status=pending retry=0
+2026-07-11 02:29:20.993 [D] UploadWorker: processPhotoRecord upload | id=16 key=photos/2026/07/08/ps_test_fwd9ua_005__A6A7841.jpeg size=7204982
+2026-07-11 02:29:21.070 [D] GalleryRepository: loadMerged | uploaded=14 media=39 synced=14 cloudOnly=0 localOnly=25 firstBackupSince=0
+2026-07-11 02:29:21.071 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:21.073 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:21.078 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:21.094 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:21.354 [D] GalleryRepository: loadMerged | uploaded=15 media=39 synced=15 cloudOnly=0 localOnly=24 firstBackupSince=0
+2026-07-11 02:29:21.356 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:21.358 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:21.362 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:21.378 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:21.552 [D] GalleryRepository: loadMerged | uploaded=15 media=39 synced=15 cloudOnly=0 localOnly=24 firstBackupSince=0
+2026-07-11 02:29:21.554 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:21.688 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:21.689 [I] UploadWorker: processRecord success [16/39] | id=16 filename=ps_test_fwd9ua_005__A6A7841.jpeg
+2026-07-11 02:29:21.693 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:21.700 [I] UploadWorker: processRecord start [17/39] | id=17 filename=ps_test_fwd9ua_004__A6A7835.jpeg type=photo status=pending retry=0
+2026-07-11 02:29:21.715 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:21.751 [D] UploadWorker: processPhotoRecord upload | id=17 key=photos/2026/07/08/ps_test_fwd9ua_004__A6A7835.jpeg size=8163968
+2026-07-11 02:29:22.016 [D] GalleryRepository: loadMerged | uploaded=16 media=39 synced=16 cloudOnly=0 localOnly=23 firstBackupSince=0
+2026-07-11 02:29:22.017 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:22.019 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:22.023 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:22.036 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:22.225 [D] GalleryRepository: loadMerged | uploaded=16 media=39 synced=16 cloudOnly=0 localOnly=23 firstBackupSince=0
+2026-07-11 02:29:22.227 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:22.632 [I] UploadWorker: processRecord success [17/39] | id=17 filename=ps_test_fwd9ua_004__A6A7835.jpeg
+2026-07-11 02:29:22.633 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:22.639 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:22.642 [I] UploadWorker: processRecord start [18/39] | id=18 filename=ps_test_fwd9ua_002__A6A7844.jpeg type=photo status=pending retry=0
+2026-07-11 02:29:22.657 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:22.680 [D] UploadWorker: processPhotoRecord upload | id=18 key=photos/2026/07/08/ps_test_fwd9ua_002__A6A7844.jpeg size=6151118
+2026-07-11 02:29:22.913 [D] GalleryRepository: loadMerged | uploaded=17 media=39 synced=17 cloudOnly=0 localOnly=22 firstBackupSince=0
+2026-07-11 02:29:22.914 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:22.918 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:22.927 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:22.941 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:23.126 [D] GalleryRepository: loadMerged | uploaded=17 media=39 synced=17 cloudOnly=0 localOnly=22 firstBackupSince=0
+2026-07-11 02:29:23.127 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:23.173 [I] UploadWorker: processRecord success [18/39] | id=18 filename=ps_test_fwd9ua_002__A6A7844.jpeg
+2026-07-11 02:29:23.174 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:23.179 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:23.182 [I] UploadWorker: processRecord start [19/39] | id=19 filename=20260705_214455.jpg type=photo status=pending retry=0
+2026-07-11 02:29:23.193 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:23.213 [D] UploadWorker: processPhotoRecord upload | id=19 key=photos/2026/07/06/20260705_214455.jpg size=3766467
+2026-07-11 02:29:23.533 [D] GalleryRepository: loadMerged | uploaded=18 media=39 synced=18 cloudOnly=0 localOnly=21 firstBackupSince=0
+2026-07-11 02:29:23.534 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:23.536 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:23.540 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:23.552 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:23.758 [D] GalleryRepository: loadMerged | uploaded=18 media=39 synced=18 cloudOnly=0 localOnly=21 firstBackupSince=0
+2026-07-11 02:29:23.760 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:23.998 [I] UploadWorker: processRecord success [19/39] | id=19 filename=20260705_214455.jpg
+2026-07-11 02:29:24.002 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:24.008 [I] UploadWorker: processRecord start [20/39] | id=20 filename=companion_ui.png type=photo status=pending retry=0
+2026-07-11 02:29:24.010 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:24.026 [D] UploadWorker: processPhotoRecord upload | id=20 key=photos/2026/07/04/companion_ui.png size=83232
+2026-07-11 02:29:24.027 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:24.236 [D] GalleryRepository: loadMerged | uploaded=19 media=39 synced=19 cloudOnly=0 localOnly=20 firstBackupSince=0
+2026-07-11 02:29:24.238 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:24.241 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:24.246 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:24.258 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:24.478 [D] GalleryRepository: loadMerged | uploaded=19 media=39 synced=19 cloudOnly=0 localOnly=20 firstBackupSince=0
+2026-07-11 02:29:24.479 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:25.209 [I] UploadWorker: processRecord success [20/39] | id=20 filename=companion_ui.png
+2026-07-11 02:29:25.213 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:25.218 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:25.219 [I] UploadWorker: processRecord start [21/39] | id=21 filename=20260703_093534.jpg type=photo status=pending retry=0
+2026-07-11 02:29:25.237 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:25.242 [D] UploadWorker: processPhotoRecord upload | id=21 key=photos/2026/07/03/20260703_093534.jpg size=1460299
+2026-07-11 02:29:25.454 [D] GalleryRepository: loadMerged | uploaded=20 media=39 synced=20 cloudOnly=0 localOnly=19 firstBackupSince=0
+2026-07-11 02:29:25.455 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:25.457 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:25.463 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:25.475 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:25.708 [D] GalleryRepository: loadMerged | uploaded=20 media=39 synced=20 cloudOnly=0 localOnly=19 firstBackupSince=0
+2026-07-11 02:29:25.709 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:25.933 [I] UploadWorker: processRecord success [21/39] | id=21 filename=20260703_093534.jpg
+2026-07-11 02:29:25.934 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:25.940 [I] UploadWorker: processRecord start [22/39] | id=22 filename=20260703_093529.jpg type=photo status=pending retry=0
+2026-07-11 02:29:25.940 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:25.967 [D] UploadWorker: processPhotoRecord upload | id=22 key=photos/2026/07/03/20260703_093529.jpg size=3870723
+2026-07-11 02:29:25.974 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:26.308 [D] GalleryRepository: loadMerged | uploaded=21 media=39 synced=21 cloudOnly=0 localOnly=18 firstBackupSince=0
+2026-07-11 02:29:26.310 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:26.313 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:26.317 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:26.327 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:26.584 [D] GalleryRepository: loadMerged | uploaded=21 media=39 synced=21 cloudOnly=0 localOnly=18 firstBackupSince=0
+2026-07-11 02:29:26.585 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:27.063 [I] UploadWorker: processRecord success [22/39] | id=22 filename=20260703_093529.jpg
+2026-07-11 02:29:27.069 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:27.082 [I] UploadWorker: processRecord start [23/39] | id=23 filename=20260703_093526.jpg type=photo status=pending retry=0
+2026-07-11 02:29:27.083 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:27.114 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:27.137 [D] UploadWorker: processPhotoRecord upload | id=23 key=photos/2026/07/03/20260703_093526.jpg size=4318521
+2026-07-11 02:29:27.440 [D] GalleryRepository: loadMerged | uploaded=22 media=39 synced=22 cloudOnly=0 localOnly=17 firstBackupSince=0
+2026-07-11 02:29:27.441 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:27.443 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:27.448 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:27.459 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:27.750 [I] UploadWorker: processRecord success [23/39] | id=23 filename=20260703_093526.jpg
+2026-07-11 02:29:27.755 [I] UploadWorker: processRecord start [24/39] | id=24 filename=20260708_214706.mp4 type=video status=pending retry=0
+2026-07-11 02:29:27.768 [D] GalleryRepository: loadMerged | uploaded=22 media=39 synced=22 cloudOnly=0 localOnly=17 firstBackupSince=0
+2026-07-11 02:29:27.769 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:27.773 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:27.777 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:27.792 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:27.815 [I] UploadWorker: processVideoRecord start | id=24 filename=20260708_214706.mp4 size=38525311 durationMs=17034 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:29:28.164 [D] GalleryRepository: loadMerged | uploaded=23 media=39 synced=23 cloudOnly=0 localOnly=16 firstBackupSince=0
+2026-07-11 02:29:28.169 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:28.171 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:28.187 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:28.222 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:28.244 [I] UploadWorker: processVideoRecord upload | id=24 key=videos/2026/07/09/20260708_214706.mp4 size=38525311 compressed=false
+2026-07-11 02:29:28.586 [D] GalleryRepository: loadMerged | uploaded=23 media=39 synced=23 cloudOnly=0 localOnly=16 firstBackupSince=0
+2026-07-11 02:29:28.587 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:33.026 [I] UploadWorker: processVideoRecord success | id=24 key=videos/2026/07/09/20260708_214706.mp4 compressed=false
+2026-07-11 02:29:33.029 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:33.034 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:33.035 [I] UploadWorker: processRecord success [24/39] | id=24 filename=20260708_214706.mp4
+2026-07-11 02:29:33.042 [I] UploadWorker: processRecord start [25/39] | id=25 filename=20260708_214622.mp4 type=video status=pending retry=0
+2026-07-11 02:29:33.054 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:33.092 [I] UploadWorker: processVideoRecord start | id=25 filename=20260708_214622.mp4 size=82868967 durationMs=36777 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:29:33.372 [D] GalleryRepository: loadMerged | uploaded=24 media=39 synced=24 cloudOnly=0 localOnly=15 firstBackupSince=0
+2026-07-11 02:29:33.374 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:33.377 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:33.382 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:33.397 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:33.803 [I] UploadWorker: processVideoRecord upload | id=25 key=videos/2026/07/09/20260708_214622.mp4 size=82868967 compressed=false
+2026-07-11 02:29:33.843 [D] GalleryRepository: loadMerged | uploaded=24 media=39 synced=24 cloudOnly=0 localOnly=15 firstBackupSince=0
+2026-07-11 02:29:33.844 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:42.174 [I] UploadWorker: processVideoRecord success | id=25 key=videos/2026/07/09/20260708_214622.mp4 compressed=false
+2026-07-11 02:29:42.176 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:42.185 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:42.191 [I] UploadWorker: processRecord success [25/39] | id=25 filename=20260708_214622.mp4
+2026-07-11 02:29:42.198 [I] UploadWorker: processRecord start [26/39] | id=26 filename=20260708_214405.mp4 type=video status=pending retry=0
+2026-07-11 02:29:42.200 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:42.223 [I] UploadWorker: processVideoRecord start | id=26 filename=20260708_214405.mp4 size=29173386 durationMs=12926 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:29:42.450 [I] UploadWorker: processVideoRecord upload | id=26 key=videos/2026/07/09/20260708_214405.mp4 size=29173386 compressed=false
+2026-07-11 02:29:42.544 [D] GalleryRepository: loadMerged | uploaded=25 media=39 synced=25 cloudOnly=0 localOnly=14 firstBackupSince=0
+2026-07-11 02:29:42.545 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:42.547 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:42.552 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:42.569 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:42.926 [D] GalleryRepository: loadMerged | uploaded=25 media=39 synced=25 cloudOnly=0 localOnly=14 firstBackupSince=0
+2026-07-11 02:29:42.928 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:46.221 [I] UploadWorker: processVideoRecord success | id=26 key=videos/2026/07/09/20260708_214405.mp4 compressed=false
+2026-07-11 02:29:46.222 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:46.230 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:46.231 [I] UploadWorker: processRecord success [26/39] | id=26 filename=20260708_214405.mp4
+2026-07-11 02:29:46.241 [I] UploadWorker: processRecord start [27/39] | id=27 filename=20260708_213207.mp4 type=video status=pending retry=0
+2026-07-11 02:29:46.251 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:46.292 [I] UploadWorker: processVideoRecord start | id=27 filename=20260708_213207.mp4 size=18194731 durationMs=8038 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:29:46.450 [I] UploadWorker: processVideoRecord upload | id=27 key=videos/2026/07/09/20260708_213207.mp4 size=18194731 compressed=false
+2026-07-11 02:29:46.629 [D] GalleryRepository: loadMerged | uploaded=26 media=39 synced=26 cloudOnly=0 localOnly=13 firstBackupSince=0
+2026-07-11 02:29:46.630 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:46.632 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:46.637 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:46.650 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:47.064 [D] GalleryRepository: loadMerged | uploaded=26 media=39 synced=26 cloudOnly=0 localOnly=13 firstBackupSince=0
+2026-07-11 02:29:47.066 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:49.098 [I] UploadWorker: processVideoRecord success | id=27 key=videos/2026/07/09/20260708_213207.mp4 compressed=false
+2026-07-11 02:29:49.100 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:49.104 [I] UploadWorker: processRecord success [27/39] | id=27 filename=20260708_213207.mp4
+2026-07-11 02:29:49.109 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:49.114 [I] UploadWorker: processRecord start [28/39] | id=28 filename=20260708_213202.mp4 type=video status=pending retry=0
+2026-07-11 02:29:49.130 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:49.157 [I] UploadWorker: processVideoRecord start | id=28 filename=20260708_213202.mp4 size=3107876 durationMs=1237 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:29:49.194 [I] UploadWorker: processVideoRecord upload | id=28 key=videos/2026/07/09/20260708_213202.mp4 size=3107876 compressed=false
+2026-07-11 02:29:49.528 [D] GalleryRepository: loadMerged | uploaded=27 media=39 synced=27 cloudOnly=0 localOnly=12 firstBackupSince=0
+2026-07-11 02:29:49.535 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:49.537 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:49.542 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:49.556 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:49.957 [D] GalleryRepository: loadMerged | uploaded=27 media=39 synced=27 cloudOnly=0 localOnly=12 firstBackupSince=0
+2026-07-11 02:29:49.959 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:50.364 [I] UploadWorker: processVideoRecord success | id=28 key=videos/2026/07/09/20260708_213202.mp4 compressed=false
+2026-07-11 02:29:50.365 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:50.366 [I] UploadWorker: processRecord success [28/39] | id=28 filename=20260708_213202.mp4
+2026-07-11 02:29:50.378 [I] UploadWorker: processRecord start [29/39] | id=29 filename=20260708_212633.mp4 type=video status=pending retry=0
+2026-07-11 02:29:50.384 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:50.408 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:50.454 [I] UploadWorker: processVideoRecord start | id=29 filename=20260708_212633.mp4 size=162354167 durationMs=75259 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:29:50.958 [D] GalleryRepository: loadMerged | uploaded=28 media=39 synced=28 cloudOnly=0 localOnly=11 firstBackupSince=0
+2026-07-11 02:29:50.960 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:50.962 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:29:50.985 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:29:51.076 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:29:51.518 [D] GalleryRepository: loadMerged | uploaded=28 media=39 synced=28 cloudOnly=0 localOnly=11 firstBackupSince=0
+2026-07-11 02:29:51.519 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:29:51.884 [I] UploadWorker: processVideoRecord upload | id=29 key=videos/2026/07/09/20260708_212633.mp4 size=162354167 compressed=false
+2026-07-11 02:30:04.488 [I] UploadWorker: processVideoRecord success | id=29 key=videos/2026/07/09/20260708_212633.mp4 compressed=false
+2026-07-11 02:30:04.489 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:30:04.494 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:30:04.507 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:30:04.520 [I] UploadWorker: processRecord success [29/39] | id=29 filename=20260708_212633.mp4
+2026-07-11 02:30:04.527 [I] UploadWorker: processRecord start [30/39] | id=30 filename=20260708_212051.mp4 type=video status=pending retry=0
+2026-07-11 02:30:04.565 [I] UploadWorker: processVideoRecord start | id=30 filename=20260708_212051.mp4 size=132188140 durationMs=61012 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:30:04.875 [D] GalleryRepository: loadMerged | uploaded=29 media=39 synced=29 cloudOnly=0 localOnly=10 firstBackupSince=0
+2026-07-11 02:30:04.877 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:30:04.881 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:30:04.886 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:30:04.897 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:30:05.501 [D] GalleryRepository: loadMerged | uploaded=29 media=39 synced=29 cloudOnly=0 localOnly=10 firstBackupSince=0
+2026-07-11 02:30:05.506 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:30:05.850 [I] UploadWorker: processVideoRecord upload | id=30 key=videos/2026/07/09/20260708_212051.mp4 size=132188140 compressed=false
+2026-07-11 02:30:26.291 [I] UploadWorker: processVideoRecord success | id=30 key=videos/2026/07/09/20260708_212051.mp4 compressed=false
+2026-07-11 02:30:26.321 [I] UploadWorker: processRecord success [30/39] | id=30 filename=20260708_212051.mp4
+2026-07-11 02:30:26.327 [I] UploadWorker: processRecord start [31/39] | id=31 filename=20260708_211837.mp4 type=video status=pending retry=0
+2026-07-11 02:30:26.379 [I] UploadWorker: processVideoRecord start | id=31 filename=20260708_211837.mp4 size=76112292 durationMs=35057 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:30:26.977 [I] UploadWorker: processVideoRecord upload | id=31 key=videos/2026/07/09/20260708_211837.mp4 size=76112292 compressed=false
+2026-07-11 02:30:43.768 [I] UploadWorker: processVideoRecord success | id=31 key=videos/2026/07/09/20260708_211837.mp4 compressed=false
+2026-07-11 02:30:43.788 [I] UploadWorker: processRecord success [31/39] | id=31 filename=20260708_211837.mp4
+2026-07-11 02:30:43.797 [I] UploadWorker: processRecord start [32/39] | id=32 filename=20260708_211631.mp4 type=video status=pending retry=0
+2026-07-11 02:30:43.842 [I] UploadWorker: processVideoRecord start | id=32 filename=20260708_211631.mp4 size=73429585 durationMs=33862 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:30:44.407 [I] UploadWorker: processVideoRecord upload | id=32 key=videos/2026/07/09/20260708_211631.mp4 size=73429585 compressed=false
+2026-07-11 02:30:59.534 [I] UploadWorker: processVideoRecord success | id=32 key=videos/2026/07/09/20260708_211631.mp4 compressed=false
+2026-07-11 02:30:59.553 [I] UploadWorker: processRecord success [32/39] | id=32 filename=20260708_211631.mp4
+2026-07-11 02:30:59.558 [I] UploadWorker: processRecord start [33/39] | id=33 filename=20260708_211606.mp4 type=video status=pending retry=0
+2026-07-11 02:30:59.607 [I] UploadWorker: processVideoRecord start | id=33 filename=20260708_211606.mp4 size=24695946 durationMs=11390 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:30:59.762 [I] UploadWorker: processVideoRecord upload | id=33 key=videos/2026/07/09/20260708_211606.mp4 size=24695946 compressed=false
+2026-07-11 02:31:07.096 [I] UploadWorker: processVideoRecord success | id=33 key=videos/2026/07/09/20260708_211606.mp4 compressed=false
+2026-07-11 02:31:07.111 [I] UploadWorker: processRecord success [33/39] | id=33 filename=20260708_211606.mp4
+2026-07-11 02:31:07.117 [I] UploadWorker: processRecord start [34/39] | id=34 filename=20260708_210810.mp4 type=video status=pending retry=0
+2026-07-11 02:31:07.180 [I] UploadWorker: processVideoRecord start | id=34 filename=20260708_210810.mp4 size=875107415 durationMs=405862 thresholdMin=2 qualityMode=duration_based shouldCompress=true
+2026-07-11 02:32:25.750 [I] UploadWorker: processVideoRecord transcode success | id=34 output=216164274bytes
+2026-07-11 02:32:25.751 [I] UploadWorker: processVideoRecord upload | id=34 key=videos/2026/07/09/20260708_210810.compressed.mp4 size=216164274 compressed=true
+2026-07-11 02:33:31.838 [I] UploadWorker: processVideoRecord success | id=34 key=videos/2026/07/09/20260708_210810.compressed.mp4 compressed=true
+2026-07-11 02:33:31.876 [I] UploadWorker: processRecord success [34/39] | id=34 filename=20260708_210810.mp4
+2026-07-11 02:33:31.883 [I] UploadWorker: processRecord start [35/39] | id=35 filename=20260708_205133.mp4 type=video status=pending retry=0
+2026-07-11 02:33:31.916 [I] UploadWorker: processVideoRecord start | id=35 filename=20260708_205133.mp4 size=725344484 durationMs=335325 thresholdMin=2 qualityMode=duration_based shouldCompress=true
+2026-07-11 02:34:22.918 [I] UploadForegroundService: start requested
+2026-07-11 02:34:22.933 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:34:22.945 [I] UploadForegroundService: onStartCommand | action=null startId=3
+2026-07-11 02:34:22.957 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:34:23.046 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:34:24.760 [D] GalleryRepository: loadMerged | uploaded=34 media=39 synced=34 cloudOnly=0 localOnly=5 firstBackupSince=0
+2026-07-11 02:34:24.767 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:34:42.066 [I] UploadWorker: processVideoRecord transcode success | id=35 output=179206402bytes
+2026-07-11 02:34:42.069 [I] UploadWorker: processVideoRecord upload | id=35 key=videos/2026/07/09/20260708_205133.compressed.mp4 size=179206402 compressed=true
+2026-07-11 02:35:04.054 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-11 02:35:04.063 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-11 02:35:07.084 [I] UploadForegroundService: handleMediaChange start | lastScan=1783761388118 sinceArg=1783761388118 bucketCount=0 firstBackupSince=0
+2026-07-11 02:35:07.093 [I] MediaStoreScanner: scanImages | since=1783761388118 dateColumn=date_added bucketCount=0 buckets=
+2026-07-11 02:35:07.112 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-11 02:35:07.122 [I] MediaStoreScanner: scanVideos | since=1783761388118 dateColumn=date_added bucketCount=0
+2026-07-11 02:35:07.130 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-11 02:35:07.134 [I] UploadForegroundService: scan complete | items=0
+2026-07-11 02:35:07.146 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783761388118
+2026-07-11 02:35:07.150 [I] LocalDeletionSyncHelper: sync skipped | disabled
+2026-07-11 02:35:07.152 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-11 02:35:07.157 [I] UploadForegroundService: triggerWorker | isProcessing=true
+2026-07-11 02:35:08.651 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:08.688 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:08.712 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:09.457 [D] GalleryRepository: loadMerged | uploaded=34 media=37 synced=32 cloudOnly=2 localOnly=5 firstBackupSince=0
+2026-07-11 02:35:09.459 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:15.549 [I] UploadWorker: processVideoRecord success | id=35 key=videos/2026/07/09/20260708_205133.compressed.mp4 compressed=true
+2026-07-11 02:35:15.552 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:15.566 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:15.583 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:15.600 [I] UploadWorker: processRecord success [35/39] | id=35 filename=20260708_205133.mp4
+2026-07-11 02:35:15.629 [I] UploadWorker: processRecord start [36/39] | id=36 filename=20260708_205124.mp4 type=video status=pending retry=0
+2026-07-11 02:35:15.700 [I] UploadWorker: processVideoRecord start | id=36 filename=20260708_205124.mp4 size=8248414 durationMs=3733 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:35:15.794 [I] UploadWorker: processVideoRecord upload | id=36 key=videos/2026/07/09/20260708_205124.mp4 size=8248414 compressed=false
+2026-07-11 02:35:16.297 [D] GalleryRepository: loadMerged | uploaded=35 media=37 synced=33 cloudOnly=2 localOnly=4 firstBackupSince=0
+2026-07-11 02:35:16.299 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:16.303 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:16.312 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:16.332 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:17.121 [D] GalleryRepository: loadMerged | uploaded=35 media=37 synced=33 cloudOnly=2 localOnly=4 firstBackupSince=0
+2026-07-11 02:35:17.123 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:17.851 [I] UploadWorker: processVideoRecord success | id=36 key=videos/2026/07/09/20260708_205124.mp4 compressed=false
+2026-07-11 02:35:17.853 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:17.854 [I] UploadWorker: processRecord success [36/39] | id=36 filename=20260708_205124.mp4
+2026-07-11 02:35:17.862 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:17.866 [I] UploadWorker: processRecord start [37/39] | id=37 filename=ps_test_fwd9ua_003_IMG_7907.MOV type=video status=pending retry=0
+2026-07-11 02:35:17.884 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:17.907 [I] UploadWorker: processVideoRecord start | id=37 filename=ps_test_fwd9ua_003_IMG_7907.MOV size=28980373 durationMs=107416 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:35:18.219 [I] UploadWorker: processVideoRecord upload | id=37 key=videos/2021/02/17/ps_test_fwd9ua_003_IMG_7907.MOV size=28980373 compressed=false
+2026-07-11 02:35:18.779 [D] GalleryRepository: loadMerged | uploaded=36 media=37 synced=34 cloudOnly=2 localOnly=3 firstBackupSince=0
+2026-07-11 02:35:18.782 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:18.786 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:18.798 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:18.826 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:19.602 [D] GalleryRepository: loadMerged | uploaded=36 media=37 synced=34 cloudOnly=2 localOnly=3 firstBackupSince=0
+2026-07-11 02:35:19.604 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:22.425 [I] UploadWorker: processVideoRecord success | id=37 key=videos/2021/02/17/ps_test_fwd9ua_003_IMG_7907.MOV compressed=false
+2026-07-11 02:35:22.428 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:22.435 [I] UploadWorker: processRecord success [37/39] | id=37 filename=ps_test_fwd9ua_003_IMG_7907.MOV
+2026-07-11 02:35:22.437 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:22.446 [I] UploadWorker: processRecord start [38/39] | id=38 filename=ps_test_fwd9ua_001_1620522229.mp4 type=video status=pending retry=0
+2026-07-11 02:35:22.458 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:22.494 [I] UploadWorker: processVideoRecord start | id=38 filename=ps_test_fwd9ua_001_1620522229.mp4 size=71065964 durationMs=29004 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:35:23.268 [D] GalleryRepository: loadMerged | uploaded=37 media=37 synced=35 cloudOnly=2 localOnly=2 firstBackupSince=0
+2026-07-11 02:35:23.270 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:23.273 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:23.285 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:23.336 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:23.349 [I] UploadWorker: processVideoRecord upload | id=38 key=videos/2021/05/09/ps_test_fwd9ua_001_1620522229.mp4 size=71065964 compressed=false
+2026-07-11 02:35:24.368 [D] GalleryRepository: loadMerged | uploaded=37 media=37 synced=35 cloudOnly=2 localOnly=2 firstBackupSince=0
+2026-07-11 02:35:24.373 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:34.378 [I] UploadWorker: processVideoRecord success | id=38 key=videos/2021/05/09/ps_test_fwd9ua_001_1620522229.mp4 compressed=false
+2026-07-11 02:35:34.381 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:34.390 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:34.401 [I] UploadWorker: processRecord success [38/39] | id=38 filename=ps_test_fwd9ua_001_1620522229.mp4
+2026-07-11 02:35:34.408 [I] UploadWorker: processRecord start [39/39] | id=39 filename=20260703_093601.mp4 type=video status=pending retry=0
+2026-07-11 02:35:34.410 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:34.461 [I] UploadWorker: processVideoRecord start | id=39 filename=20260703_093601.mp4 size=32751801 durationMs=15018 thresholdMin=2 qualityMode=duration_based shouldCompress=false
+2026-07-11 02:35:34.823 [I] UploadWorker: processVideoRecord upload | id=39 key=videos/2026/07/03/20260703_093601.mp4 size=32751801 compressed=false
+2026-07-11 02:35:35.259 [D] GalleryRepository: loadMerged | uploaded=38 media=37 synced=36 cloudOnly=2 localOnly=1 firstBackupSince=0
+2026-07-11 02:35:35.270 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:35.276 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:35.287 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:35.307 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:36.185 [D] GalleryRepository: loadMerged | uploaded=38 media=37 synced=36 cloudOnly=2 localOnly=1 firstBackupSince=0
+2026-07-11 02:35:36.188 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:35:39.849 [I] UploadWorker: processVideoRecord success | id=39 key=videos/2026/07/03/20260703_093601.mp4 compressed=false
+2026-07-11 02:35:39.853 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:35:39.865 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:35:39.876 [I] UploadWorker: processRecord success [39/39] | id=39 filename=20260703_093601.mp4
+2026-07-11 02:35:39.877 [I] UploadWorker: processQueue end | success=39 permanentFail=0
+2026-07-11 02:35:39.899 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:35:39.935 [D] UploadModeGate: decide=UploadNow | mode=immediate wifiOnly=false unmetered=true
+2026-07-11 02:35:39.937 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-11 02:35:39.944 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-11 02:35:40.929 [D] GalleryRepository: loadMerged | uploaded=39 media=37 synced=37 cloudOnly=2 localOnly=0 firstBackupSince=0
+2026-07-11 02:35:40.931 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:36:00.318 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:36:00.343 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:36:00.422 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:36:01.072 [D] GalleryRepository: loadMerged | uploaded=39 media=37 synced=37 cloudOnly=2 localOnly=0 firstBackupSince=0
+2026-07-11 02:36:01.074 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:36:04.067 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:36:04.085 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:36:04.119 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:36:04.889 [D] GalleryRepository: loadMerged | uploaded=39 media=37 synced=37 cloudOnly=2 localOnly=0 firstBackupSince=0
+2026-07-11 02:36:04.891 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:36:16.172 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-11 02:36:16.175 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-11 02:36:19.192 [I] UploadForegroundService: handleMediaChange start | lastScan=1783762507135 sinceArg=1783762507135 bucketCount=0 firstBackupSince=0
+2026-07-11 02:36:19.195 [I] MediaStoreScanner: scanImages | since=1783762507135 dateColumn=date_added bucketCount=0 buckets=
+2026-07-11 02:36:19.213 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-11 02:36:19.224 [I] MediaStoreScanner: scanVideos | since=1783762507135 dateColumn=date_added bucketCount=0
+2026-07-11 02:36:19.235 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-11 02:36:19.242 [I] UploadForegroundService: scan complete | items=0
+2026-07-11 02:36:19.246 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783762507135
+2026-07-11 02:36:19.247 [I] LocalDeletionSyncHelper: sync skipped | disabled
+2026-07-11 02:36:19.247 [I] UploadForegroundService: localDeletionSync | checked=0 cloudDeleted=0
+2026-07-11 02:36:19.255 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-11 02:36:19.266 [D] UploadModeGate: decide=UploadNow | mode=immediate wifiOnly=false unmetered=true
+2026-07-11 02:36:19.268 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-11 02:36:19.275 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-11 02:36:19.899 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:36:19.930 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:36:19.965 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:36:20.500 [D] GalleryRepository: loadMerged | uploaded=39 media=39 synced=39 cloudOnly=0 localOnly=0 firstBackupSince=0
+2026-07-11 02:36:20.501 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:36:27.062 [I] UploadForegroundService: start requested
+2026-07-11 02:36:27.184 [I] FileLogger: Diagnostics started
+2026-07-11 02:36:27.316 [I] UploadForegroundService: onStartCommand | action=null startId=4
+2026-07-11 02:36:27.336 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:36:27.353 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:36:27.372 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:36:27.537 [I] FolderChangeWorker: doWork start | added=0 removed=0
+2026-07-11 02:36:27.539 [I] FolderChangeWorker: doWork success
+2026-07-11 02:36:27.997 [D] GalleryRepository: loadMerged | uploaded=39 media=39 synced=39 cloudOnly=0 localOnly=0 firstBackupSince=0
+2026-07-11 02:36:27.999 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:36:38.012 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:36:38.025 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:36:38.047 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:36:38.549 [D] GalleryRepository: loadMerged | uploaded=39 media=39 synced=39 cloudOnly=0 localOnly=0 firstBackupSince=0
+2026-07-11 02:36:38.550 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
+2026-07-11 02:37:04.783 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-11 02:37:04.783 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-11 02:37:07.794 [I] UploadForegroundService: handleMediaChange start | lastScan=1783762579244 sinceArg=1783762579244 bucketCount=0 firstBackupSince=0
+2026-07-11 02:37:07.795 [I] MediaStoreScanner: scanImages | since=1783762579244 dateColumn=date_added bucketCount=0 buckets=
+2026-07-11 02:37:07.803 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-11 02:37:07.809 [I] MediaStoreScanner: scanVideos | since=1783762579244 dateColumn=date_added bucketCount=0
+2026-07-11 02:37:07.817 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-11 02:37:07.820 [I] UploadForegroundService: scan complete | items=0
+2026-07-11 02:37:07.824 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783762579244
+2026-07-11 02:37:07.831 [I] LocalDeletionSyncHelper: sync start | count=39
+2026-07-11 02:37:08.187 [I] LocalDeletionSyncHelper: sync cloud deleted | id=1
+2026-07-11 02:37:08.359 [I] LocalDeletionSyncHelper: sync cloud deleted | id=2
+2026-07-11 02:37:08.374 [D] LocalDeletionSyncHelper: sync local present | id=3 uri=content://media/external/images/media/204
+2026-07-11 02:37:08.393 [D] LocalDeletionSyncHelper: sync local present | id=4 uri=content://media/external/images/media/203
+2026-07-11 02:37:08.412 [D] LocalDeletionSyncHelper: sync local present | id=5 uri=content://media/external/images/media/202
+2026-07-11 02:37:08.429 [D] LocalDeletionSyncHelper: sync local present | id=6 uri=content://media/external/images/media/201
+2026-07-11 02:37:08.445 [D] LocalDeletionSyncHelper: sync local present | id=7 uri=content://media/external/images/media/200
+2026-07-11 02:37:08.457 [D] LocalDeletionSyncHelper: sync local present | id=8 uri=content://media/external/images/media/188
+2026-07-11 02:37:08.470 [D] LocalDeletionSyncHelper: sync local present | id=9 uri=content://media/external/images/media/187
+2026-07-11 02:37:08.480 [D] LocalDeletionSyncHelper: sync local present | id=10 uri=content://media/external/images/media/186
+2026-07-11 02:37:08.492 [D] LocalDeletionSyncHelper: sync local present | id=11 uri=content://media/external/images/media/185
+2026-07-11 02:37:08.503 [D] LocalDeletionSyncHelper: sync local present | id=12 uri=content://media/external/images/media/184
+2026-07-11 02:37:08.514 [D] LocalDeletionSyncHelper: sync local present | id=13 uri=content://media/external/images/media/180
+2026-07-11 02:37:08.525 [D] LocalDeletionSyncHelper: sync local present | id=14 uri=content://media/external/images/media/158
+2026-07-11 02:37:08.538 [D] LocalDeletionSyncHelper: sync local present | id=15 uri=content://media/external/images/media/153
+2026-07-11 02:37:08.565 [D] LocalDeletionSyncHelper: sync local present | id=16 uri=content://media/external/images/media/151
+2026-07-11 02:37:08.580 [D] LocalDeletionSyncHelper: sync local present | id=17 uri=content://media/external/images/media/150
+2026-07-11 02:37:08.593 [D] LocalDeletionSyncHelper: sync local present | id=18 uri=content://media/external/images/media/148
+2026-07-11 02:37:08.605 [D] LocalDeletionSyncHelper: sync local present | id=19 uri=content://media/external/images/media/136
+2026-07-11 02:37:08.618 [D] LocalDeletionSyncHelper: sync local present | id=20 uri=content://media/external/images/media/27
+2026-07-11 02:37:08.629 [D] LocalDeletionSyncHelper: sync local present | id=21 uri=content://media/external/images/media/23
+2026-07-11 02:37:08.642 [D] LocalDeletionSyncHelper: sync local present | id=22 uri=content://media/external/images/media/22
+2026-07-11 02:37:08.652 [D] LocalDeletionSyncHelper: sync local present | id=23 uri=content://media/external/images/media/21
+2026-07-11 02:37:08.664 [D] LocalDeletionSyncHelper: sync local present | id=24 uri=content://media/external/video/media/197
+2026-07-11 02:37:08.674 [D] LocalDeletionSyncHelper: sync local present | id=25 uri=content://media/external/video/media/196
+2026-07-11 02:37:08.686 [D] LocalDeletionSyncHelper: sync local present | id=26 uri=content://media/external/video/media/193
+2026-07-11 02:37:08.698 [D] LocalDeletionSyncHelper: sync local present | id=27 uri=content://media/external/video/media/189
+2026-07-11 02:37:08.710 [D] LocalDeletionSyncHelper: sync local present | id=28 uri=content://media/external/video/media/183
+2026-07-11 02:37:08.722 [D] LocalDeletionSyncHelper: sync local present | id=29 uri=content://media/external/video/media/173
+2026-07-11 02:37:08.734 [D] LocalDeletionSyncHelper: sync local present | id=30 uri=content://media/external/video/media/170
+2026-07-11 02:37:08.747 [D] LocalDeletionSyncHelper: sync local present | id=31 uri=content://media/external/video/media/168
+2026-07-11 02:37:08.758 [D] LocalDeletionSyncHelper: sync local present | id=32 uri=content://media/external/video/media/165
+2026-07-11 02:37:08.770 [D] LocalDeletionSyncHelper: sync local present | id=33 uri=content://media/external/video/media/164
+2026-07-11 02:37:08.783 [D] LocalDeletionSyncHelper: sync local present | id=34 uri=content://media/external/video/media/162
+2026-07-11 02:37:08.796 [D] LocalDeletionSyncHelper: sync local present | id=35 uri=content://media/external/video/media/156
+2026-07-11 02:37:08.809 [D] LocalDeletionSyncHelper: sync local present | id=36 uri=content://media/external/video/media/155
+2026-07-11 02:37:08.822 [D] LocalDeletionSyncHelper: sync local present | id=37 uri=content://media/external/video/media/149
+2026-07-11 02:37:08.832 [D] LocalDeletionSyncHelper: sync local present | id=38 uri=content://media/external/video/media/147
+2026-07-11 02:37:08.844 [D] LocalDeletionSyncHelper: sync local present | id=39 uri=content://media/external/video/media/24
+2026-07-11 02:37:08.845 [I] LocalDeletionSyncHelper: sync complete | checked=39 cloudDeleted=2
+2026-07-11 02:37:08.845 [I] UploadForegroundService: localDeletionSync | checked=39 cloudDeleted=2
+2026-07-11 02:37:08.846 [I] UploadForegroundService: localDeletionSync scheduled re-check | delay=10000ms
+2026-07-11 02:37:08.846 [I] RestoreDetectionHelper: checkRestored start | candidates=2
+2026-07-11 02:37:08.852 [D] RestoreDetectionHelper: checkRestored not found | filename=20260711_021620.jpg
+2026-07-11 02:37:08.858 [D] RestoreDetectionHelper: checkRestored not found | filename=20260711_021627.jpg
+2026-07-11 02:37:08.859 [I] RestoreDetectionHelper: checkRestored complete | restored=0
+2026-07-11 02:37:08.859 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-11 02:37:08.863 [D] UploadModeGate: decide=UploadNow | mode=immediate wifiOnly=false unmetered=true
+2026-07-11 02:37:08.863 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-11 02:37:08.865 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-11 02:37:10.527 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:37:10.536 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:37:10.557 [D] GalleryRepository: queryAllMediaStorePhotos result | count=37
+2026-07-11 02:37:11.114 [D] GalleryRepository: loadMerged | uploaded=37 media=37 synced=37 cloudOnly=0 localOnly=0 firstBackupSince=0
+2026-07-11 02:37:11.116 [D] GalleryRepository: loadAndCache end | mode=MERGED count=37
+2026-07-11 02:37:18.851 [I] UploadForegroundService: handleMediaChange start | lastScan=1783762627821 sinceArg=1783762627821 bucketCount=0 firstBackupSince=0
+2026-07-11 02:37:18.852 [I] MediaStoreScanner: scanImages | since=1783762627821 dateColumn=date_added bucketCount=0 buckets=
+2026-07-11 02:37:18.862 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-11 02:37:18.870 [I] MediaStoreScanner: scanVideos | since=1783762627821 dateColumn=date_added bucketCount=0
+2026-07-11 02:37:18.875 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-11 02:37:18.883 [I] UploadForegroundService: scan complete | items=0
+2026-07-11 02:37:18.886 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783762627821
+2026-07-11 02:37:18.894 [I] LocalDeletionSyncHelper: sync start | count=37
+2026-07-11 02:37:18.927 [D] LocalDeletionSyncHelper: sync local present | id=3 uri=content://media/external/images/media/204
+2026-07-11 02:37:18.949 [D] LocalDeletionSyncHelper: sync local present | id=4 uri=content://media/external/images/media/203
+2026-07-11 02:37:18.973 [D] LocalDeletionSyncHelper: sync local present | id=5 uri=content://media/external/images/media/202
+2026-07-11 02:37:18.994 [D] LocalDeletionSyncHelper: sync local present | id=6 uri=content://media/external/images/media/201
+2026-07-11 02:37:19.012 [D] LocalDeletionSyncHelper: sync local present | id=7 uri=content://media/external/images/media/200
+2026-07-11 02:37:19.026 [D] LocalDeletionSyncHelper: sync local present | id=8 uri=content://media/external/images/media/188
+2026-07-11 02:37:19.040 [D] LocalDeletionSyncHelper: sync local present | id=9 uri=content://media/external/images/media/187
+2026-07-11 02:37:19.053 [D] LocalDeletionSyncHelper: sync local present | id=10 uri=content://media/external/images/media/186
+2026-07-11 02:37:19.066 [D] LocalDeletionSyncHelper: sync local present | id=11 uri=content://media/external/images/media/185
+2026-07-11 02:37:19.078 [D] LocalDeletionSyncHelper: sync local present | id=12 uri=content://media/external/images/media/184
+2026-07-11 02:37:19.092 [D] LocalDeletionSyncHelper: sync local present | id=13 uri=content://media/external/images/media/180
+2026-07-11 02:37:19.104 [D] LocalDeletionSyncHelper: sync local present | id=14 uri=content://media/external/images/media/158
+2026-07-11 02:37:19.117 [D] LocalDeletionSyncHelper: sync local present | id=15 uri=content://media/external/images/media/153
+2026-07-11 02:37:19.132 [D] LocalDeletionSyncHelper: sync local present | id=16 uri=content://media/external/images/media/151
+2026-07-11 02:37:19.153 [D] LocalDeletionSyncHelper: sync local present | id=17 uri=content://media/external/images/media/150
+2026-07-11 02:37:19.173 [D] LocalDeletionSyncHelper: sync local present | id=18 uri=content://media/external/images/media/148
+2026-07-11 02:37:19.187 [D] LocalDeletionSyncHelper: sync local present | id=19 uri=content://media/external/images/media/136
+2026-07-11 02:37:19.202 [D] LocalDeletionSyncHelper: sync local present | id=20 uri=content://media/external/images/media/27
+2026-07-11 02:37:19.229 [D] LocalDeletionSyncHelper: sync local present | id=21 uri=content://media/external/images/media/23
+2026-07-11 02:37:19.243 [D] LocalDeletionSyncHelper: sync local present | id=22 uri=content://media/external/images/media/22
+2026-07-11 02:37:19.256 [D] LocalDeletionSyncHelper: sync local present | id=23 uri=content://media/external/images/media/21
+2026-07-11 02:37:19.268 [D] LocalDeletionSyncHelper: sync local present | id=24 uri=content://media/external/video/media/197
+2026-07-11 02:37:19.279 [D] LocalDeletionSyncHelper: sync local present | id=25 uri=content://media/external/video/media/196
+2026-07-11 02:37:19.290 [D] LocalDeletionSyncHelper: sync local present | id=26 uri=content://media/external/video/media/193
+2026-07-11 02:37:19.301 [D] LocalDeletionSyncHelper: sync local present | id=27 uri=content://media/external/video/media/189
+2026-07-11 02:37:19.312 [D] LocalDeletionSyncHelper: sync local present | id=28 uri=content://media/external/video/media/183
+2026-07-11 02:37:19.323 [D] LocalDeletionSyncHelper: sync local present | id=29 uri=content://media/external/video/media/173
+2026-07-11 02:37:19.335 [D] LocalDeletionSyncHelper: sync local present | id=30 uri=content://media/external/video/media/170
+2026-07-11 02:37:19.346 [D] LocalDeletionSyncHelper: sync local present | id=31 uri=content://media/external/video/media/168
+2026-07-11 02:37:19.357 [D] LocalDeletionSyncHelper: sync local present | id=32 uri=content://media/external/video/media/165
+2026-07-11 02:37:19.368 [D] LocalDeletionSyncHelper: sync local present | id=33 uri=content://media/external/video/media/164
+2026-07-11 02:37:19.379 [D] LocalDeletionSyncHelper: sync local present | id=34 uri=content://media/external/video/media/162
+2026-07-11 02:37:19.391 [D] LocalDeletionSyncHelper: sync local present | id=35 uri=content://media/external/video/media/156
+2026-07-11 02:37:19.402 [D] LocalDeletionSyncHelper: sync local present | id=36 uri=content://media/external/video/media/155
+2026-07-11 02:37:19.414 [D] LocalDeletionSyncHelper: sync local present | id=37 uri=content://media/external/video/media/149
+2026-07-11 02:37:19.424 [D] LocalDeletionSyncHelper: sync local present | id=38 uri=content://media/external/video/media/147
+2026-07-11 02:37:19.435 [D] LocalDeletionSyncHelper: sync local present | id=39 uri=content://media/external/video/media/24
+2026-07-11 02:37:19.436 [I] LocalDeletionSyncHelper: sync complete | checked=37 cloudDeleted=0
+2026-07-11 02:37:19.436 [I] UploadForegroundService: localDeletionSync | checked=37 cloudDeleted=0
+2026-07-11 02:37:19.437 [I] RestoreDetectionHelper: checkRestored start | candidates=2
+2026-07-11 02:37:19.443 [D] RestoreDetectionHelper: checkRestored not found | filename=20260711_021620.jpg
+2026-07-11 02:37:19.448 [D] RestoreDetectionHelper: checkRestored not found | filename=20260711_021627.jpg
+2026-07-11 02:37:19.448 [I] RestoreDetectionHelper: checkRestored complete | restored=0
+2026-07-11 02:37:19.449 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-11 02:37:19.452 [D] UploadModeGate: decide=UploadNow | mode=immediate wifiOnly=false unmetered=true
+2026-07-11 02:37:19.452 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-11 02:37:19.454 [I] UploadWorker: processQueue queue | pending=0 retryable=0 total=0 afterBucketFilter=0 skipped=0
+2026-07-11 02:37:25.891 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-11 02:37:25.891 [I] UploadForegroundService: scheduleDebouncedScan | debounce=3000ms
+2026-07-11 02:37:28.900 [I] UploadForegroundService: handleMediaChange start | lastScan=1783762638884 sinceArg=1783762638884 bucketCount=0 firstBackupSince=0
+2026-07-11 02:37:28.901 [I] MediaStoreScanner: scanImages | since=1783762638884 dateColumn=date_added bucketCount=0 buckets=
+2026-07-11 02:37:28.910 [I] MediaStoreScanner: scanImages result | count=0
+2026-07-11 02:37:28.915 [I] MediaStoreScanner: scanVideos | since=1783762638884 dateColumn=date_added bucketCount=0
+2026-07-11 02:37:28.922 [I] MediaStoreScanner: scanVideos result | count=0 skippedZeroSize=0 
+2026-07-11 02:37:28.926 [I] UploadForegroundService: scan complete | items=0
+2026-07-11 02:37:28.928 [I] UploadForegroundService: handleMediaChange end | enqueued=0 duplicates=0 outOfScope=0 newLastScan=1783762638884
+2026-07-11 02:37:28.932 [I] LocalDeletionSyncHelper: sync start | count=37
+2026-07-11 02:37:28.947 [D] LocalDeletionSyncHelper: sync local present | id=3 uri=content://media/external/images/media/204
+2026-07-11 02:37:28.970 [D] LocalDeletionSyncHelper: sync local present | id=4 uri=content://media/external/images/media/203
+2026-07-11 02:37:28.981 [D] LocalDeletionSyncHelper: sync local present | id=5 uri=content://media/external/images/media/202
+2026-07-11 02:37:28.992 [D] LocalDeletionSyncHelper: sync local present | id=6 uri=content://media/external/images/media/201
+2026-07-11 02:37:29.003 [D] LocalDeletionSyncHelper: sync local present | id=7 uri=content://media/external/images/media/200
+2026-07-11 02:37:29.014 [D] LocalDeletionSyncHelper: sync local present | id=8 uri=content://media/external/images/media/188
+2026-07-11 02:37:29.025 [D] LocalDeletionSyncHelper: sync local present | id=9 uri=content://media/external/images/media/187
+2026-07-11 02:37:29.036 [D] LocalDeletionSyncHelper: sync local present | id=10 uri=content://media/external/images/media/186
+2026-07-11 02:37:29.048 [D] LocalDeletionSyncHelper: sync local present | id=11 uri=content://media/external/images/media/185
+2026-07-11 02:37:29.059 [D] LocalDeletionSyncHelper: sync local present | id=12 uri=content://media/external/images/media/184
+2026-07-11 02:37:29.071 [D] LocalDeletionSyncHelper: sync local present | id=13 uri=content://media/external/images/media/180
+2026-07-11 02:37:29.082 [D] LocalDeletionSyncHelper: sync local present | id=14 uri=content://media/external/images/media/158
+2026-07-11 02:37:29.092 [D] LocalDeletionSyncHelper: sync local present | id=15 uri=content://media/external/images/media/153
+2026-07-11 02:37:29.107 [D] LocalDeletionSyncHelper: sync local present | id=16 uri=content://media/external/images/media/151
+2026-07-11 02:37:29.122 [D] LocalDeletionSyncHelper: sync local present | id=17 uri=content://media/external/images/media/150
+2026-07-11 02:37:29.136 [D] LocalDeletionSyncHelper: sync local present | id=18 uri=content://media/external/images/media/148
+2026-07-11 02:37:29.147 [D] LocalDeletionSyncHelper: sync local present | id=19 uri=content://media/external/images/media/136
+2026-07-11 02:37:29.160 [D] LocalDeletionSyncHelper: sync local present | id=20 uri=content://media/external/images/media/27
+2026-07-11 02:37:29.173 [D] LocalDeletionSyncHelper: sync local present | id=21 uri=content://media/external/images/media/23
+2026-07-11 02:37:29.184 [D] LocalDeletionSyncHelper: sync local present | id=22 uri=content://media/external/images/media/22
+2026-07-11 02:37:29.194 [D] LocalDeletionSyncHelper: sync local present | id=23 uri=content://media/external/images/media/21
+2026-07-11 02:37:29.206 [D] LocalDeletionSyncHelper: sync local present | id=24 uri=content://media/external/video/media/197
+2026-07-11 02:37:29.217 [D] LocalDeletionSyncHelper: sync local present | id=25 uri=content://media/external/video/media/196
+2026-07-11 02:37:29.236 [D] LocalDeletionSyncHelper: sync local present | id=26 uri=content://media/external/video/media/193
+2026-07-11 02:37:29.247 [D] LocalDeletionSyncHelper: sync local present | id=27 uri=content://media/external/video/media/189
+2026-07-11 02:37:29.258 [D] LocalDeletionSyncHelper: sync local present | id=28 uri=content://media/external/video/media/183
+2026-07-11 02:37:29.270 [D] LocalDeletionSyncHelper: sync local present | id=29 uri=content://media/external/video/media/173
+2026-07-11 02:37:29.282 [D] LocalDeletionSyncHelper: sync local present | id=30 uri=content://media/external/video/media/170
+2026-07-11 02:37:29.294 [D] LocalDeletionSyncHelper: sync local present | id=31 uri=content://media/external/video/media/168
+2026-07-11 02:37:29.305 [D] LocalDeletionSyncHelper: sync local present | id=32 uri=content://media/external/video/media/165
+2026-07-11 02:37:29.316 [D] LocalDeletionSyncHelper: sync local present | id=33 uri=content://media/external/video/media/164
+2026-07-11 02:37:29.327 [D] LocalDeletionSyncHelper: sync local present | id=34 uri=content://media/external/video/media/162
+2026-07-11 02:37:29.338 [D] LocalDeletionSyncHelper: sync local present | id=35 uri=content://media/external/video/media/156
+2026-07-11 02:37:29.350 [D] LocalDeletionSyncHelper: sync local present | id=36 uri=content://media/external/video/media/155
+2026-07-11 02:37:29.362 [D] LocalDeletionSyncHelper: sync local present | id=37 uri=content://media/external/video/media/149
+2026-07-11 02:37:29.373 [D] LocalDeletionSyncHelper: sync local present | id=38 uri=content://media/external/video/media/147
+2026-07-11 02:37:29.385 [D] LocalDeletionSyncHelper: sync local present | id=39 uri=content://media/external/video/media/24
+2026-07-11 02:37:29.386 [I] LocalDeletionSyncHelper: sync complete | checked=37 cloudDeleted=0
+2026-07-11 02:37:29.386 [I] UploadForegroundService: localDeletionSync | checked=37 cloudDeleted=0
+2026-07-11 02:37:29.387 [I] RestoreDetectionHelper: checkRestored start | candidates=2
+2026-07-11 02:37:29.396 [I] RestoreDetectionHelper: checkRestored restored | id=2 filename=20260711_021620.jpg uri=content://media/external/images/media/205
+2026-07-11 02:37:29.403 [I] RestoreDetectionHelper: checkRestored restored | id=1 filename=20260711_021627.jpg uri=content://media/external/images/media/206
+2026-07-11 02:37:29.403 [I] RestoreDetectionHelper: checkRestored complete | restored=2
+2026-07-11 02:37:29.404 [I] UploadForegroundService: handleMediaChange restored | count=2
+2026-07-11 02:37:29.404 [I] UploadForegroundService: triggerWorker | isProcessing=false
+2026-07-11 02:37:29.414 [D] UploadModeGate: decide=UploadNow | mode=immediate wifiOnly=false unmetered=true
+2026-07-11 02:37:29.414 [I] UploadWorker: processQueue start | mode=immediate decision=UploadNow
+2026-07-11 02:37:29.416 [I] UploadWorker: processQueue queue | pending=2 retryable=0 total=2 afterBucketFilter=2 skipped=0
+2026-07-11 02:37:29.431 [I] UploadWorker: processRecord start [1/2] | id=40 filename=20260711_021620.jpg type=photo status=pending retry=0
+2026-07-11 02:37:29.459 [D] UploadWorker: processPhotoRecord upload | id=40 key=photos/2026/07/11/20260711_021620.jpg size=4232076
+2026-07-11 02:37:30.864 [I] UploadWorker: processRecord success [1/2] | id=40 filename=20260711_021620.jpg
+2026-07-11 02:37:30.889 [I] UploadWorker: processRecord start [2/2] | id=41 filename=20260711_021627.jpg type=photo status=pending retry=0
+2026-07-11 02:37:30.934 [D] UploadWorker: processPhotoRecord upload | id=41 key=photos/2026/07/11/20260711_021627.jpg size=4309702
+2026-07-11 02:37:31.712 [I] UploadWorker: processRecord success [2/2] | id=41 filename=20260711_021627.jpg
+2026-07-11 02:37:31.712 [I] UploadWorker: processQueue end | success=2 permanentFail=0
+2026-07-11 02:37:49.148 [D] GalleryRepository: loadAndCache start | mode=MERGED
+2026-07-11 02:37:49.169 [D] GalleryRepository: queryAllMediaStorePhotos | bucketCount=0 buckets=
+2026-07-11 02:37:49.193 [D] GalleryRepository: queryAllMediaStorePhotos result | count=39
+2026-07-11 02:37:49.727 [D] GalleryRepository: loadMerged | uploaded=39 media=39 synced=39 cloudOnly=0 localOnly=0 firstBackupSince=0
+2026-07-11 02:37:49.729 [D] GalleryRepository: loadAndCache end | mode=MERGED count=39
